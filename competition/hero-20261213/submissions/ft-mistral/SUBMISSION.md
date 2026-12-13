@@ -70,8 +70,7 @@ and this one does not. The point of the package is a reproducible diagnosis on a
 a claim of capability loss (the semantic number says the capability is largely intact). The recovery
 arm is evidence-only — its checkpoint weights were not retained, because no checkpoint met the
 pre-registered selection bar. Both references are automated: the strict comparator is the project's
-own symbolic matcher, not a human benchmark. The model and dataset repositories are private today
-and must be made public by the participant; `final_review` stays false in this prepared commit.
+own symbolic matcher, not a human benchmark. The model and dataset repositories are public, and `final_review` is true in the judged commit.
 
 ## Acknowledgment
 
