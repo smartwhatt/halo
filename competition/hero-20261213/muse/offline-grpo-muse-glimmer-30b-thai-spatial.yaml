@@ -1,0 +1,83 @@
+# Offline GRPO — Muse Glimmer 30B on the Thai spatial unified dataset (image groups, one H200).
+#
+# The behaviour policy is the untouched base model: `scripts/hero_muse_rollout.py` samples
+# `num_samples` native-format turns per pooled prompt, scores the project's correctness-gated reward
+# (`configs/rl/rewards_gated_auxiliary.yaml`), and writes one Halo offline-GRPO image row per prompt
+# (`prompt`, `completions`, `rewards`, `images`). Images live in the prompt only; each completion keeps
+# its sampled reasoning in `reasoning_content`, so the pinned Muse Glimmer template renders the native
+# `to=self` reasoning segment and the `to=user` answer segment.
+#
+# An image run needs both batch sizes at 1 with the chunked log-prob scorer and
+# `generate_eval_examples: false` (agent-docs/training-methods/grpo/offline.md#images).
+# Launch: torchrun --nproc_per_node=1 scripts/training/grpo/offline.py <this config>
+
+# --- Model ---
+model_name_or_path: meta-models/Muse-Glimmer-30B
+model_revision: 1297fd7dfeac4598948a5d15886968435c81c2b7
+use_liger_kernel: false               # the family's Liger spec fuses only the loss until a GPU row checks the rest
+
+# --- Dataset (built by scripts/hero_muse_rollout.py) ---
+dataset:
+- /workspace/rundata/export/rl/offline_grpo/train.jsonl
+test_size: 0.01
+images_field: images                  # image column; its entries fill the prompt's {"type": "image"} part
+# No max_pixels: MuseGlimmerImageProcessor resizes by its own max_image_tokens (4,096) and Halo refuses
+# pixel bounds a smart-resize processor would ignore; the release processor sets the image-token cost.
+
+# --- Offline GRPO hyperparameters ---
+loss_type: grpo                       # per-completion mean, then the weighted row mean
+advantage_method: quantile_norm
+policy_gradient_formulation: prob_weighted
+use_chunked_grpo_logprobs: true
+min_log_prob: -3.0
+generate_eval_examples: false         # REQUIRED on image runs: the generation prompts are text-only
+max_prompt_length: 8192               # counts EXPANDED image tokens; an over-budget group is dropped, not cut
+# The rendered completion is longer than the sampled one: it carries the 2-token `<|start|>assistant`
+# opener and the terminator, so 776 keeps 768 sampled tokens whole with a 3-token re-render margin.
+max_completion_length: 776
+
+# --- Training (image runs need both batch sizes at 1 with the chunked scorer) ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+# One pass over the variance groups only, so the conservative middle of the authorized 2e-7..5e-7 range.
+learning_rate: 3.0e-07
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 6                       # the launcher overrides it to 0 for the 2-step gate
+
+# A group whose completions scored all alike carries no group-relative gradient and only dilutes the
+# grpo loss normalizer; tokenize such groups away instead of paying their forward passes.
+drop_degenerate_groups: true
+
+# --- Checkpointing & evaluation ---
+output_dir: /workspace/rundata/train/offline-grpo
+save_steps: 50
+eval_strategy: "no"                   # GPU-side evaluation is scripts/hero_muse_evaluate.py on the fixed selection
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loading ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
+
+# --- PEFT: the language model's seven projections only, r16/alpha 32 (scaling 2) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(original_attention\.)?(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Tokens & chat template ---
+chat_template: jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja
+force_chat_template: true

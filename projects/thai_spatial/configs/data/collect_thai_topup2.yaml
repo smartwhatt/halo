@@ -1,0 +1,85 @@
+# Thai top-up shard 2: the later part of the top-up plan (beaches, parks, festivals,
+# rail, provinces); paired with a primed image index so already-collected files are
+# skipped without downloading.
+# Thai top-up shard: categories outside the overnight query plan, collected into the
+# canonical data root so the pipeline dedupes exact duplicates against the existing
+# 26.7K images before downloading. Paced at the measured Wikimedia-safe cadence.
+# Thai collection profile for a workstation/consumer connection. Wikimedia throttles
+# some shared datacenter egress IPs, so Thai images are collected from a host where
+# the thumb CDN answers (as of the 2026-12-09 run: fast, no 429); the LANTA-side
+# config keeps the gentler 1.0 s / 2-worker pacing.
+#
+# Everything else is identical to configs/data/collect_thai.yaml; keep the two files
+# in sync when the query plan changes.
+#
+#   python -m scripts.collect --source wikimedia_commons \
+#       --config configs/data/collect_thai_local.yaml --data-root <root> --limit 25000
+
+domain: thai_real
+
+wikimedia:
+  api_url: "https://commons.wikimedia.org/w/api.php"
+  user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+  thumb_width: 1280
+  min_api_interval_seconds: 1.1
+  request_timeout: 30.0
+  verify_ssl: true
+  max_files_per_query: 2000
+  queries:
+    - {domain: thai_real, search: 'deepcat:"Beaches of Thailand" filetype:bitmap', max_results: 900}
+    - {domain: thai_real, search: 'deepcat:"Rivers of Thailand" filetype:bitmap', max_results: 700}
+    - {domain: thai_real, search: 'deepcat:"National parks of Thailand" filetype:bitmap', max_results: 900}
+    - {domain: thai_real, search: 'deepcat:"Festivals in Thailand" filetype:bitmap', max_results: 700}
+    - {domain: thai_real, search: 'deepcat:"Tourist attractions in Thailand" filetype:bitmap', max_results: 1200}
+    - {domain: thai_real, search: 'deepcat:"Rail transport in Thailand" filetype:bitmap', max_results: 800}
+    - {domain: thai_real, search: 'deepcat:"Signs in Thailand" filetype:bitmap', max_results: 700}
+    - {domain: thai_real, search: 'deepcat:"Phuket Province" filetype:bitmap', max_results: 700}
+    - {domain: thai_real, search: 'deepcat:"Ayutthaya Province" filetype:bitmap', max_results: 700}
+    - {domain: thai_real, search: 'deepcat:"Krabi Province" filetype:bitmap', max_results: 500}
+  category_roots:
+    - {domain: thai_real, category: "Beaches of Thailand", max_depth: 1, max_files: 900, max_categories: 80}
+    - {domain: thai_real, category: "Festivals in Thailand", max_depth: 1, max_files: 800, max_categories: 80}
+    - {domain: thai_real, category: "Rail transport in Thailand", max_depth: 1, max_files: 800, max_categories: 80}
+    - {domain: thai_real, category: "Tourism in Thailand", max_depth: 1, max_files: 1500, max_categories: 100}
+    - {domain: thai_real, category: "Beaches of Thailand", max_depth: 1, max_files: 900, max_categories: 80}
+    - {domain: thai_real, category: "Festivals in Thailand", max_depth: 1, max_files: 800, max_categories: 80}
+    - {domain: thai_real, category: "Rail transport in Thailand", max_depth: 1, max_files: 800, max_categories: 80}
+
+flickr:
+  api_url: "https://api.flickr.com/services/rest/"
+  api_key_env: FLICKR_API_KEY
+  user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+  per_page: 250
+  preferred_size: "b"
+  max_api_interval_seconds: 1.0
+  request_timeout: 30.0
+  max_results_per_query: 500
+  queries:
+    - {domain: thai_real, text: "Bangkok street market", license_ids: [4, 9, 10, 11], max_results: 200}
+    - {domain: thai_real, geo: {lat: 13.7563, lon: 100.5018, radius_km: 20}, license_ids: [4, 9, 10, 11], max_results: 200}
+
+collection:
+  validation:
+    min_width: 640
+    min_height: 480
+    min_bytes: 20000
+    max_bytes: 8000000
+    allowed_formats: [JPEG, PNG, WEBP]
+  dedup:
+    duplicate_max_hamming: 6
+    group_max_hamming: 12
+  download:
+    user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+    # Wikimedia throttles even consumer egress when thumbnail requests exceed ~1/s;
+    # stay at the documented bot cadence so the long overnight run never bursts.
+    min_host_interval_seconds: 2.2
+    max_retries: 4
+    max_backoff_seconds: 30.0
+    backoff_base_seconds: 1.5
+    timeout_seconds: 20.0
+    total_timeout_seconds: 60.0
+    max_bytes: 8000000
+    concurrency: 1
+  max_run_bytes: 3221225472  # 3 GiB top-up budget
+  batch_size: 4
+  max_consecutive_failures: 120

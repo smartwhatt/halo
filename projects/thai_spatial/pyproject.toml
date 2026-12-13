@@ -1,0 +1,35 @@
+[project]
+name = "thai-spatial"
+version = "0.1.0"
+description = "Thai spatial-reasoning VLM data pipeline: collection, scene graphs, program-first Thai QA, rewards, Halo exports"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+# Image validation, perceptual hashing, contact-sheet thumbnails and Parquet export.
+data = ["pillow>=10.4", "pyarrow>=16.0"]
+batch = ["mistralai>=3.11"]
+dev = ["pytest>=8.0", "jsonschema>=4.20"]
+# Hugging Face publication of the unified package (build a private dataset repo and verify it).
+hub = ["huggingface_hub>=0.30"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["thai_spatial*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 119
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # Thai text is not ambiguous unicode
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]

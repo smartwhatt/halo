@@ -1,0 +1,19 @@
+{
+  "schema": "hero-paired-summary/1",
+  "model": "SmartWhatt/thai-spatial-qwen-hero",
+  "continuation_checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6ba8e5e5a4d2ed3a03d1e8af3aa208511",
+  "harness": "in-process transformers greedy generation + scripts/evaluate_combined.py strict answer contract",
+  "clean_val": {
+    "selection": "clean_combined_val, 800 rows, 400 rendered / 400 real",
+    "base": {"strict": 0.6025, "lenient": 0.6175},
+    "rank1_step_200": {"strict": 0.6075, "lenient": 0.62875, "delta": 0.005, "candidate_only": 17, "base_only": 13, "mcnemar_chi2": 0.30},
+    "rank2_step_537_selected": {"strict": 0.62, "lenient": 0.6425, "delta": 0.0175, "candidate_only": 29, "base_only": 15, "mcnemar_chi2": 3.8409}
+  },
+  "clean_test_sealed_single_run": {
+    "selection": "clean_combined_test, 800 rows, 400 rendered / 400 real, scored once after selection",
+    "base": {"strict": 0.5775},
+    "selected_step_537": {"strict": 0.5925, "lenient": 0.61125, "compliance_rate": 0.9875, "delta": 0.015, "candidate_only": 25, "base_only": 13, "mcnemar_chi2": 3.1842}
+  },
+  "decision_rule": "select the candidate with the highest strict accuracy on the full 800-row clean_combined_val against the base predictions from the same run; the sealed test is a single consistency check, never a selection input",
+  "verdict": "small direction-consistent gain over an already-RL'd checkpoint; validation delta borderline (chi2 3.84) and sealed-test delta not significant (chi2 3.18, p~0.07); treat as neutral-to-small, not proven. The existing combined checkpoint remains the recommended submission artifact."
+}

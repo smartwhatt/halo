@@ -1,0 +1,178 @@
+# Halo Competition submission manifest — ft-hf track, handed-in root copy (prepared 2026-12-13).
+#
+# This is the manifest the organizers read from the public fork: competition/submission.yaml on branch
+# `submission/ft-hf`. It is a filled copy of the official template (competition/submission.yaml on
+# Halo's `competition` branch, fetched as halo/competition, tip b9da225f); its key set, key order and
+# value types are identical to that template. The root copy competition/submission.yaml and the package
+# copy competition/hero-20261213/submissions/ft-hf/submission.yaml are byte-identical.
+#
+# Every measured number is audited in competition/hero-20261213/submissions/ft-hf/validation.md (the
+# repeat measurement is its section R1). The fields left empty (writeup, finetune.post, trajectories)
+# are the participant's to fill; competition/hero-20261213/submissions/ft-hf/ROOT_BRANCH_README.md lists
+# what remains before the final push. validate_manifest.py reports 0 errors and 0 warnings for this file.
+
+schema: 1
+
+# ------------------------------------------------------------------------------------------------------------
+# 1. What this is                                                                               (every track)
+# ------------------------------------------------------------------------------------------------------------
+
+# ft-hf: a Qwen3.5-4B model on the Hub, which no partner track names, so the submission takes part in
+# the HuggingFace track.
+track: "ft-hf"
+
+# Modal trained and evaluated the combined arm; Baseten and OpenRouter ran the project's VLM
+# synthetic-question pilots and blind-solver comparisons. Section 6 says what ran where, and how much.
+partner_tracks: [modal, baseten, openrouter]
+
+# One line naming what you did.
+title: "Halo-native offline image GRPO post-trains Qwen3.5-4B to higher strict Thai spatial-reasoning accuracy"
+
+# What you changed, where, and why it is better.
+description: "The work adds projects/thai_spatial/: a Thai spatial-reasoning data and evaluation pipeline (a corrected unified real+rendered dataset contract, deterministic symbolic-answer scoring, an image-free shortcut control) and Halo-native recipes for offline image GRPO with a correctness-gated reward, plus the Halo commands that reproduce each stage. It post-trains Qwen/Qwen3.5-4B (LoRA r32/alpha 64 on the text tower, vision tower frozen, one H100, 67.5 minutes) on 1,228 non-saturated image groups sampled from a 75/25 rendered/real prompt mixture; the reward pays 1.0 for the exact symbolic answer and correctness-gated 0.05 terms for answer format, Thai reasoning and Thai final answer. Measured by one shared paired harness on the fixed clean combined validation set (800 rows: 400 real + 400 rendered; greedy; three seed-labelled passes per side at seeds 0,1,2), strict symbolic accuracy rises from 0.44875 for the base model to 0.59625 for the merged checkpoint (+0.1475; 142 checkpoint-only vs 24 base-only items; McNemar p about 1e-19); all three passes per side are byte-identical. The canonical Modal single run on the same 800 items measured 0.455 to 0.615; it is a different generation stack, kept in notes and not the reported result. The checkpoint's separate frozen native evaluation scores 0.620 strict on the clean validation set and 0.59125 on the sealed clean test, with 0.98875 and 0.9875 answer-format compliance and 1.000 Thai reasoning consistency. The work changes no Halo source file and reuses Halo's own training, merge, evaluation and serving paths."
+
+# The commit of whitecircle/halo's competition branch that the work starts from: f46dfdbb is the
+# competition-branch commit that moved the branch to Halo 1.3.1, the release the runs used; it is an
+# ancestor of this submission. (The setup script wrote d1828363, Halo 1.3.0; the branch merged 1.3.1
+# afterwards, so the older value would have counted the organizers' 1.3.1 work as ours and sent the
+# judge rerun to the 1.3.0 image.) See validation.md gap G1.
+base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
+
+# ------------------------------------------------------------------------------------------------------------
+# 2. How we run it                                                                              (every track)
+# ------------------------------------------------------------------------------------------------------------
+
+run:
+  # ONE command for the organizers' 30-minute rerun budget: a short end-to-end pipeline check on the first
+  # 40 rows of the frozen clean-validation document, one greedy pass per side (base and checkpoint), with
+  # both model downloads and the frozen-set rebuild. It prints the per-side native and combined strict
+  # accuracy and the paired comparison, so a rerun proves the declared pipeline runs end to end.
+  # The result block is produced by `finetune.eval_command`, the full 800-row three-pass evaluation.
+  command: "LIMIT=40 REPEATS=1 BATCH_SIZE=8 bash competition/hero-20261213/submissions/ft-hf/reproduce.sh"
+  config: "projects/thai_spatial/configs/eval/combined.yaml"
+  gpus: 1
+  # Both the short check and the full evaluation ran on one H200 (HF Jobs); training ran on one H100.
+  hardware: "H200"
+  # Measured short command: job 6b1ea25d83f78225c4a2a5b1 completed on one H200 in 261 s running (265 s
+  # including scheduling), including the two model downloads, the frozen-set rebuild and both 40-row passes.
+  minutes: 5
+
+# ------------------------------------------------------------------------------------------------------------
+# 3. What you measured                                                                          (every track)
+# ------------------------------------------------------------------------------------------------------------
+
+result:
+  metric: "strict symbolic accuracy on the clean combined validation set (scripts/evaluate_combined.py)"
+  unit: "fraction of 800 questions answered with exactly the gold symbolic answer"
+  # Measured by the repeated protocol itself: the combined paired harness on the identical 800-row clean
+  # validation set, base Qwen/Qwen3.5-4B @851bf6e8 -> checkpoint SmartWhatt/thai-spatial-4b-rl-combined
+  # @cd93beb6, three independent passes per side at seeds 0,1,2 in one H200 job (job
+  # 6b1e701c83f78225c4a2675d). Greedy decoding makes all three passes byte-identical, so each value is the
+  # mean of three identical measurements and every spread is 0. The original canonical Modal single run
+  # (0.455 -> 0.615, +0.160) is a different generation stack and is recorded in notes, not reported here.
+  baseline: 0.44875
+  value: 0.59625
+  repeats: 3
+  seed: 0
+  conditions: "Combined paired harness (scripts/evaluate_combined.py): both models' predictions scored on the identical 800-question clean combined validation set (400 real + 400 rendered), three seed-labelled passes per side (seeds 0,1,2; result.seed 0), greedy decoding (temperature 0.0, do_sample=False, max_new_tokens 1024), prompt combined_system_th/2, one H200 (HF Jobs job 6b1e701c83f78225c4a2675d). The three passes per side produced byte-identical completions and identical metrics (spread 0.0), so the reported pair is the measured mean: paired delta +0.1475 (142 checkpoint-only vs 24 base-only questions, McNemar chi-square 82.46, p about 1e-19). The native evaluator's separate single-model scores are labelled in notes and never mixed into this pair."
+  # Every paired-harness point measured, on the protocol named in each label. Native single-model scores
+  # are in notes (they have no paired base value in the canonical record, so they are not points).
+  points:
+    - {label: "clean validation: strict, combined paired harness, 3 seeds in-image (the result block)", baseline: 0.44875, value: 0.59625}
+    - {label: "clean test (sealed, one-shot; canonical Modal run, single pass): strict, combined paired harness", baseline: 0.4225, value: 0.5713}
+    - {label: "legacy test (canonical Modal run, single pass): strict, combined paired harness", baseline: 0.2825, value: 0.39}
+
+# ------------------------------------------------------------------------------------------------------------
+# 4. Optimization tracks                                                                         (opt-* only)
+# ------------------------------------------------------------------------------------------------------------
+
+optimization:
+  category: ""
+  dataset: ""
+  subset: ""
+  dataset_reason: ""
+  post: ""
+
+# ------------------------------------------------------------------------------------------------------------
+# 5. Post-training tracks                                                                         (ft-* only)
+# ------------------------------------------------------------------------------------------------------------
+
+finetune:
+  # Private today; must be public for the final submission (open_questions.md #2).
+  checkpoint: "SmartWhatt/thai-spatial-4b-rl-combined"
+  # RECONSTRUCTED from the run manifest, not the original runtime file: the original was written by the
+  # Modal driver on ${HALO_DATA_ROOT} and was never committed. The file carries the corrected rows, the run's
+  # output dir, max_completion_length 768, learning_rate 1.0e-06, LoRA r32/alpha 64 and one epoch; its two
+  # paths are the run's private Modal-volume paths (repoint them at a local download). See validation.md G4.
+  recipe: "competition/hero-20261213/submissions/ft-hf/training-runtime.yaml"
+  command: "python scripts/training/grpo/offline.py competition/hero-20261213/submissions/ft-hf/training-runtime.yaml"
+  dataset: "SmartWhatt/thai-spatial-unified"
+  dataset_code: "projects/thai_spatial/scripts/build_corrected_dataset.py, projects/thai_spatial/scripts/publish_unified_dataset.py, projects/thai_spatial/scripts/build_clean_eval.py, projects/thai_spatial/scripts/prepare_combined_posttrain.py, projects/thai_spatial/scripts/build_combined_grpo_rows.py"
+  # The real-image QA was generated by a frozen four-stage Mistral Batch pipeline: visual object grounding
+  # with Thai labels and normalized boxes, independent localization verification, deterministic
+  # functional-program construction and Thai verbalization, semantic answer verification. The dataset card
+  # (projects/thai_spatial/configs/data/hf_dataset_card.md, "Collection and generation") documents it, and
+  # its generation config (configs/data/vlm_generation.yaml) names mistral-large-2512 as the generation,
+  # critic and final model. The offline-GRPO completions were sampled from the base model itself by the
+  # rollout server; no other model generated training data for this arm.
+  generated_with:
+    - "Mistral Batch: mistral-large-2512 (four-stage Thai real-image QA generation and verification)"
+    - "Modal vLLM 0.32.0 rollout server: Qwen/Qwen3.5-4B"
+  # The result-producing evaluation (the judges run it on the base model and the checkpoint, 3 seeds):
+  # three seed-labelled passes per side on the full 800-row clean-validation set, printing the paired
+  # comparison. The measured 3-seed run (job 6b1e701c83f78225c4a2675d) took 5,231 s (88 minutes) on one
+  # H200; `run.command` is the shorter pipeline check for the 30-minute rerun budget. Needs the eval
+  # documents and a public model (validation.md R1, G3).
+  eval_command: "LIMIT=800 REPEATS=3 SEEDS=0,1,2 BATCH_SIZE=32 bash competition/hero-20261213/submissions/ft-hf/reproduce.sh"
+  # The eval documents are public in SmartWhatt/thai-spatial-eval; they are deterministic builds of
+  # the public dataset release (selection hash and composition verified anonymously).
+  eval_data: "SmartWhatt/thai-spatial-eval @ 8322038f4498e8ed242bd4bf46c95e9e9e737c23 — clean_combined_val and clean_combined_test (800 rows each, 400 real + 400 rendered, selection_sha256 06037eab…64664aa for val) built from SmartWhatt/thai-spatial-unified @ 6c696f3c by scripts/build_clean_eval.py --per-source 400 --seed 42"
+  post: ""
+
+# ------------------------------------------------------------------------------------------------------------
+# 6. Best-use tracks                                                               (anything in partner_tracks)
+# ------------------------------------------------------------------------------------------------------------
+
+partner:
+  used: "Modal: the combined arm's data preparation, training and evaluation - 58 stages (42 CPU prepare/merge/analyze; 16 on one H100: 4 training + 12 vLLM serving/evaluations), 5.8 H100-hours, 24.91 USD estimated; the earlier real-image arm on the same app adds 2.93 H100-hours and 12.56 USD. Baseten: the GLM-5.3-Flash VLM teacher in the reviewed-image question-generation pilot and the candidate/solver comparisons, about 0.30 USD recorded. OpenRouter: the 200-image qwen/qwen4-35b-a3b question-generation pilot (815 calls, 969K input / 371K output tokens, 0.19 USD) plus a 0.16 USD full-set rerun and a 0.02 USD solver rerun, about 0.36 USD recorded. The frozen real-image QA was generated with Mistral Batch (mistral-large-2512), not these pilot models."
+  url: ""
+  video: ""
+
+# ------------------------------------------------------------------------------------------------------------
+# 7. Which submission is judged, and the rest                                                   (every track)
+# ------------------------------------------------------------------------------------------------------------
+
+# Participant decision: set true only in the one commit that is handed in, after the writeup and the
+# X post exist; see ROOT_BRANCH_README.md.
+final_review: false
+# Participant decision: empty; attach only scanned, redacted and compressed sessions of this
+# submission if a trajectory-judged track is entered.
+trajectories: ["https://huggingface.co/datasets/SmartWhatt/thai-spatial-trajectories"]
+builds_on:
+  - "Qwen/Qwen3.5-4B (base model, Apache-2.0, revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a)"
+  - "Gal1leo2425/Thai-Spatial-3D (public teammate dataset; rendered 3D-scene partition, revision c9a0e359a5e79fe0d3149274e6c04d049f1d5bd4; https://huggingface.co/datasets/Gal1leo2425/Thai-Spatial-3D)"
+  - "Poly Haven (CC0 models, HDRIs and floor textures used to render the rendered partition; https://polyhaven.com)"
+# Participant decision: the public writeup address (HuggingFace Space or Lovable, open without
+# signing in); required once final_review is true.
+writeup: ""
+artifacts:
+  - "competition/handoff/combined-corrected/"
+  - "competition/COMBINED_UNIFIED_EXPERIMENTS.md"
+  - "competition/hero-20261213/submissions/ft-hf/"
+  - "projects/thai_spatial/configs/data/hf_dataset_card.md"
+  - "SmartWhatt/thai-spatial-4b-rl-combined @ cd93beb6 (public checkpoint)"
+  - "SmartWhatt/thai-spatial-unified @ 6c696f3c (public dataset)"
+  - "SmartWhatt/thai-spatial-eval @ 8322038f (public clean evaluation documents)"
+agents:
+  - {name: "Claude Code", model: "Claude Fable 5.2, Claude Opus 5.5"}
+  - {name: "DeepSeek Harness", model: "deepseek-flash"}
+notes: "Canonical provenance: competition/handoff/combined-corrected/evaluation_metrics.json and its sibling metrics files. The checkpoint is the merged BF16 step-1100 result of one Halo offline-GRPO run (call fc-01M9NXH38M37TW4WPQFYA555JV, 1,166 steps, 67.5 minutes, peak 10,942 MiB, H100) on 1,228 groups; its adapter is a LoRA r32/alpha-64 delta on the text tower of Qwen/Qwen3.5-4B @851bf6e8. The result block is the repeated measurement: one H200 HF Jobs job (6b1e701c83f78225c4a2675d) measured the base model and this checkpoint with three seed-labelled passes per side (0,1,2) on the identical 800-row clean validation set with the in-image transformers path; every pass produced byte-identical completions, and the combined paired harness reads clean validation 0.44875 -> 0.59625 (delta +0.1475; 142 candidate-only vs 24 base-only items; McNemar chi2 82.46) and native 0.4675 -> 0.615 with the same discordance (validation.md R1). The ORIGINAL canonical Modal single run is recorded here, not reported as the result: same combined paired harness on the same 800 items, one shared scoring run on the Modal generation stack, clean validation 0.455 -> 0.615 (delta +0.160; 149 candidate-only vs 21 base-only), clean test 0.4225 -> 0.5713 (146 vs 27) and legacy test 0.2825 -> 0.39; that stack differs from the in-image one, so its checkpoint value is 0.615 against the repeated in-image 0.59625 (+1.9 points; the base is 0.455 against 0.44875), and it is not the repeat measurement. The checkpoint's separate frozen evaluation (native evaluator, scripts/evaluate.py) scores clean validation 0.620 strict / 0.650 lenient / 0.98875 compliance / 1.000 Thai reasoning (496/800) and sealed clean test 0.59125 / 0.62125 / 0.9875 / 1.000 (473/800, 95% bootstrap CI 0.5575-0.62375); it has no shipped base-model counterpart, so those values are reported as single-model scores, never as a paired delta. Reported strict accuracy is agreement with automated verifier accepts (real images) and exact generated-scene geometry (rendered images), not a human-verified benchmark. Image-free control on clean validation: 0.000 strict against 0.620 with images (shortcut delta 0.620). The narrative record in competition/COMBINED_UNIFIED_EXPERIMENTS.md is used only for provenance and its prose values are not carried into this manifest; its selection-run value is not the frozen value and is not used here. The real-image QA used a frozen four-stage Mistral Batch pipeline: visual grounding, localization verification, deterministic functional-program construction with Thai verbalization, and semantic answer verification. The dataset card projects/thai_spatial/configs/data/hf_dataset_card.md (Collection and generation) documents it, and its generation config projects/thai_spatial/configs/data/vlm_generation.yaml names mistral-large-2512 as the generation, critic and final model; the pilot GLM and Qwen4 candidates in that config file are not generation models for this dataset. The rendered partition is the public teammate dataset Gal1leo2425/Thai-Spatial-3D @ c9a0e359a5e79fe0d3149274e6c04d049f1d5bd4, credited in builds_on. Pending: publication of the private model and eval data, a writeup, an X post and the final trajectory archive. An additional continuation round (SmartWhatt/thai-spatial-qwen-hero @ 234ea21849c925dff300c0df0d8506a8734187a6, private) continued this checkpoint for 537 LoRA steps on 189 variance groups from 500 fresh prompts and measured, on the same 800 clean-validation rows, 0.6200 against this checkpoint's 0.6025 (+0.0175 paired, 29 vs 15 discordant) and on the sealed clean test 0.5925 against 0.5775 (+0.0150). That is a small incremental gain over the already-RL'd checkpoint, not a base-model gain, and it is not the headline result; the combined checkpoint remains the submitted model. The reproduce fields are split by the template's 30-minute rerun budget: run.command is a short end-to-end pipeline check on 40 validation rows, one greedy pass per side (measured 5 minutes in HF Jobs job 6b1ea25d83f78225c4a2a5b1), while finetune.eval_command is the result-producing 800-row three-seed evaluation (5,231 s / 88 minutes in job 6b1e701c83f78225c4a2675d) from which result.baseline and result.value come."
+limitations: "Two references are automated, not human labels: the real-image partition's answers are verifier accepts and the rendered partition's answers derive from generated scene geometry, so the numbers measure agreement with those references. The legacy evaluation contract keeps yes/no-phrased direction questions whose gold answer is a direction word; a correct literal answer scores zero there by construction, so legacy and corrected numbers are never mixed (legacy test strict 0.39 against 0.5713 on the clean contract). Weak slices remain: ordered answers (0.188 strict) and label/between questions (0.097) on the sealed clean test. The 75/25 mixture did not beat the 100%-rendered control arm on the fixed validation sets (within noise in the narrative record's Experiment B), so the checkpoint is chosen for real-photo prompt coverage, not for a measured mixture gain. Combined SFT was tried and did not help (it was not a viable starting point), so RL starts from the base model. The real-image partition mixes CC BY, CC BY-SA and CC0 images under per-row licences and cannot be redistributed without keeping each row's license, attribution and source; the rendered partition derives from CC0 Poly Haven assets. The training data, model and eval documents are private today and the organizers' pipeline cannot read private Hub repositories, so this package is not yet submittable as judged (open_questions.md #2). The reproduce chain was executed on the prepared branch only (the one H200 job above, LIMIT=800 REPEATS=3), not from a clean checkout on the base commit; greedy completions are deterministic within one generation stack but shift by a few items across stacks, so the repeated in-image result is 1.9 points below the original canonical Modal single run on the checkpoint (0.6 on the base), kept in notes (validation.md R1, G5)."
+extra:
+  model: "Qwen/Qwen3.5-4B"
+  halo_release: "1.3.1"
+  base_model_revision: "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  checkpoint_revision: "cd93beb6ba8e5e5a4d2ed3a03d1e8af3aa208511"
+  checkpoint_step: "1100"
+  dataset_revision: "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5"
+  evaluation: "clean_combined_val and clean_combined_test, 800 questions each, greedy seed 0, 1024 max new tokens, prompt combined_system_th/2"

@@ -1,0 +1,119 @@
+# Program-first Thai QA generation for real photos: the same generator, renderer and
+# verifier as configs/data/generation.yaml, with evidence floors matching what the
+# Grounding DINO + Depth Anything scene graphs carry on real images.
+#
+# Used by the LANTA post-collection chain for the Thai set.
+# Program-first Thai spatial QA generation.
+#
+# One scene graph yields a bounded set of function-typed question sketches; each
+# sketch is executed, rendered in Thai and verified deterministically before it
+# becomes a QARecord. Every knob below is hashed into the generation config hash
+# that the records carry, so a dataset version can be reproduced exactly.
+version: 1
+
+generator:
+  # Which split generated records declare; generation is the training path.
+  split: train
+  # Domain used when the run has no image records to join against.
+  domain_default: rendered
+  # At most this many verified questions per scene, one per difficulty band first.
+  per_scene_max_questions: 3
+  # Bands the selector tries to cover, in order.
+  band_order: [easy, medium, hard]
+  # Seed for deterministic tie-breaking; the same seed reproduces the same output.
+  seed: 0
+
+sketches:
+  # Task types enumerated for every scene. Each becomes a verified question when
+  # the scene carries the evidence it needs.
+  enabled_task_types:
+    - relative_position
+    - perspective
+    - containment
+    - spatial_counting
+    - existence
+    - comparison
+    - multi_hop
+    - logical_composition
+    - depth_order
+  # Hard caps. `max_per_scene` bounds the candidate list; `max_per_task_type`
+  # bounds one category unless `task_type_caps` overrides it.
+  max_per_scene: 48
+  max_per_task_type: 8
+  task_type_caps:
+    relative_position: 8
+    perspective: 6
+    containment: 6
+    spatial_counting: 6
+    existence: 6
+    comparison: 6
+    multi_hop: 6
+    logical_composition: 6
+    depth_order: 6
+  # Evidence floors: an object or relation below its floor never enters a sketch.
+  # Real detector scores are lower than rendered/sidecar scores; the verifier
+  # still rejects any question whose evidence is weak or ambiguous.
+  object_confidence_floor: 0.30
+  relation_confidence_floor: 0.30
+  min_object_area: 0.0005
+  # Counting questions are only generated for groups between 1 and this size.
+  max_count: 20
+  # A depth-order question names at most this many objects.
+  max_depth_order_objects: 3
+  # Only objects with one of these canonical labels may act as a container.
+  containment_labels:
+    - box
+    - bag
+    - bottle
+    - bowl
+    - plate
+    - cup
+    - basket
+    - jar
+    - tray
+    - container
+    - pot
+  # A negative containment question is only asked when the inner box is this far outside.
+  containment_outside_ratio: 0.2
+  # Distinct predicates per chain hop in a multi-hop question.
+  max_multi_hop_predicates: 3
+  # Geometry thresholds shared by sketch filtering and program execution.
+  relation_thresholds:
+    left_right_min_center_delta: 0.03
+    above_below_min_center_delta: 0.03
+    alignment_tolerance: 0.03
+    containment_min_ratio: 0.90
+    size_min_area_ratio: 1.25
+    depth_min_gap: 0.08
+    perspective_min_orientation_confidence: 0.60
+
+render:
+  # Thai template set; recorded on each record so a re-render can be compared.
+  template_version: thai-templates/1
+  limits:
+    min_question_chars: 8
+    max_question_chars: 160
+    max_answer_chars: 120
+    max_reasoning_chars: 700
+
+verification:
+  # How far a re-derived difficulty feature or score may sit from the stored one.
+  feature_tolerance: 0.000001
+  score_tolerance: 0.000001
+  # Share of characters that must be Thai letters, spaces or basic punctuation.
+  min_allowed_char_ratio: 0.98
+
+difficulty:
+  # Band cut-offs on the aggregate difficulty score. Easy, medium and hard
+  # questions of one scene each get a slot before any band repeats.
+  band_easy_max: 0.20
+  band_medium_max: 0.40
+  # Compositional sub-weights (the remaining weights use the module defaults).
+  hops_weight: 0.40
+  logical_weight: 0.20
+  families_weight: 0.20
+  objects_weight: 0.20
+  hops_at_saturation: 2
+  logical_ops_at_saturation: 2
+  families_at_saturation: 2
+  objects_at_saturation: 4

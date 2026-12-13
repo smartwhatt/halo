@@ -1,0 +1,37 @@
+# Prepared, not executed. Empirical difficulty calibration for combined post-training.
+# No rollouts are generated until the rendered partition and combined plan are approved.
+calibration:
+  rollouts_per_question: 8
+  sample_unit: image
+  sample_stratification:
+    - domain            # thai_real, general_real, rendered
+    - task_type
+    - structural_band
+    - answer_type
+    - heuristic_confidence_tier
+  sample_size: 1000
+  seed: 42
+  metrics:
+    - policy_success_rate
+    - mixed_reward_group_rate
+    - format_compliance_rate
+    - mean_completion_tokens
+    - annotation_disagreement_rate
+    - success_by_spatial_skill
+    - success_by_source_domain
+  output:
+    schema:
+      image_id: string
+      qa_id: string
+      rollouts: integer
+      successes: integer
+      success_rate: float
+      mixed_reward_group: boolean
+      format_compliance: float
+      mean_completion_tokens: float
+      disagreement_flags: list[string]
+    path: data/hero_training/empirical_difficulty.json
+  curriculum_update:
+    sampler: python -m scripts.sample_hero_curriculum --empirical data/hero_training/empirical_difficulty.json
+    rule: "replace structural-band weighting with measured success weighting after the first calibration"
+    guard: "never infer empirical difficulty from structural band alone; retain source and skill strata in reports"

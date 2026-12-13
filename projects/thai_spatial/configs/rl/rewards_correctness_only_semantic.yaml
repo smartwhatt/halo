@@ -1,0 +1,16 @@
+# Correctness-only reward under the question-aware semantic answer policy.
+#
+# This is the diagnostic control, not a training recommendation for the strict benchmark:
+# on a yes/no-phrased direction question ("A อยู่ทางด้านขวาของ B หรือไม่?") it pays for a
+# "ใช่" answer whose asserted relation matches the gold, while the benchmark's strict
+# metric expects the direction surface. Use it to score rollouts and to compare reward
+# shapes; `configs/rl/rewards_correctness_only.yaml` is the strict-symbolic control.
+correctness_weight: 1.0
+compliance_weight: 0.0
+language_weight: 0.0
+final_answer_language_weight: 0.0
+gated_language_weight: 0.0
+process_reward_weight: 0.0
+process_reward_hook: null
+gate_auxiliary_on_correct: false
+answer_matching: semantic

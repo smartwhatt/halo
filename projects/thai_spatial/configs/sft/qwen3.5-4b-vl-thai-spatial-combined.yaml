@@ -1,0 +1,80 @@
+# SFT-VLM LoRA — combined real+rendered cold start for the Thai spatial-reasoning run, one GPU.
+# Recipe basis: examples/sft/qwen3_5/qwen3.5-9b-vl-docvqa.yaml (image SFT), trained as LoRA with the
+# names and prep of examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml and
+# agent-docs/optimization/peft.md#configuration. The measured settings are the teammate's validated
+# mixed-SFT recipe (competition/REAL_IMAGE_POSTTRAIN_EXPERIMENTS.md sections 2 and 15): LoRA r32/alpha64
+# on the text tower, LR 5e-5, effective batch 8, one epoch, 3% warmup, assistant-only loss.
+# `lora_target_modules` is a regex matched against each full module path, so it adapts the TEXT tower
+# only (`language_model.layers.*`): q/k/v/o attention plus gate/up/down MLP. A bare name list would also
+# adapt the vision tower (a name list matches every module tree suffix), which this run leaves frozen.
+# Rows: `python -m scripts.build_combined_sft ...` writes the mixed image+text JSONL; image rows carry
+# one image path, curated text rows carry `images: []`, and every row opens with the combined prompt.
+# Launch (one GPU): python scripts/training/sft.py <this config>
+# After training, fold the adapter into the base for serving:
+#   python scripts/after_training/merge_peft_adapters.py --adapter_dir <ckpt> --output_dir <merged>
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-4B
+attn_implementation: flash_attention_2
+
+# --- Dataset ---
+dataset:
+- /data/thai-spatial/sft/combined_train.jsonl
+conversation_field: messages
+images_field: images
+test_size: 0.05
+
+# --- Sequence budget ---
+# 4,096 tokens: the combined rows are short answers plus a <=3-sentence reasoning trace, and the
+# teammate measured the mixed SFT at this length (14.6 GB peak on one 80 GB H100 with bs2 x GA4).
+max_length: 4096
+max_pixels: 1003520
+
+# --- Completion masking / chat template ---
+train_on_completions_only: true
+assistant_message_template: "<|im_start|>assistant\n"
+
+# --- LoRA (TRL ModelConfig fields -> PEFT LoraConfig) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64                             # scaling alpha/r = 2, the measured real-image SFT arm
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4             # effective batch 8, the measured mixed-SFT arm
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 5.0e-5
+lr_scheduler_type: cosine
+# 3% warmup: 12,119 combined rows / (batch 2 x grad-accum 4 = 8) = 1,514.9 ~ 1,515 optimizer steps, and
+# round(0.03 x 1,515) = 45 (about 3% of the ~1,440 steps the 5% test_size split leaves to train).
+warmup_steps: 45
+
+# --- Checkpointing & evaluation (save_only_model writes the adapter) ---
+# The driver rewrites output_dir to the run's volume path; the placeholder keeps the project layout.
+output_dir: /data/thai-spatial/ckpt/qwen3.5-4b-vl-thai-spatial-combined
+save_steps: 100
+eval_strategy: "no"
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loading ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+
+# --- Precision ---
+bf16: true
+
+# --- Tokens ---
+pad_token: <|endoftext|>
+eos_token: <|im_end|>

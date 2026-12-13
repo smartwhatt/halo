@@ -1,0 +1,19 @@
+# General-only collection phase set: used while the Thai Wikimedia collection runs on
+# a different host (LANTA's shared egress IP is rate-limited by Wikimedia, so Thai
+# images are collected elsewhere and merged into this data root before annotation).
+# Open Images images come from the official S3 bucket, which does not throttle LANTA.
+report: "reports/pilot_report.json"
+contact_sheet_dir: "reports/contact_sheets"
+
+phases:
+  - name: general_real
+    source: open_images
+    config: "configs/data/collect_general.yaml"
+    limit: 25000
+    domain: general_real
+
+  - name: general_real_test
+    source: open_images
+    config: "configs/data/collect_general_test.yaml"
+    limit: 13000
+    domain: general_real

@@ -1,0 +1,264 @@
+{
+  "track": "ft-hf",
+  "model": "Qwen/Qwen3.5-4B",
+  "branch": "hero/qwen",
+  "worktree": ".worktrees/qwen",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "continuation_from": {
+    "repo": "SmartWhatt/thai-spatial-4b-rl-combined",
+    "revision": "cd93beb6ba8e5e5a4d2ed3a03d1e8af3aa208511"
+  },
+  "dataset": "SmartWhatt/thai-spatial-unified",
+  "dataset_revision": "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5",
+  "provider": "hf-jobs",
+  "gpu": "h200",
+  "budget_usd": 50,
+  "spent_usd": 17.14,
+  "stage": "published",
+  "jobs": [
+    {
+      "id": "6b1e3600cc12545d65664b35",
+      "purpose": "smoke v1: 4 prompts x8 rollouts, Halo 2-step gate",
+      "status": "failed",
+      "failure": "Halo data loading: test_size 0.05 with 1 non-degenerate group (n_samples=1)",
+      "seconds": 247,
+      "cost_usd": 0.343,
+      "measured": {
+        "rollout_tokens_per_second_padded": 80.2,
+        "prompts": 4,
+        "non_degenerate_groups": 1
+      }
+    },
+    {
+      "id": "6b1e377283f78225c4a22eba",
+      "purpose": "smoke v2: full frozen sets, 32 prompts x8 batched rollouts, 2 Halo steps, adapter reload + 8-row eval",
+      "status": "completed",
+      "seconds": 1147,
+      "cost_usd": 1.593,
+      "measured": {
+        "rollout_prompts": 32,
+        "rollout_rendered_prompts": 28,
+        "rollout_real_prompts": 4,
+        "rollout_completions": 256,
+        "rollout_batch_prompts": 16,
+        "rollout_tokens_per_second_padded": 1708.7,
+        "first_chunk_tokens_per_second_padded": 1388.9,
+        "groups": 32,
+        "non_saturated_groups": 13,
+        "reward_mean": 0.4998,
+        "correctness_rate": 0.5,
+        "compliance_rate": 0.9336,
+        "halo_global_step": 2,
+        "halo_loss_step1": -0.009032994508743286,
+        "halo_grad_norm_step1": 0.08056640625,
+        "halo_learning_rate": 1e-06,
+        "adapter_checkpoint": "/workspace/work/train/grpo/checkpoint-2 (adapter_config.json + adapter_model.safetensors)",
+        "independent_reloads_identical": true,
+        "base_clean_val_strict_8rows": 0.375,
+        "trained_clean_val_strict_8rows": 0.625,
+        "paired_delta_8rows": 0.25,
+        "image_control_answers_differ": "4/4",
+        "report": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/smoke/smoke2-20261213T061305Z/report.json"
+      }
+    },
+    {
+      "id": "6b1e3c5583f78225c4a23126",
+      "purpose": "round attempt 1: 500 prompts (375 rendered/125 real) x8 fresh rollouts from cd93beb6, gated reward, variance groups, LoRA continuation",
+      "status": "failed",
+      "failure": "AttributeError after rollouts+base eval: upload_file received make_tar's path string, Path.stat failed; fixed and re-run as round2",
+      "seconds": 2705,
+      "cost_usd": 3.757,
+      "measured": {
+        "rollout_prompts": 500,
+        "rollout_completions": 4000,
+        "rollout_new_tokens_padded": 2980352,
+        "rollout_seconds": 1172,
+        "rollout_tokens_per_second_padded": 2542.7,
+        "base_clean_val_strict": 0.6112,
+        "base_clean_val_lenient": 0.6288,
+        "base_clean_val_rows": 800,
+        "reward_mean": 0.5292,
+        "correctness_rate": 0.5295,
+        "compliance_rate": 0.9505,
+        "saturated_groups": 311,
+        "variance_groups": 189,
+        "planned_epochs": 3,
+        "planned_steps": 567
+      }
+    },
+    {
+      "id": "6b1e481ccc12545d656651c1",
+      "purpose": "round: rerun after the fixture-upload fix; 500 prompts (375 rendered/125 real) x8 fresh rollouts from cd93beb6, gated reward, variance groups, LoRA r32/a64 LR 1e-6 cosine, 3 passes over the variance groups, checkpoints every 100, clean_combined_val selection",
+      "status": "completed",
+      "submitted_at": "2026-12-13T14:33:00+07:00",
+      "timeout": "3h",
+      "seconds": 5207,
+      "cost_usd": 7.232,
+      "measured": {
+        "data_prep_seconds": 446,
+        "rollout_prompts": 500,
+        "rollout_rendered": 375,
+        "rollout_real": 125,
+        "rollout_completions": 4000,
+        "rollout_new_tokens_padded": 2980352,
+        "rollout_seconds": 1170,
+        "rollout_tokens_per_second_padded": 2547.2,
+        "base_clean_val_strict": 0.6025,
+        "base_clean_val_lenient": 0.6175,
+        "base_clean_val_rows": 800,
+        "reward_mean": 0.5292,
+        "correctness_rate": 0.5295,
+        "compliance_rate": 0.9505,
+        "saturated_groups": 311,
+        "variance_groups": 189,
+        "epochs": 3,
+        "planned_steps": 567,
+        "training_started_at": "2026-12-13T15:06:25+07:00",
+        "artifacts": {
+          "rollout_evidence": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/round/round2-20261213T072411Z/rollout_evidence.tar.gz",
+          "fixture": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/round/round2-20261213T072411Z/fixture.tar.gz",
+          "final_adapter": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/round/round2-20261213T072411Z/final_adapter.tar.gz",
+          "selected_candidates": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/round/round2-20261213T072411Z/selected_candidates.tar.gz",
+          "train_log": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/round/round2-20261213T072411Z/train.log",
+          "round_report": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/round/round2-20261213T072411Z/round_report.json"
+        },
+        "training_seconds": 2046.8,
+        "training_returncode": 0,
+        "trained_checkpoints": [
+          200,
+          300,
+          400,
+          500,
+          537
+        ],
+        "checkpoint_sweep_clean_val_200rows": {
+          "step_200": {
+            "strict": 0.73,
+            "lenient": 0.765,
+            "paired_delta_vs_base": 0.01
+          },
+          "step_400": {
+            "strict": 0.71,
+            "lenient": 0.745,
+            "paired_delta_vs_base": -0.01
+          },
+          "step_537": {
+            "strict": 0.725,
+            "lenient": 0.77,
+            "paired_delta_vs_base": 0.005
+          }
+        },
+        "selected_candidates": [
+          "rank1-step-0200",
+          "rank2-step-0537"
+        ]
+      }
+    },
+    {
+      "id": "6b1e5cd483f78225c4a24761",
+      "purpose": "select + publish: choose between rank1-step-0200 and rank2-step-0537 on the full 800-row clean_combined_val against the base predictions, run the sealed clean_combined_test once, upload the private adapter + processor + metrics to SmartWhatt/thai-spatial-qwen-hero, verify reload and one image inference from the uploaded files",
+      "status": "completed",
+      "submitted_at": "2026-12-13T15:53:00+07:00",
+      "timeout": "90m",
+      "seconds": 3035,
+      "cost_usd": 4.215,
+      "measured": {
+        "clean_val_800": {
+          "base": {
+            "strict": 0.6025,
+            "lenient": 0.6175
+          },
+          "rank1_step_200": {
+            "strict": 0.6075,
+            "lenient": 0.62875,
+            "delta": 0.005,
+            "candidate_only_correct": 17,
+            "baseline_only_correct": 13,
+            "mcnemar_chi2": 0.3
+          },
+          "rank2_step_537_selected": {
+            "strict": 0.62,
+            "lenient": 0.6425,
+            "delta": 0.0175,
+            "candidate_only_correct": 29,
+            "baseline_only_correct": 15,
+            "mcnemar_chi2": 3.8409
+          }
+        },
+        "decision_rule": "highest strict accuracy on the full 800-row clean_combined_val against the same-run base predictions; sealed test is a one-time consistency check, never a selection input",
+        "clean_test_sealed_800": {
+          "base_strict": 0.5775,
+          "selected_step_537": {
+            "strict": 0.5925,
+            "lenient": 0.61125,
+            "compliance_rate": 0.9875,
+            "delta": 0.015,
+            "candidate_only_correct": 25,
+            "baseline_only_correct": 13,
+            "mcnemar_chi2": 3.1842
+          }
+        },
+        "published": {
+          "repo": "SmartWhatt/thai-spatial-qwen-hero",
+          "private": true,
+          "revision": "234ea21849c925dff300c0df0d8506a8734187a6",
+          "files": 24,
+          "content": "adapter/, native processor/tokenizer/chat template, training_manifest.json, ancestry.json, metrics/ (both candidates clean_val + sealed clean_test), README model card, metrics/paired_summary.json",
+          "reload_verification": {
+            "adapter_weights_identical": true,
+            "greedy_answers_equal": true,
+            "uploaded_files_generate_an_answer": true
+          }
+        },
+        "verdict": "small, direction-consistent continuation gain over the already-RL'd checkpoint: clean_val +0.0175 (McNemar chi2 3.84, boundary), sealed clean_test +0.0150 (chi2 3.18, p~0.07, not significant). Not a base-model gain and not proven at this evaluation size; the existing combined checkpoint remains the recommended submission artifact."
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "name": "hero continuation adapter, selected step 537",
+      "base_checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6ba8e5e5a4d2ed3a03d1e8af3aa208511",
+      "adapter_repo": "SmartWhatt/thai-spatial-qwen-hero",
+      "adapter_revision": "234ea21849c925dff300c0df0d8506a8734187a6",
+      "adapter_path": "adapter/",
+      "staging_artifacts": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/round/round2-20261213T072411Z/",
+      "training": {
+        "variance_groups": 189,
+        "epochs": 3,
+        "steps": 537,
+        "lora_r": 32,
+        "lora_alpha": 64,
+        "learning_rate": 1e-06,
+        "scheduler": "cosine",
+        "seconds": 2046.8
+      }
+    }
+  ],
+  "evaluation": {
+    "status": "measured",
+    "metrics_path": "hf://models/SmartWhatt/thai-spatial-qwen-hero/metrics/",
+    "base_vs_trained": {
+      "clean_combined_val_800": {
+        "base_strict": 0.6025,
+        "trained_strict": 0.62,
+        "paired_delta": 0.0175
+      },
+      "clean_combined_test_800_sealed": {
+        "base_strict": 0.5775,
+        "trained_strict": 0.5925,
+        "paired_delta": 0.015
+      }
+    },
+    "significance": "clean_val McNemar chi2 3.84 (boundary); sealed test chi2 3.18, p~0.07 (not significant)"
+  },
+  "submission_ready": false,
+  "blocker": null,
+  "updated_at": "2026-12-13T16:50:00+07:00",
+  "notes": [
+    "torch 2.11.0+cu130, transformers 5.26.0; merged checkpoint loads with AutoModelForImageTextToText + flash_attention_2",
+    "in-process rollout generation measured 1708.7 padded tokens/s at batch 16 prompts x 8 samples (smoke v2)",
+    "full unified package recovery: 65,843 images / 130,338 QA rows in 388 s; frozen sets pool 2000 (1500 rendered/500 real), clean_combined_val 800 (400+400), sealed test 800 (400+400)",
+    "round2 base clean_combined_val re-measured in-container: strict 0.6025 lenient 0.6175 on 800 rows (round1 measured 0.6112/0.6288; ~1% run-to-run batch-composition variance)",
+    "select job 6b1e5cd483f78225c4a24761 chose rank2 step-537 and published the private hero repo; sealed test was run once on the selected checkpoint only"
+  ]
+}

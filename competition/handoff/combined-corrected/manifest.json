@@ -1,0 +1,288 @@
+{
+ "checkpoint_revision": "combined-corrected-grpo-step1100",
+ "checkpoints": {
+  "adapter": {
+   "adapter_bytes": 84972504,
+   "adapter_sha256": "a4c2ee9437cf9b70baa11430ce5d35fd834f274ed9fe5fddbf6c8fc5e18b378d",
+   "path": "${HALO_DATA_ROOT}/checkpoints/corrected-20261213-grpo-base-gated/gated-75-25-grpo/checkpoint-1100"
+  },
+  "artifact_manifest": {
+   "adapter_dir": "${HALO_DATA_ROOT}/checkpoints/corrected-20261213-grpo-base-gated/gated-75-25-grpo/checkpoint-1100",
+   "dataset": "${HALO_DATA_ROOT}/data/thai-spatial/combined-v11/rl/offline_grpo/train_base_gated.jsonl",
+   "dataset_revision": "v1.1.0 (6c696f3c3265b225f703a565cf9c71a3e2cdf5d5)",
+   "experiment_id": "corrected-20261213-grpo-base-gated",
+   "merged_dir": "${HALO_DATA_ROOT}/checkpoints/basegated/merged-step1100",
+   "merged_files": {
+    "LICENSE": {
+     "bytes": 11544,
+     "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    },
+    "README.md": {
+     "bytes": 77674,
+     "sha256": "39b341d5fe81a7a256393bdec8250cf28d48c346de347a51f40b4eb2ace6fd60"
+    },
+    "chat_template.jinja": {
+     "bytes": 7756,
+     "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    "config.json": {
+     "bytes": 3161,
+     "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+    },
+    "merges.txt": {
+     "bytes": 3353259,
+     "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+    },
+    "model-00001-of-00002.safetensors": {
+     "bytes": 4999096432,
+     "sha256": "08a1277ad5c418a8f919dc93ab181fa677e695b56ad3ab7df6c066c51f46bd04"
+    },
+    "model-00002-of-00002.safetensors": {
+     "bytes": 4320731720,
+     "sha256": "5a8adfcb8c831ccc175ddff4ae0bbade4db91782b72257695436964d8143688a"
+    },
+    "model.safetensors.index.json": {
+     "bytes": 67340,
+     "sha256": "a493d125a8e8d3e99cef5f8a04d3584016028c5bf6f07101a6d2847db01afb6a"
+    },
+    "preprocessor_config.json": {
+     "bytes": 390,
+     "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    "processor_config.json": {
+     "bytes": 1219,
+     "sha256": "53c399f0bb4d4fe86c592f332e5deacad4ea12cfbfe2ce1c8596f1862ac23659"
+    },
+    "tokenizer.json": {
+     "bytes": 19989339,
+     "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f"
+    },
+    "tokenizer_config.json": {
+     "bytes": 1506,
+     "sha256": "44d30b6b485384681a21b3de5073e58439aab66cb650f30f2d3d1073da429af0"
+    },
+    "video_preprocessor_config.json": {
+     "bytes": 385,
+     "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+    },
+    "vocab.json": {
+     "bytes": 6722759,
+     "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    }
+   },
+   "reward": "configs/rl/rewards_gated_auxiliary.yaml",
+   "selected_step": 1100,
+   "starting_model": "Qwen/Qwen3.5-4B",
+   "starting_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+   "training_call": "fc-01M9NXH38M37TW4WPQFYA555JV"
+  },
+  "merged": {
+   "config_json_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+   "files": 14,
+   "index_json_sha256": "a493d125a8e8d3e99cef5f8a04d3584016028c5bf6f07101a6d2847db01afb6a",
+   "path": "${HALO_DATA_ROOT}/checkpoints/basegated/merged-step1100"
+  }
+ },
+ "created_at": "2026-12-13",
+ "dataset": {
+  "clean_eval": "${HALO_DATA_ROOT}/data/thai-spatial/clean-eval-v11",
+  "export": "${HALO_DATA_ROOT}/data/thai-spatial/combined-v11",
+  "group_size": 8,
+  "payload_revision": "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5",
+  "repo_id": "SmartWhatt/thai-spatial-unified",
+  "tag": "v1.1.0",
+  "train_groups": 1228,
+  "training_rows": "${HALO_DATA_ROOT}/data/thai-spatial/combined-v11/rl/offline_grpo/train_base_gated.jsonl"
+ },
+ "deliverables": {
+  "checkpoint_verification": "verification.json",
+  "examples": "examples.md",
+  "learning_curves": "learning_curves.md + learning-curves.svg",
+  "model_card": "model card in the private model repository",
+  "run_ledger": "run_ledger.json"
+ },
+ "evaluation": {
+  "image_free_control": {
+   "image_strict": 0.62,
+   "shortcut_delta": 0.62,
+   "text_only_strict": 0.0
+  },
+  "paired_vs_base": {
+   "clean_test": {
+    "base": 0.4225,
+    "base_only": 27,
+    "candidate": 0.5713,
+    "candidate_only": 146,
+    "delta": 0.1488
+   },
+   "legacy_test": {
+    "base": 0.2825,
+    "base_only": 17,
+    "candidate": 0.39,
+    "candidate_only": 103,
+    "delta": 0.1075
+   }
+  },
+  "prompt_version": "combined_system_th/2",
+  "results": {
+   "clean_test": {
+    "accuracy_lenient": 0.62125,
+    "accuracy_strict": 0.59125,
+    "compliance_rate": 0.9875,
+    "num_rows": 800,
+    "thai_language_consistency_rate": 1.0
+   },
+   "clean_val": {
+    "accuracy_lenient": 0.65,
+    "accuracy_strict": 0.62,
+    "compliance_rate": 0.98875,
+    "num_rows": 800,
+    "thai_language_consistency_rate": 1.0
+   },
+   "legacy_test": {
+    "accuracy_lenient": 0.565,
+    "accuracy_strict": 0.40625,
+    "compliance_rate": 0.99,
+    "num_rows": 800,
+    "thai_language_consistency_rate": 1.0
+   },
+   "legacy_val": {
+    "accuracy_lenient": 0.56,
+    "accuracy_strict": 0.435,
+    "compliance_rate": 0.99,
+    "num_rows": 800,
+    "thai_language_consistency_rate": 1.0
+   },
+   "real_test500": {
+    "accuracy_lenient": 0.558,
+    "accuracy_strict": 0.3,
+    "compliance_rate": 0.974,
+    "num_rows": 500,
+    "thai_language_consistency_rate": 0.996
+   }
+  },
+  "selected_step": 1100,
+  "selection_set": "clean_combined_val"
+ },
+ "experiment_id": "corrected-20261213-grpo-base-gated",
+ "model": {
+  "base_hub_id": "Qwen/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "init_model": "Qwen/Qwen3.5-4B",
+  "init_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "training_mode": "LoRA r32/alpha64 on the text tower, bf16, vision tower frozen, kl_beta 0, LR 1e-6"
+ },
+ "notes": [
+  "corrected question contract: direction answers to direction-seeking questions",
+  "legacy evaluation sets remain available for historical comparison; do not mix contracts",
+  "SFT checkpoints preserved as negative evidence: ${HALO_DATA_ROOT}/checkpoints/combined-sft-v11-final/merged and ${HALO_DATA_ROOT}/checkpoints/combined-sft-lr1e5-final/merged",
+  "obsolete mixed-reward checkpoints preserved: ${HALO_DATA_ROOT}/checkpoints/combined-20261212-grpo-75-25c/combined-75-25-grpo/checkpoint-800 and ${HALO_DATA_ROOT}/checkpoints/combined-20261212-grpo-renderedonly/rendered-only-grpo/checkpoint-400"
+ ],
+ "phase": "phase 2 combined real+rendered, corrected dataset v1.1.0",
+ "publication": {
+  "files": 20,
+  "private": true,
+  "record": "publication.json",
+  "repo_id": "SmartWhatt/thai-spatial-4b-rl-combined",
+  "revision": "cd93beb6ba8e5e5a4d2ed3a03d1e8af3aa208511",
+  "verified": true
+ },
+ "purpose": "correctness-gated offline GRPO from the base policy on the corrected combined 75/25 mixture",
+ "rendered_only_control": {
+  "experiment_id": "corrected-20261213-grpo-rendered-gated",
+  "interpretation": "Within noise of the 75/25 combined arm on the same validation sets (clean val 0.630 both; rendered 0.535 vs 0.530; real 0.735 vs 0.719); no measurable mixture benefit at this budget, so the combined arm is kept for real-photo prompt coverage rather than for a metric gain.",
+  "merged": "${HALO_DATA_ROOT}/checkpoints/rendered-gated-final/merged",
+  "purpose": "Experiment B control: identical base policy, reward, rollouts per prompt and optimizer budget, prompts restricted to the rendered partition",
+  "results": {
+   "clean_val": {
+    "accuracy_lenient": 0.655,
+    "accuracy_strict": 0.63,
+    "by_domain": {
+     "general_real": 0.467,
+     "rendered": 0.535,
+     "thai_real": 0.735
+    },
+    "compliance_rate": 0.99,
+    "thai_language_consistency_rate": 1.0
+   },
+   "legacy_val": {
+    "accuracy_lenient": 0.573,
+    "accuracy_strict": 0.438,
+    "by_domain": {
+     "rendered": 0.532,
+     "thai_real": 0.355
+    },
+    "compliance_rate": 0.99,
+    "thai_language_consistency_rate": 1.0
+   }
+  },
+  "rollout": {
+   "completions": "${HALO_DATA_ROOT}/rollouts/corrected-20261213-rollout-rendered-base/completions.jsonl",
+   "compliance_rate": 0.6173333333333333,
+   "concurrency": 24,
+   "correctness_rate": 0.2886666666666667,
+   "groups": 1500,
+   "max_tokens": 768,
+   "num_rows": 12000,
+   "num_samples": 8,
+   "pool": "rendered-only 1,500 corrected prompts",
+   "reward_mean": 0.287606,
+   "saturated_groups": 678,
+   "seed": 42,
+   "temperature": 1.0,
+   "top_p": 1.0
+  },
+  "training": {
+   "call": "fc-01M9P5CM25CHKRBCJT7ZKVGPRY",
+   "learning_rate": 1e-06,
+   "lora_alpha": 64,
+   "lora_r": 32,
+   "max_completion_length": 768,
+   "output_dir": "${HALO_DATA_ROOT}/checkpoints/corrected-20261213-grpo-rendered-gated/rendered-gated-grpo",
+   "steps": 780,
+   "training_groups": 822
+  }
+ },
+ "reward": {
+  "components": {
+   "answer_format": 0.05,
+   "correctness": 1.0,
+   "thai_final_answer": 0.05,
+   "thai_reasoning": 0.05
+  },
+  "config": "configs/rl/rewards_gated_auxiliary.yaml",
+  "gate_auxiliary_on_correct": true,
+  "normalisation": "each auxiliary term multiplied by the correctness indicator"
+ },
+ "rollouts": {
+  "behaviour_policy": "base Qwen3.5-4B",
+  "completions": "${HALO_DATA_ROOT}/rollouts/corrected-20261213-rollout-base/completions.jsonl",
+  "compliance_rate": 0.6373125,
+  "concurrency": 24,
+  "correctness_rate": 0.325875,
+  "groups": 2000,
+  "max_tokens": 768,
+  "num_rows": 16000,
+  "num_samples": 8,
+  "saturated_groups": 772,
+  "seed": 42,
+  "temperature": 1.0,
+  "top_p": 1.0
+ },
+ "schema_version": "handoff/1.0",
+ "status": "complete",
+ "training": {
+  "call": "fc-01M9NXH38M37TW4WPQFYA555JV",
+  "epochs": 1.0,
+  "gpu": {
+   "count": 1,
+   "type": "H100",
+   "usd_per_gpu_hour": 4.2912
+  },
+  "learning_rate": 1e-06,
+  "output_dir": "${HALO_DATA_ROOT}/checkpoints/corrected-20261213-grpo-base-gated/gated-75-25-grpo",
+  "peak_gpu_memory_mib": 10942,
+  "steps": 1166,
+  "wall_clock_seconds": 4047
+ }
+}

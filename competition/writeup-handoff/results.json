@@ -1,0 +1,1436 @@
+{
+ "schema": "writeup-handoff-results/1.0",
+ "generated_at": "2026-12-13T20:45:00+07:00",
+ "canonical_base": {
+  "path": "competition/hero-20261213/VERIFIED_RESULTS.json",
+  "commit": "414726b6eea52456c9c431f58399394f3e9075f4",
+  "note": "The 14 records with source_tier starting 'canonical' preserve that file's ids and values; enrichment fields were checked against each record's evidence path."
+ },
+ "units": {
+  "accuracy": "fraction of rows; multiply by 100 for percent",
+  "delta": "absolute difference in accuracy (fraction)",
+  "delta_pp": "delta expressed in percentage points",
+  "p": "two-sided McNemar p with continuity correction, erfc(sqrt(chi2/2))"
+ },
+ "contracts": {
+  "C1_clean_val800_combined_repeat": {
+   "description": "clean_combined_val, 800 rows (400 real + 400 rendered), combined paired harness (scripts/evaluate_combined.py), strict symbolic answer match, greedy, prompt combined_system_th/2, max_new_tokens 1024",
+   "model_side": "base Qwen/Qwen3.5-4B @851bf6e8 vs SmartWhatt/thai-spatial-4b-rl-combined @cd93beb6",
+   "n": 800,
+   "real": 400,
+   "rendered": 400,
+   "repeats": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "evidence": "competition/hero-20261213/diagnosis/eval/repeat_eval.json",
+   "notes": "Official repeated competition evaluation, one H200 HF Jobs job (6b1e701c83f78225c4a2675d); greedy passes are byte-identical, so the spread is 0.0 and the three passes are not independent samples of decoding noise."
+  },
+  "C2_clean_val800_native_repeat": {
+   "description": "clean_combined_val, 800 rows, native evaluator (scripts/evaluate.py), strict, same job and seeds as C1",
+   "model_side": "same pair as C1",
+   "n": 800,
+   "repeats": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "evidence": "competition/hero-20261213/diagnosis/eval/repeat_eval.json",
+   "notes": "Differs from C1 only in the scoring contract: 15 questions that both models get right under the native extractor score wrong under the combined one, so both absolute rates shift by 0.01875 and the delta is identical."
+  },
+  "C3_clean_val800_native_single": {
+   "description": "clean_combined_val, 800 rows, native evaluator, single-model frozen evaluation (greedy, seed 0, prompt combined_system_th/2, 1024 max tokens)",
+   "n": 800,
+   "evidence": "competition/handoff/combined-corrected/clean_val_metrics.json",
+   "notes": "Checkpoint-only record: the canonical file ships no base-model counterpart. Do not pair it with C2's base."
+  },
+  "C4_sealed_clean_test800_native": {
+   "description": "sealed clean_combined_test, 800 rows (400 real + 400 rendered), native evaluator, one-shot after model selection",
+   "n": 800,
+   "evidence": "competition/handoff/combined-corrected/clean_test_metrics.json",
+   "notes": "Sealed test: no checkpoint or prompt was selected on it. Single-model record."
+  },
+  "C5_canonical_modal_paired": {
+   "description": "canonical Modal single run: clean_combined_val (800) and sealed clean_combined_test (800), combined paired harness, Modal generation stack (vLLM-served rollout pipeline), one pass per side",
+   "n": 800,
+   "evidence": "competition/handoff/combined-corrected/evaluation_metrics.json",
+   "notes": "Different generation stack from C1/C2: greedy answers move by a few percent across stacks. The ft-hf manifest reports C1 as the result and keeps this pair only in notes."
+  },
+  "C6_legacy_contract": {
+   "description": "legacy combined validation/test contract (pre-correction question wording kept); yes/no-phrased direction rows score a direction gold, so a literal yes/no answer scores zero by construction",
+   "n": 800,
+   "evidence": "competition/handoff/combined-corrected/{legacy_val_metrics.json,legacy_test_metrics.json,evaluation_metrics.json}",
+   "notes": "Never mix with C1-C5."
+  },
+  "C7_mistral_200_legacy": {
+   "description": "fixed 200-row mixed validation (100 real + 100 rendered val-split rows), legacy combined contract, greedy, seed 42",
+   "n": 200,
+   "evidence": "competition/hero-20261213/diagnosis/recovery/mistral/FINDINGS-mistral-recovery.md",
+   "notes": "The round-1 adapter's hero-job evaluation ran a real-only manifest first; the mixed re-evaluation and the diagnostic paired re-run are the comparable records."
+  },
+  "C8_gemma_200_800_clean": {
+   "description": "clean_combined_val: 200-row selection (first 200 rows, all real photos) and 800-row confirmation; native evaluator, greedy",
+   "n": 800,
+   "evidence": "competition/hero-20261213/diagnosis/recovery/gemma/RECOVERY_GEMMA.md",
+   "notes": "The 200-row selection is a subset of the 800 rows, so the 800-row delta is mildly selection-biased toward the candidate."
+  },
+  "C9_muse_200_clean": {
+   "description": "200-row clean validation (100 real + 100 rendered), native strict, greedy, max 768",
+   "n": 200,
+   "evidence": "competition/hero-20261213/diagnosis/recovery/muse/MUSE_RECOVERY.md"
+  },
+  "C10_r2_realimage_val500_test500": {
+   "description": "real-image r2 contract: real-image val500/test500, eval_system_th/1, greedy, thinking mode, max_new_tokens 1024; strict symbolic plus a semantic answer policy",
+   "n": 500,
+   "evidence": "competition/handoff/r2-reward-shape-ablation.json",
+   "notes": "Real-image-only contract; not comparable to C1-C8. The arms differ in init, LR and system turn unless stated."
+  },
+  "C11_combined_sft_clean_val": {
+   "description": "combined SFT screen: clean_combined_val, native evaluator, greedy, prompt combined_system_th/2, 800 rows",
+   "n": 800,
+   "evidence": "competition/COMBINED_UNIFIED_EXPERIMENTS.md sections 4c and 5",
+   "notes": "Narrative table, one pass per checkpoint; the SFT checkpoints were not selected."
+  }
+ },
+ "dataset": {
+  "repo": "SmartWhatt/thai-spatial-unified",
+  "tag": "v1.1.0",
+  "revision": "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5",
+  "visibility": "private at the time of the run",
+  "images": 65843,
+  "real_images": 15843,
+  "rendered_images": 50000,
+  "qa": 130338,
+  "real_qa": 30338,
+  "rendered_qa": 100000,
+  "scenes": 50000,
+  "splits": {
+   "train": {
+    "images": 58020,
+    "qa": 114927
+   },
+   "val": {
+    "images": 3943,
+    "qa": 7772
+   },
+   "test": {
+    "images": 3877,
+    "qa": 7639
+   }
+  },
+  "quarantined": 36,
+  "quarantined_breakdown": "34 contract-invalid ordering rows from v1.0.0 + 2 unrecoverable question-semantics rows",
+  "repaired": 17239,
+  "repaired_breakdown": {
+   "direction": 16737,
+   "label": 481,
+   "ordered": 21
+  },
+  "rows_unchanged": 113099,
+  "payload_files": 47,
+  "payload_bytes": 16300047206,
+  "licenses": {
+   "cc0_1.0": 50403,
+   "public_domain": 100,
+   "cc_by": 10705,
+   "cc_by_sa": 4635,
+   "real_partition": {
+    "cc0": 403,
+    "public_domain": 100,
+    "cc_by": 10705,
+    "cc_by_sa": 4635,
+    "total": 15843
+   },
+   "rendered_partition": {
+    "cc0": 50000,
+    "total": 50000
+   }
+  },
+  "answer_types": {
+   "direction": 91644,
+   "label": 1310,
+   "boolean": 265,
+   "ordered": 26260,
+   "set": 10859
+  },
+  "real_qa_generation": "frozen four-stage Mistral Batch pipeline: (1) visual object grounding with Thai labels and normalized boxes, (2) independent localization verification, (3) deterministic functional-program construction and Thai verbalization, (4) semantic answer verification. The generation config names mistral-large-2512 as the generation, critic and final-generation model; the Qwen4/GLM entries in the same config are pilot/candidate settings, not the frozen pipeline.",
+  "rendered_qa_generation": "50,000 Blender/Cycles scenes rendered from CC0 Poly Haven models, HDRIs and floor textures; QA answers derive from exact scene geometry. Partition credit: Gal1leo2425/Thai-Spatial-3D @c9a0e359.",
+  "labels": "automated verifier accepts (real) and generated-scene geometry (rendered); not human-verified",
+  "source_revisions": {
+   "real": "SmartWhatt/thai-spatial-real-frozen @0262f5c14eed9ffda4d4656513187aa7a73d41f9",
+   "rendered": "Gal1leo2425/Thai-Spatial-3D @c9a0e359a5e79fe0d3149274e6c04d049f1d5bd4"
+  },
+  "evidence": [
+   "SmartWhatt/thai-spatial-unified@6c696f3c metadata/manifest.json, metadata/stats.json, metadata/licenses.json",
+   "competition/hero-20261213/diagnosis/license/license_summary.json",
+   "competition/FINAL_HERO_REPORT.md section 2",
+   "re-count of qa/{train-00000,train-00001,val-00000,test-00000}.parquet at the pinned revision (130,338 rows; 17,239 rows with a non-empty question_correction_method; split counts 114,927/7,772/7,639)"
+  ],
+  "caveat": "The package is a collection of separately licensed works; 4,635 real images are CC BY-SA and carry share-alike on redistribution. metadata/publication.json inside the repo still describes v1.0.0 (130,340 QA, 34 quarantined, revision 0631ad72); cite metadata/manifest.json and the v1.1.0 tag instead."
+ },
+ "records": [
+  {
+   "id": "hf_official_repeat_combined",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "base_checkpoint": "Qwen/Qwen3.5-4B@851bf6e8",
+   "experiment": "combined offline image GRPO (LoRA r32/alpha64, 1,166 steps) vs untouched base",
+   "contract": "C1_clean_val800_combined_repeat",
+   "split": "val",
+   "n": 800,
+   "real": 400,
+   "rendered": 400,
+   "base_strict": 0.44875,
+   "trained_strict": 0.59625,
+   "delta": 0.1475,
+   "delta_pp": 14.75,
+   "base_lenient": 0.5775,
+   "trained_lenient": 0.6175,
+   "base_compliance": 0.725,
+   "trained_compliance": 0.99,
+   "base_thai": 0.775,
+   "trained_thai": 1.0,
+   "paired": {
+    "trained_only": 142,
+    "base_only": 24,
+    "both_correct": 335,
+    "neither_correct": 299,
+    "mcnemar_chi2": 82.4639,
+    "p": 1.076e-19
+   },
+   "repeats": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "passes_byte_identical": true,
+   "spread": 0.0,
+   "decoding": "greedy (temperature 0.0, max_new_tokens 1024)",
+   "compute": {
+    "measurement_job": "HF Jobs 6b1e701c83f78225c4a2675d, 1x H200, 5,231 s, 1.453 GPU-h, $7.27",
+    "training": "1x H100, 4,047 s wall, 1,166 optimizer steps, peak 10,942 MiB (handoff manifest.json); H100 rate $4.2912/h"
+   },
+   "evidence": "competition/hero-20261213/diagnosis/eval/repeat_eval.json",
+   "supporting": [
+    "competition/hero-20261213/diagnosis/eval/REPEAT_EVAL.md",
+    "competition/hero-20261213/diagnosis/eval/repeat_eval_run_record.json",
+    "competition/hero-20261213/submissions/ft-hf/submission.yaml (result block)"
+   ],
+   "class_": "strong",
+   "caveat": "+0.1475 is +14.75 percentage points, not a 14.75 % relative gain. The three seeds are byte-identical passes of greedy decoding, so they demonstrate determinism, not statistical independence. This is the only Qwen result the ft-hf manifest reports."
+  },
+  {
+   "id": "hf_official_repeat_native",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "base_checkpoint": "Qwen/Qwen3.5-4B@851bf6e8",
+   "experiment": "same pair as hf_official_repeat_combined",
+   "contract": "C2_clean_val800_native_repeat",
+   "split": "val",
+   "n": 800,
+   "base_strict": 0.4675,
+   "trained_strict": 0.615,
+   "delta": 0.1475,
+   "base_lenient": 0.63375,
+   "trained_lenient": 0.64375,
+   "base_compliance": 0.725,
+   "trained_compliance": 0.99,
+   "base_thai": 0.775,
+   "trained_thai": 1.0,
+   "paired": {
+    "trained_only": 142,
+    "base_only": 24,
+    "both_correct": 350,
+    "neither_correct": 284,
+    "mcnemar_chi2": 82.4639,
+    "p": 1.076e-19
+   },
+   "repeats": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "passes_byte_identical": true,
+   "decoding": "greedy",
+   "evidence": "competition/hero-20261213/diagnosis/eval/repeat_eval.json",
+   "class_": "strong",
+   "caveat": "Same job and completions as the combined-protocol record; 15 questions score differently under the two extractors, so only the absolute rates move."
+  },
+  {
+   "id": "hf_frozen_native_val",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "experiment": "single-model frozen evaluation of the selected merged checkpoint",
+   "contract": "C3_clean_val800_native_single",
+   "split": "val",
+   "n": 800,
+   "real": 400,
+   "rendered": 400,
+   "strict": 0.62,
+   "lenient": 0.65,
+   "compliance": 0.98875,
+   "thai": 1.0,
+   "by_source": {
+    "thai_real": {
+     "strict": 0.7195,
+     "n": 385
+    },
+    "rendered": {
+     "strict": 0.53,
+     "n": 400
+    },
+    "general_real": {
+     "strict": 0.4667,
+     "n": 15
+    }
+   },
+   "by_answer_type": {
+    "direction": {
+     "strict": 0.7556,
+     "n": 622
+    },
+    "ordered": {
+     "strict": 0.1441,
+     "n": 111
+    },
+    "label": {
+     "strict": 0.2353,
+     "n": 17
+    },
+    "set": {
+     "strict": 0.0,
+     "n": 44
+    },
+    "boolean": {
+     "strict": 1.0,
+     "n": 6
+    }
+   },
+   "by_difficulty": {
+    "easy": {
+     "strict": 0.7689,
+     "n": 264
+    },
+    "medium": {
+     "strict": 0.6398,
+     "n": 447
+    },
+    "hard": {
+     "strict": 0.0787,
+     "n": 89
+    }
+   },
+   "notes": {
+    "set_extractor": "the native generic extractor scores rendered set answers 0.0; the rendered comparator scores the same rows 0.628, an extractor limitation not a spatial failure",
+    "zero_truncation": "0 truncation at the 1,024-token budget"
+   },
+   "evidence": "competition/handoff/combined-corrected/clean_val_metrics.json",
+   "class_": "strong",
+   "caveat": "Single-model value with no base counterpart in the same file. It is 1.9 points above the repeated in-image combined-protocol checkpoint value (0.59625) because the evaluators differ, so it is never paired with the base."
+  },
+  {
+   "id": "hf_frozen_native_test",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "experiment": "single-model sealed-test evaluation (one shot after selection)",
+   "contract": "C4_sealed_clean_test800_native",
+   "split": "test",
+   "n": 800,
+   "real": 400,
+   "rendered": 400,
+   "strict": 0.59125,
+   "lenient": 0.62125,
+   "compliance": 0.9875,
+   "thai": 1.0,
+   "ci95_strict": [
+    0.5575,
+    0.62375
+   ],
+   "by_source": {
+    "thai_real": {
+     "strict": 0.6667,
+     "n": 369
+    },
+    "rendered": {
+     "strict": 0.525,
+     "n": 400
+    },
+    "general_real": {
+     "strict": 0.5484,
+     "n": 31
+    }
+   },
+   "by_answer_type": {
+    "direction": {
+     "strict": 0.7375,
+     "n": 602
+    },
+    "ordered": {
+     "strict": 0.188,
+     "n": 117
+    },
+    "label": {
+     "strict": 0.0968,
+     "n": 31
+    },
+    "set": {
+     "strict": 0.0,
+     "n": 43
+    },
+    "boolean": {
+     "strict": 0.5714,
+     "n": 7
+    }
+   },
+   "evidence": "competition/handoff/combined-corrected/clean_test_metrics.json",
+   "class_": "strong",
+   "caveat": "Sealed set: not used for model or prompt selection. Single-model value."
+  },
+  {
+   "id": "hf_canonical_modal_paired",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "base_checkpoint": "Qwen/Qwen3.5-4B@851bf6e8",
+   "experiment": "canonical Modal single run (different generation stack)",
+   "contract": "C5_canonical_modal_paired",
+   "split": "val/test",
+   "n": 800,
+   "base_strict_val": 0.455,
+   "trained_strict_val": 0.615,
+   "delta_val": 0.16,
+   "base_strict_test": 0.4225,
+   "trained_strict_test": 0.5713,
+   "delta_test": 0.1488,
+   "paired_val": {
+    "trained_only": 149,
+    "base_only": 21
+   },
+   "paired_test": {
+    "trained_only": 146,
+    "base_only": 27
+   },
+   "evidence": "competition/handoff/combined-corrected/evaluation_metrics.json",
+   "class_": "strong (direction and significance) but superseded as the reported number",
+   "caveat": "NOT the repeat measurement. Same 800 items, different generation stack: the checkpoint reads 0.615 here vs 0.59625 in the in-image repeat (+1.9 points) and the base 0.455 vs 0.44875. The ft-hf manifest reports the repeat pair and keeps this in notes."
+  },
+  {
+   "id": "hf_image_free_control",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "experiment": "image-free control (question text only)",
+   "contract": "C3_clean_val800_native_single",
+   "split": "val",
+   "n": 800,
+   "strict": 0.0,
+   "lenient": 0.31875,
+   "image_strict": 0.62,
+   "shortcut_delta": 0.62,
+   "evidence": "competition/handoff/combined-corrected/clean_val_metrics.json (baselines)",
+   "class_": "strong",
+   "caveat": "The lenient 0.31875 is a format-prior score, not spatial accuracy; the strict 0.0 shows the strict metric rewards images."
+  },
+  {
+   "id": "qwen_hero_cont",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-qwen-hero@234ea21849c925dff300c0df0d8506a8734187a6 (adapter continuation of the combined checkpoint)",
+   "base_checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "experiment": "continuation offline GRPO, 537 LoRA steps, 3 passes over 179 groups",
+   "contract": "C1_clean_val800_combined_repeat",
+   "split": "val/test",
+   "n": 800,
+   "base_strict_val": 0.6025,
+   "trained_strict_val": 0.62,
+   "delta_val": 0.0175,
+   "delta_val_pp": 1.75,
+   "base_lenient_val": 0.6175,
+   "trained_lenient_val": 0.6425,
+   "paired_val": {
+    "trained_only": 29,
+    "base_only": 15,
+    "mcnemar_chi2": 3.8409,
+    "p": 0.049
+   },
+   "base_strict_test": 0.5775,
+   "trained_strict_test": 0.5925,
+   "delta_test": 0.015,
+   "delta_test_pp": 1.5,
+   "paired_test": {
+    "trained_only": 25,
+    "base_only": 13,
+    "mcnemar_chi2": 3.1842,
+    "p": 0.073
+   },
+   "repeats": "single 800-row pass per side (sealed test run once)",
+   "decoding": "greedy",
+   "compute": {
+    "training": "1x H200, 2,046.8 s, 537 optimizer steps",
+    "phase-1 ft-hf track spend": "$17.15 of the $150 HF Jobs credit"
+   },
+   "evidence": "competition/hero-20261213/qwen/paired_summary.json",
+   "supporting": [
+    "competition/hero-20261213/qwen/QWEN_HERO_MODEL_CARD.md",
+    "competition/FINAL_HERO_REPORT.md section 8"
+   ],
+   "class_": "preliminary (direction-consistent, not significant)",
+   "caveat": "This is an incremental gain over an already-RL'd checkpoint, not a base-model gain. Validation p is at the 0.05 boundary (canonical 0.049; exact two-sided 0.050) and the sealed test p is 0.073. It is not the submission artifact."
+  },
+  {
+   "id": "gemma_recovery",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Gemma-4-E4B-it",
+   "checkpoint": "google/gemma-4-E4B-it@4ecc2ba6; best checkpoint step 200 of 514",
+   "base_checkpoint": "google/gemma-4-E4B-it@4ecc2ba6",
+   "experiment": "one conservative offline GRPO pass after exposure fixes (514 mixed groups, LR 3e-7, one pass)",
+   "contract": "C8_gemma_200_800_clean",
+   "split": "val",
+   "n": 800,
+   "base": 0.535,
+   "trained": 0.53625,
+   "delta": 0.00125,
+   "delta_pp": 0.125,
+   "base_lenient": 0.54875,
+   "trained_lenient": 0.5525,
+   "by_source": {
+    "real": {
+     "base_strict": 0.65,
+     "trained_strict": 0.6525,
+     "n": 400
+    },
+    "rendered": {
+     "base_strict": 0.42,
+     "trained_strict": 0.42,
+     "n": 400
+    }
+   },
+   "selection_200": {
+    "base_strict": 0.67,
+    "trained_strict": 0.67,
+    "base_lenient": 0.695,
+    "trained_lenient": 0.7,
+    "paired_delta": 0.0,
+    "candidate_only": 2,
+    "base_only": 2
+   },
+   "paired": {
+    "trained_only": 5,
+    "base_only": 4,
+    "p": 1.0
+   },
+   "groups": {
+    "prompts": 1800,
+    "completions": 14400,
+    "variance": 515,
+    "mixed": 514,
+    "all_correct": 546,
+    "all_wrong": 740,
+    "all_correct_pct": 30.3,
+    "all_wrong_pct": 41.1,
+    "mixed_pct": 28.6
+   },
+   "training": {
+    "steps": 514,
+    "learning_rate": 3e-07,
+    "passes": 1,
+    "gpu": "1x H200",
+    "train_seconds": 1852.5,
+    "round_cost_usd": 11.21,
+    "track_recovery_spend_usd": 14.58
+   },
+   "evidence": "competition/hero-20261213/diagnosis/recovery/gemma/RECOVERY_GEMMA.md",
+   "supporting": [
+    "competition/hero-20261213/diagnosis/grpo/GRPO_EXPOSURE_AUDIT.md sections 6.2 and 7"
+   ],
+   "class_": "negative (powered null)",
+   "caveat": "One question of 800: +0.00125 accuracy is +0.125 percentage points. The checkpoint was selected on the first 200 rows of the same 800, so the confirmation is mildly selection-biased in the candidate's favour. The null bounds a conservative direct-RL round; it does not say a larger or KL-anchored round could not help."
+  },
+  {
+   "id": "mistral_original",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Ministral-3-8B",
+   "checkpoint": "round-1 adapter (base mistralai/Ministral-3-8B-Instruct-2512-BF16; base revision not pinned in any run artifact)",
+   "experiment": "image offline GRPO, 304 steps, one pass, LR 1e-6, LoRA r32/alpha64",
+   "contract": "C7_mistral_200_legacy",
+   "split": "val",
+   "n": 200,
+   "real": 100,
+   "rendered": 100,
+   "base_strict": 0.44,
+   "trained_strict": 0.255,
+   "delta": -0.185,
+   "delta_pp": -18.5,
+   "base_lenient": 0.485,
+   "trained_lenient": 0.425,
+   "base_compliance": 0.935,
+   "trained_compliance": 0.89,
+   "by_source": {
+    "real": {
+     "base": 0.49,
+     "trained": 0.16,
+     "n": 100
+    },
+    "rendered": {
+     "base": 0.39,
+     "trained": 0.35,
+     "n": 100
+    }
+   },
+   "paired": {
+    "base_only": 44,
+    "trained_only": 7,
+    "both_correct": 44,
+    "neither_correct": 105,
+    "mcnemar_chi2": 25.4,
+    "p": 4.66e-07
+   },
+   "answer_length": {
+    "base_mean_chars": 180,
+    "trained_mean_chars": 260,
+    "base_max_chars": 573,
+    "trained_max_chars": 1926
+   },
+   "training": {
+    "steps": 304,
+    "passes": 1,
+    "learning_rate": 1e-06,
+    "gpu": "1x H200",
+    "job": "6b1e4025cc12545d65664f20, 2,610 s, $3.62"
+   },
+   "evidence": "competition/hero-20261213/diagnosis/recovery/mistral/recovery-evidence.json",
+   "supporting": [
+    "competition/hero-20261213/FINDINGS-ministral.md"
+   ],
+   "class_": "strong (negative)",
+   "caveat": "A first hero-job pass over a real-only 100-row manifest showed the same direction; the mixed re-evaluation is the recorded number. The run is an optimization/recipe failure by the project's own analysis, but the strict collapse is mostly answer-format drift (see mistral_diagnostic), so this number overstates lost spatial ability."
+  },
+  {
+   "id": "mistral_diagnostic",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Ministral-3-8B",
+   "checkpoint": "round-1 adapter (same weights as mistral_original)",
+   "experiment": "paired diagnostic re-run: same 200 ids, strict and semantic answer policies",
+   "contract": "C7_mistral_200_legacy",
+   "split": "val",
+   "n": 200,
+   "base_strict": 0.445,
+   "trained_strict": 0.265,
+   "delta_strict": -0.18,
+   "base_semantic": 0.46,
+   "trained_semantic": 0.435,
+   "delta_semantic": -0.025,
+   "real": {
+    "base_strict": 0.5,
+    "trained_strict": 0.16,
+    "base_semantic": 0.53,
+    "trained_semantic": 0.5,
+    "n": 100
+   },
+   "rendered": {
+    "base_strict": 0.39,
+    "trained_strict": 0.37,
+    "base_semantic": 0.39,
+    "trained_semantic": 0.37,
+    "n": 100
+   },
+   "answer_style": {
+    "real_n": 100,
+    "base": {
+     "bare_or_short": 69,
+     "relation_phrase": 17,
+     "arrow": 14,
+     "missing": 0
+    },
+    "trained": {
+     "bare_or_short": 26,
+     "relation_phrase": 60,
+     "arrow": 13,
+     "missing": 1
+    }
+   },
+   "base_only_strict_rows": {
+    "n": 37,
+    "with_relation_phrase": 32,
+    "semantically_identical": 18,
+    "genuinely_flipped": 3,
+    "lost_answer_block": 2
+   },
+   "parity": {
+    "stored_completions_rerender_verbatim": "2,560/2,560",
+    "training_prompt_equals_eval_prompt": true,
+    "reward_replay_exact": "2,560/2,560"
+   },
+   "zero_advantage_rows": 0.425,
+   "decoding": "greedy, seed 0 (fixed manifest)",
+   "evidence": "competition/hero-20261213/diagnosis/recovery/mistral/FINDINGS-mistral-recovery.md",
+   "supporting": [
+    "competition/hero-20261213/diagnosis/parity/PROMPT_PARITY_AUDIT.md (ft-mistral row)",
+    "competition/hero-20261213/diagnosis/grpo/GRPO_EXPOSURE_AUDIT.md section 6"
+   ],
+   "class_": "strong (the strict/semantic gap is measured); hypothesis (the causal chain)",
+   "caveat": "The format drift is measured on stored outputs; that it was caused by one specific recipe factor (rendered-heavy mix, rank-skewed advantage, no KL) is a hypothesis from the run's measured data shape, not an isolated ablation."
+  },
+  {
+   "id": "mistral_recovery",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Ministral-3-8B",
+   "checkpoint": "recovery checkpoints 30/60/90/120 (120 steps, LR 2e-7, kl_beta 0.02, filtered real-heavy 120 groups)",
+   "base_checkpoint": "mistralai/Ministral-3-8B-Instruct-2512-BF16 (untouched)",
+   "experiment": "bounded KL-anchored recovery",
+   "contract": "C7_mistral_200_legacy (60-row clean selection)",
+   "split": "val",
+   "n": 60,
+   "base": 0.5167,
+   "ckpt30": 0.5,
+   "ckpt60": 0.4833,
+   "ckpt90": 0.5,
+   "ckpt120": 0.5,
+   "paired_ckpt120": {
+    "both_correct": 30,
+    "base_only": 1,
+    "trained_only": 0,
+    "neither_correct": 29
+   },
+   "training": {
+    "steps": 120,
+    "learning_rate": 2e-07,
+    "kl_beta": 0.02,
+    "gpu": "1x H200",
+    "job": "6b1e776983f78225c4a270cf, 1,434 s, $1.99"
+   },
+   "evidence": "competition/hero-20261213/diagnosis/recovery/mistral/FINDINGS-mistral-recovery.md",
+   "class_": "negative",
+   "caveat": "Restores the base answer-style distribution; no checkpoint beats base and 0 rows are trained-only vs base. The segment is only 60 rows, and this round explicitly did not test whether a larger update under the same filtered mix would gain."
+  },
+  {
+   "id": "muse_original",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Muse-Glimmer-30B",
+   "checkpoint": "round-1 adapter @296 steps",
+   "base_checkpoint": "meta-models/Muse-Glimmer-30B@1297fd7d",
+   "experiment": "offline GRPO on a double-BOS serving path (superseded measurement)",
+   "contract": "C9_muse_200_clean",
+   "split": "val",
+   "n": 200,
+   "base": 0.33,
+   "trained": 0.325,
+   "paired": {
+    "trained_only": 11,
+    "base_only": 10,
+    "p": 1.0
+   },
+   "evidence": "competition/hero-20261213/diagnosis/recovery/muse/MUSE_RECOVERY.md",
+   "class_": "do-not-claim as a trained effect",
+   "caveat": "Invalid comparison: the served prompt carried two BOS tokens while training rows carried one, 405/1,200 sampled turns had no answer and got a fabricated to=user segment, and 447/1,200 completions exceeded the cap. Retained only as the pre-fix baseline."
+  },
+  {
+   "id": "muse_fixed",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "Muse-Glimmer-30B",
+   "checkpoint": "checkpoint-134 after parity fixes; private SmartWhatt/thai-spatial-muse-hero@7ba08ef1",
+   "base_checkpoint": "meta-models/Muse-Glimmer-30B@1297fd7d",
+   "experiment": "recovery round after F1/F2/F4 and drop_degenerate fixes",
+   "contract": "C9_muse_200_clean",
+   "split": "val",
+   "n": 200,
+   "base": 0.355,
+   "trained": 0.375,
+   "delta": 0.02,
+   "delta_pp": 2.0,
+   "base_lenient": 0.535,
+   "trained_lenient": 0.545,
+   "base_compliance": 0.635,
+   "trained_compliance": 0.63,
+   "base_thai": 0.08,
+   "trained_thai": 0.06,
+   "by_source": {
+    "real": {
+     "base": 0.32,
+     "trained": 0.33,
+     "n": 100
+    },
+    "rendered": {
+     "base": 0.39,
+     "trained": 0.42,
+     "n": 100
+    }
+   },
+   "paired": {
+    "trained_only": 9,
+    "base_only": 5,
+    "p": 0.42
+   },
+   "training": {
+    "steps": 134,
+    "learning_rate": 3e-07,
+    "passes": 1,
+    "gpu": "1x H200",
+    "round_job": "6b1e81a383f78225c4a27c7c, 3,374 s, $4.69",
+    "recovery_spend_usd": 9.04
+   },
+   "evidence": "competition/hero-20261213/diagnosis/recovery/muse/MUSE_RECOVERY.md",
+   "class_": "preliminary (not significant)",
+   "caveat": "Not significant at 200 rows (exact McNemar p=0.42); the checkpoint was selected as best of two on the same rows it reports, so the published value is optimistic. Thai reasoning consistency falls 0.08 to 0.06 and the absolute score is far below Qwen/Gemma; the track is not competitive."
+  },
+  {
+   "id": "dataset_contract",
+   "source_tier": "canonical (VERIFIED_RESULTS.json @414726b6)",
+   "family": "dataset",
+   "checkpoint": "SmartWhatt/thai-spatial-unified@6c696f3c (tag v1.1.0)",
+   "experiment": "corrected unified real + rendered release",
+   "contract": "published manifest",
+   "n": 130338,
+   "images": 65843,
+   "real_images": 15843,
+   "rendered_images": 50000,
+   "scenes": 50000,
+   "repaired": 17239,
+   "quarantined": 36,
+   "splits": {
+    "train": {
+     "images": 58020,
+     "qa": 114927
+    },
+    "val": {
+     "images": 3943,
+     "qa": 7772
+    },
+    "test": {
+     "images": 3877,
+     "qa": 7639
+    }
+   },
+   "repaired_breakdown": {
+    "direction": 16737,
+    "label": 481,
+    "ordered": 21
+   },
+   "licenses": {
+    "cc0_1.0": 50403,
+    "public_domain": 100,
+    "cc_by": 10705,
+    "cc_by_sa": 4635,
+    "real_partition": {
+     "cc0": 403,
+     "public_domain": 100,
+     "cc_by": 10705,
+     "cc_by_sa": 4635,
+     "total": 15843
+    },
+    "rendered_partition": {
+     "cc0": 50000,
+     "total": 50000
+    }
+   },
+   "evidence": "SmartWhatt/thai-spatial-unified@6c696f3c metadata/manifest.json",
+   "supporting": [
+    "SmartWhatt/thai-spatial-unified@6c696f3c metadata/manifest.json, metadata/stats.json, metadata/licenses.json",
+    "competition/hero-20261213/diagnosis/license/license_summary.json",
+    "competition/FINAL_HERO_REPORT.md section 2",
+    "re-count of qa/{train-00000,train-00001,val-00000,test-00000}.parquet at the pinned revision (130,338 rows; 17,239 rows with a non-empty question_correction_method; split counts 114,927/7,772/7,639)"
+   ],
+   "class_": "verified (counts re-counted from the shipped QA tables)",
+   "caveat": "The package is a collection of separately licensed works; 4,635 real images are CC BY-SA and carry share-alike on redistribution. metadata/publication.json inside the repo still describes v1.0.0 (130,340 QA, 34 quarantined, revision 0631ad72); cite metadata/manifest.json and the v1.1.0 tag instead."
+  },
+  {
+   "id": "qwen_rendered_only_control",
+   "source_tier": "extra (verified against stored metrics files)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "corrected-20261213-grpo-rendered-gated merged (780 steps, 822 groups, 100% rendered prompts)",
+   "base_checkpoint": "Qwen/Qwen3.5-4B@851bf6e8",
+   "experiment": "Experiment B: identical base policy, gated reward and budget with prompts restricted to the rendered partition",
+   "contract": "C3_clean_val800_native_single",
+   "split": "val",
+   "n": 800,
+   "real": 400,
+   "rendered": 400,
+   "trained_strict": 0.63,
+   "trained_lenient": 0.655,
+   "trained_compliance": 0.99,
+   "trained_thai": 1.0,
+   "trained_by_source": {
+    "thai_real": 0.735,
+    "rendered": 0.535,
+    "general_real": 0.4667
+   },
+   "comparison_note": "the combined arm's stored clean-val metric is 0.620 strict (clean_val_metrics.json); the rendered-only arm reads 0.630",
+   "legacy_val": {
+    "combined": 0.435,
+    "rendered_only": 0.4375
+   },
+   "training": {
+    "steps": 780,
+    "groups": 822,
+    "learning_rate": 1e-06,
+    "gpu": "1x H100"
+   },
+   "evidence": "competition/handoff/combined-corrected/rendered_only_clean_val_metrics.json",
+   "supporting": [
+    "competition/handoff/combined-corrected/rendered_only_legacy_val_metrics.json",
+    "competition/handoff/combined-corrected/manifest.json (rendered_only_control)"
+   ],
+   "class_": "negative (no mixture benefit)",
+   "caveat": "Narrative report section 4c/5 prints 0.630 for BOTH arms ('within noise'), but the stored combined-arm file reads 0.620; the stored files are used here and the discrepancy is flagged. Either way the rendered-only control is at least equal, so the 75/25 mixture has no measured accuracy advantage. Slice differences are a handful of questions on 400-row slices."
+  },
+  {
+   "id": "qwen_canonical_legacy_test",
+   "source_tier": "extra (verified against evaluation_metrics.json)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "base_checkpoint": "Qwen/Qwen3.5-4B@851bf6e8",
+   "experiment": "canonical Modal run, legacy contract",
+   "contract": "C6_legacy_contract",
+   "split": "test",
+   "n": 800,
+   "base_strict": 0.2825,
+   "trained_strict": 0.39,
+   "delta": 0.1075,
+   "paired": {
+    "trained_only": 103,
+    "base_only": 17
+   },
+   "trained_single": {
+    "strict": 0.40625,
+    "lenient": 0.565,
+    "compliance": 0.99,
+    "thai": 1.0
+   },
+   "evidence": "competition/handoff/combined-corrected/evaluation_metrics.json (paired_vs_base.legacy_test, results.legacy_test)",
+   "class_": "strong within the legacy contract only",
+   "caveat": "Legacy contract: yes/no-phrased direction rows have direction golds, so 13.2 % of rows score a correct literal answer as wrong by construction. Never mix with the clean contract; it exists to show why the correction mattered."
+  },
+  {
+   "id": "qwen_sft_combined_5e5",
+   "source_tier": "extra (narrative table; single pass)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "corrected-20261213-sft-combined (1,440 steps, LR 5e-5, 12,119 rows)",
+   "base_checkpoint": "Qwen/Qwen3.5-4B@851bf6e8",
+   "experiment": "combined SFT negative evidence (screen, not selected)",
+   "contract": "C11_combined_sft_clean_val",
+   "split": "val",
+   "n": 800,
+   "base_strict": 0.465,
+   "trained_strict": 0.102,
+   "delta": -0.363,
+   "trained_lenient": 0.606,
+   "trained_compliance": 0.4,
+   "trained_thai": 0.799,
+   "evidence": "competition/COMBINED_UNIFIED_EXPERIMENTS.md section 4c",
+   "class_": "negative",
+   "caveat": "Narrative table only (no per-file metrics in the handoff); one pass, not repeated. The long rendered reasoning traces teach the policy to reason past the 1,024-token evaluation budget."
+  },
+  {
+   "id": "qwen_sft_combined_1e5",
+   "source_tier": "extra (narrative table; single pass)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "corrected-20261213-sft-combined-lr1e5 (1,440 steps, LR 1e-5, 12,119 rows)",
+   "base_checkpoint": "Qwen/Qwen3.5-4B@851bf6e8",
+   "experiment": "combined SFT negative evidence (corrective LR, not selected)",
+   "contract": "C11_combined_sft_clean_val",
+   "split": "val",
+   "n": 800,
+   "base_strict": 0.465,
+   "trained_strict": 0.046,
+   "delta": -0.419,
+   "trained_lenient": 0.552,
+   "trained_compliance": 0.685,
+   "trained_thai": 0.015,
+   "evidence": "competition/COMBINED_UNIFIED_EXPERIMENTS.md section 4c",
+   "class_": "negative",
+   "caveat": "Narrative table only; one pass. Restores the answer contract but loses Thai reasoning entirely."
+  },
+  {
+   "id": "gemma_round1",
+   "source_tier": "extra (superseded by gemma_recovery)",
+   "family": "Gemma-4-E4B-it",
+   "checkpoint": "round-1 final checkpoint (146 steps; 154 variance groups from 600 prompts)",
+   "base_checkpoint": "google/gemma-4-E4B-it@4ecc2ba6",
+   "experiment": "first bounded offline GRPO round (superseded)",
+   "contract": "C8_gemma_200_800_clean",
+   "split": "val",
+   "n": 200,
+   "base": 0.67,
+   "trained": 0.65,
+   "delta": -0.02,
+   "paired": {
+    "trained_only": 0,
+    "base_only": 4,
+    "p": 0.125
+   },
+   "evidence": "competition/FINAL_HERO_REPORT.md sections 7 and 8; competition/hero-20261213/STATUS.md (ft-gemma jobs)",
+   "class_": "superseded (not reproduced by the powered recovery)",
+   "caveat": "The −0.020 did not reproduce in the powered recovery (a null). 446 of 600 prompts were saturated at 8 samples, so the round had little signal."
+  },
+  {
+   "id": "gemma_round2_retry",
+   "source_tier": "extra (superseded by gemma_recovery)",
+   "family": "Gemma-4-E4B-it",
+   "checkpoint": "retry final checkpoint (204 steps; 215 variance groups from 800 prompts)",
+   "base_checkpoint": "google/gemma-4-E4B-it@4ecc2ba6",
+   "experiment": "second bounded round (superseded; stale code bundle ran LR 1e-6, not the authorized 5e-7)",
+   "contract": "C8_gemma_200_800_clean",
+   "split": "val",
+   "n": 200,
+   "base": 0.67,
+   "trained": 0.66,
+   "delta": -0.01,
+   "paired": {
+    "trained_only": 4,
+    "base_only": 2,
+    "p": 0.69
+   },
+   "evidence": "competition/FINAL_HERO_REPORT.md sections 7 and 8; competition/hero-20261213/diagnosis/grpo/GRPO_EXPOSURE_AUDIT.md section 8",
+   "class_": "superseded (not reproduced)",
+   "caveat": "595 of 800 prompts saturated; the authorized retry contract (LR 5e-7 plus checkpoint selection) is not what executed."
+  },
+  {
+   "id": "r2_reward_shape_ablation",
+   "source_tier": "extra (handoff r2 ablation, matched pair)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "r2-r2-gated-aux-sys step475 (gated auxiliary) vs r2-r1b-correctness-sys step475 (correctness-only)",
+   "base_checkpoint": "both continue from the project mixed-SFT checkpoint sft-c-mixed step 490 (private Modal volume path, not recorded as a Hub revision); the untouched Qwen3.5-4B@851bf6e8 reference is 0.310 strict / 0.610 semantic on val500",
+   "experiment": "reward-shape ablation: correctness-only vs correctness-gated auxiliary reward, same init, LR 1e-6, system turn on",
+   "contract": "C10_r2_realimage_val500_test500",
+   "split": "val",
+   "n": 500,
+   "base_strict": 0.74,
+   "trained_strict": 0.788,
+   "delta": 0.048,
+   "base_compliance": 0.86,
+   "trained_compliance": 0.92,
+   "base_thai": 0.1019,
+   "trained_thai": 0.4686,
+   "trained_test": {
+    "strict": 0.812,
+    "semantic": 0.814,
+    "compliance": 0.906,
+    "thai": 0.4257,
+    "correctness_only_test": "not recorded in the ablation file"
+   },
+   "base_test": "not recorded for the correctness-only arm",
+   "arms": {
+    "correctness_only_sys": {
+     "run": "r2-r1b-correctness-sys",
+     "reward": "correctness only (configs/rl/rewards_correctness_only.yaml)",
+     "init": "sft-c-mixed-step490",
+     "learning_rate": 1e-06,
+     "system_turn": true,
+     "steps": 475,
+     "wall_min": 29.6
+    },
+    "gated_auxiliary_sys": {
+     "run": "r2-r2-gated-aux-sys",
+     "reward": "correctness-gated auxiliary (configs/rl/rewards_gated_auxiliary.yaml)",
+     "init": "sft-c-mixed-step490",
+     "learning_rate": 1e-06,
+     "system_turn": true,
+     "steps": 475,
+     "wall_min": 27.0
+    }
+   },
+   "training": {
+    "steps": 475,
+    "learning_rate": 1e-06,
+    "system_turn": true,
+    "gpu": "1x H100 (Modal)"
+   },
+   "evidence": "competition/handoff/r2-reward-shape-ablation.json",
+   "class_": "preliminary (single run per arm on a different contract)",
+   "caveat": "Real-image-only 500-row contract with thinking mode, not the combined clean contract. Only the validation side is paired; the correctness-only arm has no test number. The untransformed grader is the project's semantic+strict policy, not the combined evaluator."
+  },
+  {
+   "id": "r2_other_reward_arms",
+   "source_tier": "extra (handoff r2 ablation, unmatched arms)",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "r2-rl-c-correctness-only step475; r2-r4-base-correctness-sys step475",
+   "experiment": "additional reward-shape arms (different init / LR / system turn)",
+   "contract": "C10_r2_realimage_val500_test500",
+   "split": "val/test",
+   "n": 500,
+   "arms": {
+    "r2-rl-c-correctness-only": {
+     "init": "sft-c-mixed-step490",
+     "system_turn": false,
+     "lr": 2e-06,
+     "val": {
+      "strict": 0.728,
+      "semantic": 0.728,
+      "compliance": 0.84,
+      "thai": 0.1703
+     },
+     "test": {
+      "strict": 0.794,
+      "semantic": 0.798,
+      "compliance": 0.884,
+      "thai": 0.1367
+     }
+    },
+    "r2-r4-base-correctness-sys": {
+     "init": "Qwen/Qwen3.5-4B@851bf6e8",
+     "system_turn": true,
+     "lr": 2e-06,
+     "val": {
+      "strict": 0.348,
+      "semantic": 0.67,
+      "compliance": 0.958,
+      "thai": 0.979
+     }
+    }
+   },
+   "references": {
+    "untouched_base_val": {
+     "strict": 0.31,
+     "semantic": 0.61,
+     "compliance": 0.86,
+     "thai": 0.916
+    },
+    "mixed_sft_c_val": {
+     "strict": 0.454,
+     "semantic": 0.454,
+     "compliance": 0.504,
+     "thai": 0.2597
+    },
+    "direct_rl_from_base_val": {
+     "strict": 0.352,
+     "semantic": 0.678,
+     "compliance": 0.964,
+     "thai": 0.9687
+    }
+   },
+   "evidence": "competition/handoff/r2-reward-shape-ablation.json",
+   "class_": "preliminary",
+   "caveat": "Not part of the matched pair: the first arm has no system turn and a different LR; the second starts from the base model. Correctness-only from a weak SFT init keeps a low strict score in the base-start arm because the literal yes/no answer scores semantic, not strict."
+  }
+ ],
+ "rollout_stats": [
+  {
+   "model": "Qwen3.5-4B",
+   "experiment": "combined corrected RL (published checkpoint)",
+   "prompts": 2000,
+   "completions": 16000,
+   "saturated_groups": 772,
+   "trained_groups": 1228,
+   "saturated_pct": 38.6,
+   "source": "competition/handoff/combined-corrected/manifest.json (rollouts)",
+   "class_": "measured"
+  },
+  {
+   "model": "Qwen3.5-4B",
+   "experiment": "hero continuation",
+   "prompts": 500,
+   "completions": 4000,
+   "saturated_groups": 311,
+   "variance_groups": 189,
+   "saturated_pct": 62.2,
+   "source": "competition/hero-20261213/diagnosis/grpo/GRPO_EXPOSURE_AUDIT.md section 6.2",
+   "class_": "measured"
+  },
+  {
+   "model": "Gemma-4-E4B-it",
+   "experiment": "powered recovery rollout",
+   "prompts": 1800,
+   "completions": 14400,
+   "variance_groups": 515,
+   "mixed_groups": 514,
+   "all_correct": 546,
+   "all_wrong": 740,
+   "all_correct_pct": 30.3,
+   "all_wrong_pct": 41.1,
+   "mixed_pct": 28.6,
+   "correct_count_histogram": {
+    "0": 740,
+    "1": 71,
+    "2": 52,
+    "3": 43,
+    "4": 39,
+    "5": 83,
+    "6": 75,
+    "7": 151,
+    "8": 546
+   },
+   "source": "competition/hero-20261213/diagnosis/recovery/gemma/RECOVERY_GEMMA.md",
+   "class_": "measured"
+  },
+  {
+   "model": "Gemma-4-E4B-it",
+   "experiment": "round 1",
+   "prompts": 600,
+   "saturated_groups": 446,
+   "source": "competition/FINAL_HERO_REPORT.md section 7",
+   "class_": "measured"
+  },
+  {
+   "model": "Gemma-4-E4B-it",
+   "experiment": "round 2 retry",
+   "prompts": 800,
+   "saturated_groups": 585,
+   "source": "competition/FINAL_HERO_REPORT.md section 7",
+   "class_": "measured"
+  },
+  {
+   "model": "Ministral-3-8B",
+   "experiment": "round 1",
+   "prompts": 320,
+   "zero_advantage_groups": 136,
+   "zero_advantage_rows": "1,088/2,560",
+   "zero_advantage_pct": 42.5,
+   "correctness_variance_groups": 168,
+   "source": "competition/hero-20261213/diagnosis/grpo/GRPO_EXPOSURE_AUDIT.md sections 4 and 6.2",
+   "class_": "measured"
+  },
+  {
+   "model": "Muse-Glimmer-30B",
+   "experiment": "round 1",
+   "prompts": 150,
+   "zero_advantage_groups": 82,
+   "zero_advantage_rows": "656/1,200",
+   "zero_advantage_pct": 54.7,
+   "steps_with_zero_grad": 26,
+   "steps": 296,
+   "source": "competition/hero-20261213/diagnosis/grpo/GRPO_EXPOSURE_AUDIT.md sections 4 and 6.2",
+   "class_": "measured"
+  }
+ ],
+ "figures": {
+  "a_dataset_composition": {
+   "record_ids": [
+    "dataset_contract"
+   ],
+   "numbers": {
+    "images": {
+     "real": 15843,
+     "rendered": 50000
+    },
+    "qa": {
+     "train": 114927,
+     "val": 7772,
+     "test": 7639
+    },
+    "qa_by_source": {
+     "real": 30338,
+     "rendered": 100000
+    },
+    "repaired": {
+     "direction": 16737,
+     "label": 481,
+     "ordered": 21,
+     "total": 17239
+    },
+    "quarantined": 36,
+    "licences_images": {
+     "CC0": 50403,
+     "Public domain": 100,
+     "CC BY": 10705,
+     "CC BY-SA": 4635
+    }
+   },
+   "caption": "Dataset v1.1.0: 65,843 images (15,843 real / 50,000 rendered) and 130,338 QA rows (train/val/test 114,927/7,772/7,639). 17,239 real questions were repaired: 16,737 direction, 481 label, 21 ordered; 36 rows are quarantined. Image licence mix: 50,403 CC0, 100 public domain, 10,705 CC BY, 4,635 CC BY-SA. Sources: dataset_contract record; metadata/manifest.json and qa/*.parquet at 6c696f3c."
+  },
+  "b_qwen_official_repeat": {
+   "record_ids": [
+    "hf_official_repeat_combined",
+    "hf_official_repeat_native"
+   ],
+   "numbers": {
+    "combined": {
+     "base": {
+      "strict": 0.44875,
+      "lenient": 0.5775
+     },
+     "trained": {
+      "strict": 0.59625,
+      "lenient": 0.6175
+     }
+    },
+    "native": {
+     "base": {
+      "strict": 0.4675,
+      "lenient": 0.63375
+     },
+     "trained": {
+      "strict": 0.615,
+      "lenient": 0.64375
+     }
+    },
+    "paired": {
+     "trained_only": 142,
+     "base_only": 24,
+     "mcnemar_chi2": 82.4639,
+     "p": 1.076e-19
+    },
+    "n": 800,
+    "real": 400,
+    "rendered": 400,
+    "repeats": 3
+   },
+   "caption": "Qwen3.5-4B base vs combined checkpoint on the official 3-repeat, 800-row clean-validation evaluation (one H200 job; three byte-identical greedy passes per side). Combined protocol: 0.44875 -> 0.59625 strict (+14.75 percentage points; 142/24 discordant; McNemar p=1.1e-19). Native protocol on the same completions: 0.4675 -> 0.615. Source: hf_official_repeat_* records."
+  },
+  "c_reward_shaping": {
+   "record_ids": [
+    "r2_reward_shape_ablation",
+    "r2_other_reward_arms"
+   ],
+   "numbers": {
+    "contract": "real-image val500, eval_system_th/1, thinking mode (NOT the combined clean contract)",
+    "arms": {
+     "mixed_sft_init": {
+      "strict": 0.454,
+      "compliance": 0.504,
+      "thai": 0.2597
+     },
+     "correctness_only_sys": {
+      "strict": 0.74,
+      "compliance": 0.86,
+      "thai": 0.1019
+     },
+     "gated_auxiliary_sys": {
+      "strict": 0.788,
+      "compliance": 0.92,
+      "thai": 0.4686
+     },
+     "correctness_only_nosys": {
+      "strict": 0.728,
+      "compliance": 0.84,
+      "thai": 0.1703
+     },
+     "base_correctness_sys": {
+      "strict": 0.348,
+      "semantic": 0.67,
+      "compliance": 0.958,
+      "thai": 0.979
+     }
+    }
+   },
+   "caption": "Reward-shape ablation on the real-image 500-row contract (not the combined contract). Correctness-only reward with the system turn (r2-r1b-correctness-sys) vs correctness-gated auxiliary reward (r2-r2-gated-aux-sys), same init (sft-c-mixed step 490), same LR 1e-6, same system turn: strict 0.740 -> 0.788, Thai reasoning 0.102 -> 0.469, compliance 0.86 -> 0.92. A correctness-only run without the system turn scores 0.728; starting from the base model with correctness only scores 0.348 strict but 0.670 semantic. Source: r2_reward_shape_ablation record."
+  },
+  "d_cross_model_outcomes": {
+   "record_ids": [
+    "hf_official_repeat_combined",
+    "mistral_diagnostic",
+    "gemma_recovery",
+    "muse_fixed"
+   ],
+   "numbers": {
+    "Qwen3.5-4B": {
+     "contract": "clean val 800, combined harness",
+     "base": 0.44875,
+     "trained": 0.59625
+    },
+    "Ministral-3-8B": {
+     "contract": "legacy 200, strict",
+     "base": 0.445,
+     "trained": 0.265
+    },
+    "Gemma-4-E4B-it": {
+     "contract": "clean val 800, native",
+     "base": 0.535,
+     "trained": 0.53625
+    },
+    "Muse-Glimmer-30B": {
+     "contract": "clean 200, native",
+     "base": 0.355,
+     "trained": 0.375
+    }
+   },
+   "caption": "Base -> trained strict accuracy per family, each on its own contract; the contracts differ in n, data and evaluator, so only the direction of change is comparable across families. Qwen: 0.44875 -> 0.59625 (clean, 800, combined harness). Ministral: 0.445 -> 0.265 (legacy, 200, format drift). Gemma: 0.535 -> 0.53625 (null). Muse: 0.355 -> 0.375 (not significant). Source: d_cross_model_outcomes record ids."
+  },
+  "e_mistral_strict_semantic": {
+   "record_ids": [
+    "mistral_diagnostic"
+   ],
+   "numbers": {
+    "contract": "200-row mixed clean val (100 real + 100 rendered), legacy question wording",
+    "overall": {
+     "base_strict": 0.445,
+     "trained_strict": 0.265,
+     "base_semantic": 0.46,
+     "trained_semantic": 0.435
+    },
+    "real": {
+     "base_strict": 0.5,
+     "trained_strict": 0.16,
+     "base_semantic": 0.53,
+     "trained_semantic": 0.5
+    },
+    "rendered": {
+     "base_strict": 0.39,
+     "trained_strict": 0.37,
+     "base_semantic": 0.39,
+     "trained_semantic": 0.37
+    }
+   },
+   "caption": "Mistral strict vs semantic accuracy. Strict falls 0.445 -> 0.265 overall and 0.500 -> 0.160 on real photos, but the project semantic policy falls only 0.460 -> 0.435 overall and 0.530 -> 0.500 on real photos; rendered is flat. The strict real collapse is mostly answer-format mismatch, not lost spatial grounding. Source: mistral_diagnostic record."
+  },
+  "f_mistral_answer_form": {
+   "record_ids": [
+    "mistral_diagnostic"
+   ],
+   "numbers": {
+    "real_n": 100,
+    "base": {
+     "bare_or_short": 69,
+     "relation_phrase": 17,
+     "arrow": 14,
+     "missing": 0
+    },
+    "trained": {
+     "bare_or_short": 26,
+     "relation_phrase": 60,
+     "arrow": 13,
+     "missing": 1
+    }
+   },
+   "caption": "Mistral answer-block form on the 100 real rows: the round-1 adapter replaces bare direction blocks (69 -> 26) with subject-anchored relation phrases (17 -> 60). The strict comparator accepts only the bare surface on real rows; 32 of the 37 real base-only strict rows carry a relation phrase and 18 of those are semantically identical to base. Source: mistral_diagnostic record."
+  },
+  "g_gemma_saturation": {
+   "record_ids": [
+    "gemma_recovery"
+   ],
+   "numbers": {
+    "prompts": 1800,
+    "correct_count_histogram": {
+     "0": 740,
+     "1": 71,
+     "2": 52,
+     "3": 43,
+     "4": 39,
+     "5": 83,
+     "6": 75,
+     "7": 151,
+     "8": 546
+    },
+    "all_correct": 546,
+    "all_wrong": 740,
+    "mixed": 514,
+    "all_correct_pct": 30.3,
+    "all_wrong_pct": 41.1,
+    "mixed_pct": 28.6
+   },
+   "caption": "Gemma-4-E4B rollout saturation: 8 samples per prompt over 1,800 prompts (14,400 completions). 740 prompts are all-wrong and 546 all-correct, so 71.4 % of prompts carry no correctness gradient; only 514 (28.6 %) are mixed. Source: gemma_recovery record."
+  }
+ },
+ "qwen_base_values_are_different_contracts": {
+  "0.465": "untouched base, clean_combined_val, native evaluator, combined-arm selection table (COMBINED_UNIFIED_EXPERIMENTS.md section 4c); one pass on the selection stack",
+  "0.4675": "untouched base, clean_combined_val, native evaluator, official repeated in-image job (record hf_official_repeat_native)",
+  "0.44875": "untouched base, clean_combined_val, combined evaluator, official repeated in-image job (record hf_official_repeat_combined)",
+  "0.455": "untouched base, clean_combined_val, combined evaluator, canonical Modal single run (record hf_canonical_modal_paired); different generation stack",
+  "rule": "a trained value may only be subtracted from a base value measured on the same evaluator and stack; 0.465 pairs with the 0.620 native frozen checkpoint value at most as a within-contract comparison, never with 0.59625"
+ },
+ "do_not_merge": [
+  "C1/C2 (combined and native evaluators) are separate rows of the same measurement; never average or merge them.",
+  "C5 (canonical Modal generation stack) must never be substituted for C1; the checkpoint differs by ~1.9 points between stacks.",
+  "C6 (legacy contract) must never be pooled with C1-C5.",
+  "C7 (Mistral legacy 200), C8 (Gemma clean), C9 (Muse clean) and C10 (real-image 500) use different data, n and evaluators; only direction of change is comparable across them.",
+  "The 200-row Gemma selection is a subset of its 800-row confirmation; do not treat the two as independent."
+ ]
+}

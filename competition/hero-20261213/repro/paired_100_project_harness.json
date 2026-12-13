@@ -1,0 +1,125 @@
+{
+ "comparison": {
+  "by_skill": {
+   "apparent_size_comparison": {
+    "baseline_accuracy": 1.0,
+    "candidate_accuracy": 1.0,
+    "count": 2,
+    "delta": 0.0
+   },
+   "between_horizontal": {
+    "baseline_accuracy": 0.0,
+    "candidate_accuracy": 0.25,
+    "count": 4,
+    "delta": 0.25
+   },
+   "between_vertical": {
+    "baseline_accuracy": 0.6666666666666666,
+    "candidate_accuracy": 0.6666666666666666,
+    "count": 3,
+    "delta": 0.0
+   },
+   "direction_above_below": {
+    "baseline_accuracy": 0.34375,
+    "candidate_accuracy": 0.5625,
+    "count": 32,
+    "delta": 0.21875
+   },
+   "direction_left_right": {
+    "baseline_accuracy": 0.6071428571428571,
+    "candidate_accuracy": 0.7678571428571429,
+    "count": 56,
+    "delta": 0.1607142857142858
+   },
+   "ordering_horizontal": {
+    "baseline_accuracy": 1.0,
+    "candidate_accuracy": 1.0,
+    "count": 1,
+    "delta": 0.0
+   },
+   "ordering_vertical": {
+    "baseline_accuracy": 0.5,
+    "candidate_accuracy": 0.5,
+    "count": 2,
+    "delta": 0.0
+   }
+  },
+  "by_source": {
+   "real": {
+    "baseline_accuracy": 0.51,
+    "baseline_accuracy_lenient": 0.69,
+    "baseline_only_correct": 4,
+    "both_correct": 47,
+    "candidate_accuracy": 0.68,
+    "candidate_accuracy_lenient": 0.72,
+    "candidate_only_correct": 21,
+    "count": 100,
+    "delta": 0.17000000000000004,
+    "delta_lenient": 0.030000000000000027,
+    "mcnemar_chi2": 10.24,
+    "neither_correct": 28
+   }
+  },
+  "manifest_count": 800,
+  "overall": {
+   "baseline_accuracy": 0.51,
+   "baseline_accuracy_lenient": 0.69,
+   "baseline_only_correct": 4,
+   "both_correct": 47,
+   "candidate_accuracy": 0.68,
+   "candidate_accuracy_lenient": 0.72,
+   "candidate_only_correct": 21,
+   "count": 100,
+   "delta": 0.17000000000000004,
+   "delta_lenient": 0.030000000000000027,
+   "mcnemar_chi2": 10.24,
+   "neither_correct": 28
+  },
+  "paired_count": 100,
+  "unpaired_count": 700
+ },
+ "manifest": {
+  "path": "/tmp/clean_combined_val.json",
+  "realized": {
+   "real": 400,
+   "rendered": 400
+  },
+  "sealed": false,
+  "selection_sha256": "06037eabe5382c4062f20d9a99a540067a487ae7bdfa76689ff2f241834664aa",
+  "sha256": "648476bf52bac49a85a0c640a4963867a8a87a5422a705afe52332d12e0bc508",
+  "split": "val",
+  "total": 800
+ },
+ "mode": "compare",
+ "models": [
+  {
+   "label": "predictions_combined",
+   "summary": {
+    "compliance_rate": 0.98,
+    "count": 100,
+    "format_valid_rate": 0.98,
+    "lenient_accuracy": 0.72,
+    "manifest_count": 800,
+    "missing_count": 700,
+    "reasoning_language_rate": 1.0,
+    "symbolic_accuracy": 0.68,
+    "truncation_rate": 0.0
+   }
+  },
+  {
+   "label": "predictions_combined-2",
+   "summary": {
+    "compliance_rate": 0.73,
+    "count": 100,
+    "format_valid_rate": 0.74,
+    "lenient_accuracy": 0.69,
+    "manifest_count": 800,
+    "missing_count": 700,
+    "reasoning_language_rate": 0.72,
+    "symbolic_accuracy": 0.51,
+    "truncation_rate": 0.07
+   }
+  }
+ ],
+ "schema_version": "combined-eval-metrics/1.0"
+}

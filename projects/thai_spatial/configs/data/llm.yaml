@@ -1,0 +1,43 @@
+# LLM-assisted data synthesis. Every synthetic-data model call goes through one of
+# the three approved inference providers below; no other endpoint is used.
+#
+# Secrets are never stored here: each provider names the environment variable that
+# holds its key. Set only the provider(s) you actually use.
+providers:
+  openrouter:
+    base_url: "https://openrouter.ai/api/v1"
+    api_key_env: OPENROUTER_API_KEY
+  nebius:
+    # Nebius Token Factory, OpenAI-compatible API.
+    base_url: "https://api.tokenfactory.nebius.com/v1"
+    api_key_env: NEBIUS_API_KEY
+  baseten:
+    base_url: "https://inference.baseten.co/v1"
+    api_key_env: BASETEN_API_KEY
+
+# One task = one prompt file under prompts/ + one provider/model choice.
+# Model ids differ per provider and change often; set them explicitly and record
+# the exact ids in the dataset manifest (generation.llm) and the submission.
+tasks:
+  reasoning:
+    provider: openrouter
+    model: ""              # required; e.g. the provider's current strongest reasoning model
+    temperature: 0.7
+    max_tokens: 900
+    max_requests: 50       # hard safety ceiling for one batch
+    headers:
+      # OpenRouter attribution headers; harmless on the other providers' servers.
+      - ["HTTP-Referer", "https://github.com/smartwhatt/halo-private"]
+      - ["X-Title", "Halo Competition Thai Spatial"]
+  verification:
+    provider: openrouter
+    model: ""
+    temperature: 0.0
+    max_tokens: 700
+    max_requests: 50
+  question_variation:
+    provider: openrouter
+    model: ""
+    temperature: 0.9
+    max_tokens: 400
+    max_requests: 50

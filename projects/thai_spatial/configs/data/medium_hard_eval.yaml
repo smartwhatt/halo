@@ -1,0 +1,32 @@
+# Held-out medium/hard evaluation manifest built from the frozen real-image dataset.
+# This is an evaluation artifact, not a training subset and not a human benchmark.
+eval:
+  name: medium_hard_200
+  questions: 200
+  unique_images: 194
+  source_split: validation + test only
+  train_image_overlap: 0
+  structural_bands:
+    intermediate: 170
+    compositional: 30
+  source_groups:
+    thai: 160
+    general: 40
+  answer_types:
+    direction: 86
+    label: 49
+    ordered: 52
+    boolean: 13
+  hub_config: medium_hard_test
+  hub_repo: SmartWhatt/thai-spatial-real-frozen
+  hub_revision: 0262f5c14eed9ffda4d4656513187aa7a73d41f9
+  train_questions: 200
+  train_unique_images: 200
+  test_questions: 200
+  test_unique_images: 194
+  image_overlap: 0
+  near_duplicate_group_overlap: 0
+  data: data/hf_upload_v2/eval/medium_hard_test.parquet
+  manifest: data/hf_upload_v2/eval/medium_hard_splits.manifest.json
+  human_verified: false
+  empirical_difficulty: unset

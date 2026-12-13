@@ -1,0 +1,24 @@
+# Private distribution record for the frozen real-image partition.
+# Do not publish this repository or make the dataset public.
+dataset:
+  repo_id: SmartWhatt/thai-spatial-real-frozen
+  revision: 0262f5c14eed9ffda4d4656513187aa7a73d41f9
+  private: true
+  dataset_version: real-v1.0.0
+  schema_version: hero_frozen/1.0
+  images: 15843
+  training_qa: 30340
+  audit_excluded_qa: 34
+  source_qa: 30374
+  subsets:
+    heuristic_high_confidence: 30335
+    elementary_balanced: 775
+    compositional: 751
+    tier_b_ablation: 30340
+  splits:
+    train: 24929
+    validation: 2772
+    test: 2639
+  local_package: data/hf_upload_v2
+  local_frozen: data/hero_frozen
+  local_training: data/hero_training

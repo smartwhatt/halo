@@ -1,0 +1,49 @@
+# Combined real+rendered post-training: the one Thai system prompt and the fixed run settings.
+#
+# `scripts/prepare_combined_posttrain.py` hashes `system_prompt` into every sealed manifest,
+# samples `rl_pool`, and freezes the two evaluation selections; the rollout, evaluation and
+# reward stages record `prompt_version` so a metric can be traced back to its wording.
+# Keep the prompt in step with the reward parser: the final answer is the only text inside
+# the single <answer>...</answer> block, and an object-order answer lists the object names
+# separated by `->` followed by the relation in parentheses.
+# The behaviour-policy rollout sampling this pipeline expects; the launcher passes the same
+# values to `scripts.generate_rollouts`.
+# The mixed RL prompt pool: `rows` prompts drawn at the main 75/25 rendered/real curriculum.
+# `seed` keeps the sampled ids reproducible across hosts.
+# The fixed validation selection used for model selection; never sampled per run.
+# The sealed final-only test selection; scored once after model selection, never for tuning.
+system_prompt: 'คุณเป็นผู้ช่วยวิเคราะห์ภาพและตอบคำถามเชิงพื้นที่เป็นภาษาไทย
+
+  ให้สังเกตตำแหน่งของวัตถุในภาพอย่างระมัดระวัง แล้วอธิบายเหตุผลสั้น ๆ เป็นภาษาไทย
+  (ไม่เกิน 3 ประโยค)
+
+  จากนั้นเขียนคำตอบสุดท้ายในรูปแบบ <answer>...</answer> เพียงครั้งเดียว
+
+  คำตอบสุดท้ายต้องเป็นภาษาไทยตามที่คำถามกำหนด (เช่น ใช่/ไม่ใช่ ทางซ้าย/ทางขวา หรือจำนวน)
+
+  ถ้าคำถามให้เรียงลำดับวัตถุ ให้เขียนชื่อวัตถุตามลำดับคั่นด้วย -> แล้วตามด้วยความสัมพันธ์ในวงเล็บ
+  เช่น ก -> ข (ก อยู่ทางซ้ายของ ข)
+
+  ห้ามเขียนคำตอบสุดท้ายซ้ำหรืออธิบายเพิ่มเติมนอกบล็อกคำตอบ'
+prompt_version: combined_system_th/2
+rollout:
+  num_samples: 8
+  temperature: 1.0
+  top_p: 1.0
+  max_tokens: 512
+  concurrency: 32
+rl_pool:
+  rows: 2000
+  curriculum: main
+  seed: 42
+eval:
+  name: combined_val
+  split: val
+  per_source: 400
+  seed: 42
+test:
+  name: combined_test
+  split: test
+  per_source: 400
+  seed: 42
+  sealed: true

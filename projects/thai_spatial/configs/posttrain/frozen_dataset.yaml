@@ -1,0 +1,45 @@
+# Private frozen real-image dataset consumed by scripts/prepare_posttrain.py.
+# Do not publish the repository or make the dataset public. The revision, the expected
+# counts and the export layout are the single home of these facts: the preparation CLI
+# reads them from here, so no per-run value is hardcoded in code.
+dataset:
+  repo_id: SmartWhatt/thai-spatial-real-frozen
+  revision: 0262f5c14eed9ffda4d4656513187aa7a73d41f9
+  dataset_version: real-v1.0.0
+  schema_version: hero_frozen/1.0
+  private: true
+  endpoint: https://huggingface.co
+  request_timeout_seconds: 120.0
+  download_retries: 3
+  images: 15843
+  qa: 30340
+  audit: 34
+  image_shards: 32
+  splits:
+    train: 24929
+    val: 2772
+    test: 2639
+  # Data-root-relative layout the preparation CLI writes; shared by every run over this root.
+  raw_cache: cache/hf
+  records: records
+  images_dir: images
+  manifests: manifests
+
+# Deterministic post-training artifacts built from the recovered records.
+posttrain:
+  seed: 42
+  # The frozen generator asked some label-answer questions as yes/no questions ("...หรือไม่?"), which
+  # cannot be answered with the object label they were scored against; selection drops those rows.
+  exclude_yesno_label: true
+  sft:
+    rows: 3000
+    include_all_types: [ordered, boolean, label]
+    fill_type: direction
+  eval:
+    name: val500
+    rows: 500
+    include_all_types: [label, ordered, boolean]
+    fill_type: direction
+  rl_pool:
+    rows: 1500
+    main_rows: 1000

@@ -1,0 +1,68 @@
+# Evaluation defaults for scripts/evaluate.py.
+#
+# This file carries no paths: the QA/image JSONL files, the output directory and
+# the server URL are command-line inputs, so the same config scores a base model
+# and a trained artifact on any host. A command-line flag wins over the value
+# here.
+#
+# `system_prompt` must stay in step with the extraction delimiters under
+# `extraction` and with configs/rl/rewards.yaml: the score counts the answer
+# inside the block, so a model that follows the prompt can be scored exactly.
+system_prompt: |
+  คุณเป็นผู้ช่วยวิเคราะห์ภาพและตอบคำถามเชิงพื้นที่เป็นภาษาไทย
+  ให้สังเกตตำแหน่งของวัตถุในภาพอย่างระมัดระวัง แล้วอธิบายเหตุผลสั้น ๆ เป็นภาษาไทย
+  จากนั้นเขียนคำตอบสุดท้ายในรูปแบบ <answer>...</answer> เพียงครั้งเดียว
+  คำตอบสุดท้ายต้องเป็นภาษาไทยตามที่คำถามกำหนด (เช่น ใช่/ไม่ใช่ ทางซ้าย/ทางขวา หรือจำนวน)
+  ห้ามเขียนคำตอบสุดท้ายซ้ำนอกเครื่องหมาย <answer>
+
+# `prompt_version` names this prompt revision in the run record, so a metric can
+# be traced to the wording that produced it.
+prompt_version: eval_system_th/1
+
+generation:
+  # A deterministic evaluation decodes greedily unless the run overrides it.
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 1024
+
+server:
+  timeout_seconds: 120
+  # Retries apply to HTTP 429, HTTP 5xx, timeouts and connection errors.
+  max_retries: 4
+  backoff_initial_seconds: 1.0
+  backoff_max_seconds: 30.0
+  # Name of the environment variable holding the bearer token, if the server needs one.
+  api_key_env: OPENAI_API_KEY
+  # Rows requested in parallel by the live runner.
+  concurrency: 1
+
+extraction:
+  # `mode` chooses which accuracy columns a run records: strict, lenient, or both
+  # (both is the base-vs-trained comparison mode; --extraction overrides it).
+  # The strict policy is fixed in code (`ExtractionConfig()`): exactly one
+  # well-formed <answer>...</answer> block, and compliance_rate always comes from
+  # it. The lenient policy plus sentence/surface recovery lets a base model that
+  # answers in natural Thai earn accuracy_lenient without faking compliance.
+  mode: both
+  lenient:
+    delimiters: ["<answer>", "</answer>"]
+    require_single: false
+    allow_fallbacks: true
+    fallbacks_compliant: true
+    max_answer_chars: 120
+
+metrics:
+  bootstrap_samples: 2000
+  ci_alpha: 0.05
+  # Slices printed by the CLI table; metrics.json always carries every slice.
+  group_by: [domain, difficulty, task_type, relation_family, language, answer_type]
+
+# `text_only: true` asks the same questions with the image part removed, which
+# measures how much accuracy the image actually adds. `text_only_baseline: true`
+# runs both passes in one command and reports `text_only_shortcut_delta` in
+# metrics.json. The `--text-only` / `--text-only-baseline` flags override these.
+#
+# `--seed` is the single run seed: it is sent as the chat-completions `seed`
+# when the server supports it and seeds the bootstrap confidence interval.
+text_only: false
+text_only_baseline: false

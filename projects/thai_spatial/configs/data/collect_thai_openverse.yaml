@@ -1,0 +1,115 @@
+domain: thai_real
+
+# Thai Openverse search: location x scene-type queries in Thai and English, including
+# Flickr-indexed images (Openverse aggregates Flickr CC photos without a Flickr API key).
+#
+# Anonymous access is 100 requests/min and 1000/day; register a free OAuth client and
+# export OPENVERSE_CLIENT_ID / OPENVERSE_CLIENT_SECRET to raise limits. Openverse
+# license fields are aggregator metadata, so collection runs with
+# `--accept-opt-in` and `licenses.aggregator_claims: opt_in`; every record keeps its
+# license id/URL and attribution.
+openverse:
+  api_url: "https://api.openverse.org/v1/images/"
+  user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+  page_size: 20
+  max_api_interval_seconds: 1.6
+  request_timeout: 30.0
+  token_url: "https://api.openverse.org/v1/auth_tokens/token/"
+  client_id_env: OPENVERSE_CLIENT_ID
+  client_secret_env: OPENVERSE_CLIENT_SECRET
+  queries:
+    - {domain: thai_real, q: 'Bangkok ถนน', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Bangkok street', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Bangkok market', license: "cc0,pdm,by,by-sa", max_results: 60, source: flickr}
+    - {domain: thai_real, q: 'Bangkok market', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Bangkok วัด', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Bangkok temple', license: "cc0,pdm,by,by-sa", max_results: 40, source: flickr}
+    - {domain: thai_real, q: 'Bangkok food', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Bangkok food', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Bangkok แม่น้ำ', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Bangkok river', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Bangkok bus', license: "cc0,pdm,by,by-sa", max_results: 60, source: flickr}
+    - {domain: thai_real, q: 'Bangkok bus', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Chiang Mai วัด', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Chiang Mai temple', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Chiang Mai market', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Chiang Mai market', license: "cc0,pdm,by,by-sa", max_results: 40, source: flickr}
+    - {domain: thai_real, q: 'Chiang Mai ถนน', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Chiang Mai street', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Phuket beach', license: "cc0,pdm,by,by-sa", max_results: 60, source: flickr}
+    - {domain: thai_real, q: 'Phuket beach', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Phuket ตลาด', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Phuket market', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Phuket street', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Phuket street', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Krabi ชายหาด', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Krabi beach', license: "cc0,pdm,by,by-sa", max_results: 40, source: flickr}
+    - {domain: thai_real, q: 'Krabi boat', license: "cc0,pdm,by,by-sa", max_results: 60, source: flickr}
+    - {domain: thai_real, q: 'Krabi boat', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Ayutthaya วัด', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Ayutthaya temple', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Ayutthaya ruins', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Ayutthaya ruins', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Khon Kaen ตลาด', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Khon Kaen market', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Khon Kaen street', license: "cc0,pdm,by,by-sa", max_results: 60, source: flickr}
+    - {domain: thai_real, q: 'Khon Kaen street', license: "cc0,pdm,by,by-sa", max_results: 40, source: flickr}
+    - {domain: thai_real, q: 'Pattaya ชายหาด', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Pattaya beach', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Sukhothai ruins', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Sukhothai ruins', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Kanchanaburi แม่น้ำ', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Kanchanaburi river', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Kanchanaburi bridge', license: "cc0,pdm,by,by-sa", max_results: 60, source: flickr}
+    - {domain: thai_real, q: 'Kanchanaburi bridge', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Thailand ตลาดน้ำ', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Thailand floating market', license: "cc0,pdm,by,by-sa", max_results: 40, source: flickr}
+    - {domain: thai_real, q: 'Thailand street food', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Thailand street food', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Thailand วัด', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Thailand temple', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Thailand beach', license: "cc0,pdm,by,by-sa", max_results: 60, source: flickr}
+    - {domain: thai_real, q: 'Thailand beach', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Thailand หมู่บ้าน', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Thailand village', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Thailand school', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Thailand school', license: "cc0,pdm,by,by-sa", max_results: 40, source: flickr}
+    - {domain: thai_real, q: 'Thailand บ้าน', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Thailand house', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Thailand festival', license: "cc0,pdm,by,by-sa", max_results: 60, source: flickr}
+    - {domain: thai_real, q: 'Thailand festival', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Thailand รถไฟ', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Thailand train station', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Thailand restaurant', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Thailand restaurant', license: "cc0,pdm,by,by-sa", max_results: 40}
+    - {domain: thai_real, q: 'Thailand ตลาดสด', license: "cc0,pdm,by,by-sa", max_results: 60}
+    - {domain: thai_real, q: 'Thailand fresh market', license: "cc0,pdm,by,by-sa", max_results: 40, source: flickr}
+    - {domain: thai_real, q: 'Thailand road', license: "cc0,pdm,by,by-sa", max_results: 60, source: flickr}
+    - {domain: thai_real, q: 'Thailand road', license: "cc0,pdm,by,by-sa", max_results: 40}
+
+licenses:
+  aggregator_claims: opt_in
+
+
+collection:
+  validation:
+    min_width: 640
+    min_height: 480
+    min_bytes: 20000
+    max_bytes: 8000000
+    allowed_formats: [JPEG, PNG, WEBP]
+  dedup:
+    duplicate_max_hamming: 6
+    group_max_hamming: 12
+  download:
+    user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+    min_host_interval_seconds: 1.0
+    max_retries: 4
+    max_backoff_seconds: 20.0
+    backoff_base_seconds: 1.5
+    timeout_seconds: 20.0
+    total_timeout_seconds: 60.0
+    max_bytes: 8000000
+    concurrency: 2
+  max_run_bytes: 3221225472  # 3 GiB bounded sample run budget
+  batch_size: 4

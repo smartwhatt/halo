@@ -1,0 +1,308 @@
+{
+ "schema": "verified-results/1.0",
+ "generated_at": "2026-12-13T20:40:00+07:00",
+ "records": [
+  {
+   "id": "hf_official_repeat_combined",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "experiment": "combined offline GRPO vs base",
+   "contract": "clean_combined_val, combined evaluator, strict symbolic",
+   "split": "val",
+   "n": 800,
+   "real": 400,
+   "rendered": 400,
+   "base": 0.44875,
+   "trained": 0.59625,
+   "delta": 0.1475,
+   "paired": {
+    "candidate_only": 142,
+    "base_only": 24,
+    "mcnemar_chi2": 82.4639,
+    "p": 1.1e-19
+   },
+   "repeats": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "decoding": "greedy",
+   "evidence": "competition/hero-20261213/diagnosis/eval/repeat_eval.json",
+   "note": "Official repeated competition evaluation; byte-identical passes."
+  },
+  {
+   "id": "hf_official_repeat_native",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "experiment": "combined offline GRPO vs base",
+   "contract": "clean_combined_val, native evaluator, strict",
+   "split": "val",
+   "n": 800,
+   "base": 0.4675,
+   "trained": 0.615,
+   "delta": 0.1475,
+   "paired": {
+    "candidate_only": 142,
+    "base_only": 24,
+    "p": 1.1e-19
+   },
+   "repeats": 3,
+   "evidence": "competition/hero-20261213/diagnosis/eval/repeat_eval.json"
+  },
+  {
+   "id": "hf_frozen_native_val",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "experiment": "single-model frozen evaluation",
+   "contract": "clean_combined_val, native evaluator",
+   "split": "val",
+   "n": 800,
+   "strict": 0.62,
+   "lenient": 0.65,
+   "compliance": 0.98875,
+   "thai": 1.0,
+   "by_source": {
+    "thai_real": 0.7195,
+    "rendered": 0.53,
+    "general_real": 0.4667
+   },
+   "evidence": "competition/handoff/combined-corrected/clean_val_metrics.json"
+  },
+  {
+   "id": "hf_frozen_native_test",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "experiment": "single-model frozen evaluation",
+   "contract": "sealed clean_combined_test, native evaluator",
+   "split": "test",
+   "n": 800,
+   "strict": 0.59125,
+   "lenient": 0.62125,
+   "compliance": 0.9875,
+   "thai": 1.0,
+   "by_source": {
+    "thai_real": 0.6667,
+    "rendered": 0.525,
+    "general_real": 0.5484
+   },
+   "evidence": "competition/handoff/combined-corrected/clean_test_metrics.json"
+  },
+  {
+   "id": "hf_canonical_modal_paired",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "experiment": "canonical Modal single run",
+   "contract": "combined paired harness, different generation stack",
+   "split": "val/test",
+   "base_val": 0.455,
+   "trained_val": 0.615,
+   "base_test": 0.4225,
+   "trained_test": 0.5713,
+   "evidence": "competition/handoff/combined-corrected/evaluation_metrics.json",
+   "note": "NOT the repeat measurement; 1.9 points above the in-image repeat on the checkpoint."
+  },
+  {
+   "id": "hf_image_free_control",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined@cd93beb6",
+   "experiment": "image-free control",
+   "contract": "clean_combined_val",
+   "split": "val",
+   "n": 800,
+   "strict": 0.0,
+   "lenient": 0.31875,
+   "image_strict": 0.62,
+   "shortcut_delta": 0.62,
+   "evidence": "competition/handoff/combined-corrected/clean_val_metrics.json"
+  },
+  {
+   "id": "qwen_hero_cont",
+   "family": "Qwen3.5-4B",
+   "checkpoint": "SmartWhatt/thai-spatial-qwen-hero@234ea218",
+   "experiment": "continuation RL",
+   "contract": "clean_combined_val and sealed test, in-image",
+   "split": "val/test",
+   "n": 800,
+   "base_val": 0.6025,
+   "trained_val": 0.62,
+   "delta_val": 0.0175,
+   "paired_val": {
+    "candidate_only": 29,
+    "base_only": 15,
+    "p": 0.049
+   },
+   "base_test": 0.5775,
+   "trained_test": 0.5925,
+   "delta_test": 0.015,
+   "paired_test": {
+    "candidate_only": 25,
+    "base_only": 13,
+    "p": 0.073
+   },
+   "note": "Small, direction-consistent, not significant on the sealed test; not the submission."
+  },
+  {
+   "id": "gemma_recovery",
+   "family": "Gemma-4-E4B-it",
+   "checkpoint": "base 4ecc2ba6; best ckpt step 200",
+   "experiment": "conservative offline GRPO",
+   "contract": "clean_combined_val, 200-row selection and 800-row confirm",
+   "split": "val",
+   "n": 800,
+   "base": 0.535,
+   "trained": 0.53625,
+   "delta": 0.00125,
+   "paired": {
+    "candidate_only": 5,
+    "base_only": 4,
+    "p": 1.0
+   },
+   "groups": {
+    "prompts": 1800,
+    "completions": 14400,
+    "variance": 515,
+    "mixed": 514,
+    "all_correct": 546,
+    "all_wrong": 740
+   },
+   "evidence": "competition/hero-20261213/diagnosis/recovery/gemma/RECOVERY_GEMMA.md",
+   "note": "Null; no checkpoint beats base."
+  },
+  {
+   "id": "mistral_original",
+   "family": "Ministral-3-8B",
+   "checkpoint": "round-1 adapter",
+   "experiment": "image offline GRPO",
+   "contract": "200-row mixed clean val, original evaluation",
+   "split": "val",
+   "n": 200,
+   "base_strict": 0.44,
+   "trained_strict": 0.255,
+   "base_lenient": 0.485,
+   "trained_lenient": 0.425,
+   "by_source": {
+    "real": {
+     "base": 0.49,
+     "trained": 0.16
+    },
+    "rendered": {
+     "base": 0.39,
+     "trained": 0.35
+    }
+   },
+   "evidence": "competition/hero-20261213/diagnosis/recovery/mistral/recovery-evidence.json"
+  },
+  {
+   "id": "mistral_diagnostic",
+   "family": "Ministral-3-8B",
+   "checkpoint": "round-1 adapter",
+   "experiment": "diagnostic paired contract",
+   "contract": "200-row mixed clean val, strict + semantic",
+   "split": "val",
+   "n": 200,
+   "base_strict": 0.445,
+   "trained_strict": 0.265,
+   "base_semantic": 0.46,
+   "trained_semantic": 0.435,
+   "real": {
+    "base_strict": 0.5,
+    "trained_strict": 0.16,
+    "base_semantic": 0.53,
+    "trained_semantic": 0.5
+   },
+   "answer_style": {
+    "base_bare": 69,
+    "trained_bare": 26,
+    "base_relation": 17,
+    "trained_relation": 60
+   },
+   "zero_advantage_rows": 0.425,
+   "evidence": "competition/hero-20261213/diagnosis/recovery/mistral/FINDINGS-mistral-recovery.md",
+   "note": "Strict collapse is largely answer-format drift; semantic real falls 3 points."
+  },
+  {
+   "id": "mistral_recovery",
+   "family": "Ministral-3-8B",
+   "checkpoint": "recovery ckpt 30/60/90/120",
+   "experiment": "filtered, real-heavy, KL-anchored recovery",
+   "contract": "60-row clean selection, strict",
+   "split": "val",
+   "n": 60,
+   "base": 0.5167,
+   "ckpt30": 0.5,
+   "ckpt120_range": [
+    0.4833,
+    0.5
+   ],
+   "evidence": "competition/hero-20261213/diagnosis/recovery/mistral/FINDINGS-mistral-recovery.md",
+   "note": "Restores answer style; no accuracy gain."
+  },
+  {
+   "id": "muse_original",
+   "family": "Muse-Glimmer-30B",
+   "checkpoint": "round-1 adapter",
+   "experiment": "offline GRPO, double-BOS path",
+   "contract": "200-row clean val, original path",
+   "split": "val",
+   "n": 200,
+   "base": 0.33,
+   "trained": 0.325,
+   "paired": {
+    "candidate_only": 11,
+    "base_only": 10,
+    "p": 1.0
+   },
+   "evidence": "competition/hero-20261213/diagnosis/recovery/muse/MUSE_RECOVERY.md"
+  },
+  {
+   "id": "muse_fixed",
+   "family": "Muse-Glimmer-30B",
+   "checkpoint": "ckpt-134 after parity fixes",
+   "experiment": "offline GRPO, single-BOS path",
+   "contract": "200-row clean val, fixed path",
+   "split": "val",
+   "n": 200,
+   "base": 0.355,
+   "trained": 0.375,
+   "delta": 0.02,
+   "paired": {
+    "candidate_only": 9,
+    "base_only": 5,
+    "p": 0.42
+   },
+   "thai_consistency": 0.06,
+   "evidence": "competition/hero-20261213/diagnosis/recovery/muse/MUSE_RECOVERY.md",
+   "note": "Real fixes; gain not significant."
+  },
+  {
+   "id": "dataset_contract",
+   "family": "dataset",
+   "checkpoint": "SmartWhatt/thai-spatial-unified@6c696f3c",
+   "experiment": "v1.1.0",
+   "contract": "published manifest",
+   "images": 65843,
+   "real_images": 15843,
+   "rendered_images": 50000,
+   "qa": 130338,
+   "scenes": 50000,
+   "repaired": 17239,
+   "quarantined": 36,
+   "splits": {
+    "train": {
+     "images": 58020,
+     "qa": 114927
+    },
+    "val": {
+     "images": 3943,
+     "qa": 7772
+    },
+    "test": {
+     "images": 3877,
+     "qa": 7639
+    }
+   },
+   "evidence": "SmartWhatt/thai-spatial-unified@6c696f3c metadata/manifest.json"
+  }
+ ]
+}

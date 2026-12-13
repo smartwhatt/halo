@@ -1,0 +1,100 @@
+# Phase-2 (handoff) real-image matrix: the reward-shape diagnosis and the corrected RL recipe.
+#
+# This phase runs under a unique Modal app and scratch root so it never collides with another session:
+#   THAI_SPATIAL_MODAL_APP=thai-spatial-posttrain-r2
+#   THAI_SPATIAL_MODAL_ROOT=${HALO_DATA_ROOT}/r2
+# Shared read-only inputs: the frozen dataset under ${HALO_DATA_ROOT}/data/thai-spatial, the weight cache under
+# ${HALO_DATA_ROOT}/cache/huggingface, and the first-batch SFT-C checkpoint and rollouts named below.
+schema_version: experiment_matrix/2.1
+halo_release: "1.3.1"
+scratch_root: ${HALO_DATA_ROOT}/r2
+
+model:
+  base_hub_id: Qwen/Qwen3.5-4B
+  base_revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  warm_start: ${HALO_DATA_ROOT}/checkpoints/sft-c-mixed/merged
+  warm_start_revision: sft-c-mixed-step490
+
+dataset:
+  repo_id: SmartWhatt/thai-spatial-real-frozen
+  revision: 0262f5c14eed9ffda4d4656513187aa7a73d41f9
+  dataset_version: real-v1.0.0
+  fixed_eval: {val500: ${HALO_DATA_ROOT}/r2/data/eval/val500/qa.jsonl, test500: ${HALO_DATA_ROOT}/r2/data/eval/test500/qa.jsonl}
+  images: ${HALO_DATA_ROOT}/data/thai-spatial/records/images.jsonl
+  rl_pool: ${HALO_DATA_ROOT}/r2/data/rl/pool_selected_500.manifest.json
+
+compute:
+  gpu_type: H100
+  usd_per_gpu_hour: 4.2912
+
+# All four runs share the same 500-prompt pool, 8 cached completions per prompt, LoRA r32/alpha64 and one
+# epoch (475 optimizer steps). Only the reward shape, the initialisation or the system turn differs, so a
+# row isolates one variable.
+experiments:
+  r2-rl-c-correctness-only:
+    init: warm_start
+    reward_config: configs/rl/rewards_correctness_only.yaml
+    rows: train_correctness_only.jsonl
+    system_turn: false
+    learning_rate: 2.0e-6
+  r2-r1b-correctness-sys:
+    init: warm_start
+    reward_config: configs/rl/rewards_correctness_only.yaml
+    rows: train_sys_correctness.jsonl
+    system_turn: true
+    learning_rate: 1.0e-6
+  r2-r2-gated-aux-sys:
+    init: warm_start
+    reward_config: configs/rl/rewards_gated_auxiliary.yaml
+    rows: train_sys_gated_aux.jsonl
+    system_turn: true
+    learning_rate: 1.0e-6
+  r2-r4-base-correctness-sys:
+    init: base
+    reward_config: configs/rl/rewards_correctness_only.yaml
+    rows: train_base_correctness_sys.jsonl
+    system_turn: true
+    learning_rate: 2.0e-6
+
+reward_shapes:
+  mixed_first_batch:
+    config: configs/rl/rewards.yaml
+    components: {correctness: 1.0, answer_format: 0.1, thai_reasoning: 0.1, thai_final_answer: 0.1}
+    gate_auxiliary_on_correct: false
+    measured_positive_advantage_share_on_incorrect: 0.162
+  correctness_only:
+    config: configs/rl/rewards_correctness_only.yaml
+    components: {correctness: 1.0}
+    measured_positive_advantage_share_on_incorrect: 0.0
+  gated_auxiliary:
+    config: configs/rl/rewards_gated_auxiliary.yaml
+    components: {correctness: 1.0, answer_format: 0.05, thai_reasoning: 0.05, thai_final_answer: 0.05}
+    gate_auxiliary_on_correct: true
+    measured_positive_advantage_share_on_incorrect: 0.0
+
+# Results on the fixed 500-question validation set and the fixed held-out test sample
+# (strict symbolic accuracy, the benchmark policy).
+results:
+  validation:
+    base: 0.310
+    mixed_sft_c: 0.454
+    first_batch_mixed_reward_rl: 0.294
+    r2-rl-c-correctness-only: 0.728
+    r2-r1b-correctness-sys: 0.740
+    r2-r2-gated-aux-sys: 0.788
+    r2-r4-base-correctness-sys: 0.348
+  held_out_test:
+    base: 0.238
+    mixed_sft_c: 0.498
+    r2-rl-c-correctness-only: 0.794
+    r2-r2-gated-aux-sys: 0.812
+  recommended: r2-r2-gated-aux-sys
+  recommended_checkpoint: ${HALO_DATA_ROOT}/r2/checkpoints/r2-r2-gated-aux-sys/{grpo/checkpoint-475,merged}
+  recommended_revision: r2-r2-gated-aux-sys-step475
+  note: >
+    The corrected recipe is the gated-auxiliary reward on system-turn rows from the mixed SFT
+    checkpoint at lr 1e-6: strict 78.8% validation and 81.2% held-out test, 92%/90.6% format
+    compliance, 46.9%/42.6% Thai reasoning consistency. The correctness-only controls reach
+    72.8-74.0% strict but leave reasoning in English (7-12% Thai). The first-batch mixed reward is
+    not recommended: its strict loss is a convention collapse plus positive gradient on wrong
+    answers, documented in competition/handoff/REAL_IMAGE_RL_DIAGNOSIS.md.

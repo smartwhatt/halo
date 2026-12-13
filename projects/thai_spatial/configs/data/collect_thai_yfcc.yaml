@@ -1,0 +1,41 @@
+# Thai images from YFCC100M metadata: the YFCC15M CSV mirror filtered to Thailand
+# coordinates by scripts.yfcc_thailand (no Flickr API key needed). The candidates file
+# lives under the data root; images download from Flickr's CDN `_b` rendition with the
+# recorded original as fallback. NC/ND licenses are rejected by the policy, CC BY is
+# admitted, CC BY-SA uses the opt-in flag.
+domain: thai_real
+
+yfcc:
+  candidates_path: "reports/yfcc_thailand.jsonl"
+  label: yfcc100m
+
+licenses:
+  trusted_license_sources: [wikimedia_commons, flickr, yfcc]
+
+collection:
+  validation:
+    min_width: 640
+    min_height: 480
+    min_bytes: 20000
+    max_bytes: 8000000
+    allowed_formats: [JPEG, PNG, WEBP]
+  dedup:
+    duplicate_max_hamming: 6
+    group_max_hamming: 12
+  download:
+    # Rate limits are per host: the Commons API is queried at 1.1 s (wikimedia above),
+    # while upload.wikimedia.org and Flickr's static hosts are fetched at 0.4 s.
+    user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+    # Wikimedia thumb hosts answer HTTP 429 when this shared LANTA egress IP bursts;
+    # one request per second is sustainable and still finishes the Thai pool.
+    min_host_interval_seconds: 2.2
+    max_retries: 4
+    max_backoff_seconds: 20.0
+    backoff_base_seconds: 1.5
+    timeout_seconds: 20.0
+    total_timeout_seconds: 60.0
+    max_bytes: 8000000
+    concurrency: 1
+  max_run_bytes: 2147483648  # 2 GiB bounded sample run budget
+  batch_size: 4
+  max_consecutive_failures: 40

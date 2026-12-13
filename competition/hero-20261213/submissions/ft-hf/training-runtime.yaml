@@ -1,0 +1,72 @@
+# Reconstructed runtime YAML for the ft-hf checkpoint (step 1100 of corrected-20261213-grpo-base-gated).
+#
+# RECONSTRUCTED from the run manifest — this is NOT the original runtime file. The original was written by
+# the Modal driver on the ${HALO_DATA_ROOT} volume and was never committed. This file starts from the committed
+# basis recipe projects/thai_spatial/configs/rl/offline_grpo-qwen3.5-4b-combined.yaml and applies the values
+# recorded in competition/handoff/combined-corrected/manifest.json:
+#   dataset              -> the corrected gated rows built by scripts/build_combined_grpo_rows.py
+#                           (reward config configs/rl/rewards_gated_auxiliary.yaml was applied when those rows
+#                           were scored; the trainer itself reads no reward config and would refuse a
+#                           `reward` key)
+#   output_dir           -> the run's checkpoint directory on the Modal volume
+#   max_completion_length 768
+#   learning_rate        1.0e-06
+#   LoRA r32 / alpha 64, one epoch
+# The step count (1,166) is emergent, not a config key: 1,228 groups x 8 completions, 5 % internal test
+# carve-out, per-device batch 1 x gradient accumulation 8. The training seed was not recorded; Halo's
+# TrainingArguments default applies.
+#
+# The two paths are the run's PRIVATE Modal-volume paths. To re-run from a download, repoint `dataset` and
+# `output_dir` at the local copy; Halo overrides scalars on the CLI but container fields such as `dataset`
+# stay in the file.
+#
+# Validate before running: this file must be accepted by `scripts/training/grpo/offline.py` (every key is a
+# field of Halo 1.3.1's OfflineGRPOConfig/its bases or a stock TrainingArguments field). It has not been
+# executed after reconstruction (validation.md, gap G4).
+
+model_name_or_path: Qwen/Qwen3.5-4B
+attn_implementation: flash_attention_2
+moe_balancing: none
+bf16: true
+dataset:
+- ${HALO_DATA_ROOT}/data/thai-spatial/combined-v11/rl/offline_grpo/train_base_gated.jsonl
+test_size: 0.05
+images_field: images
+max_pixels: 1003520
+loss_type: grpo
+advantage_method: quantile_norm
+policy_gradient_formulation: prob_weighted
+use_chunked_grpo_logprobs: true
+min_log_prob: -3.0
+generate_eval_examples: false
+max_prompt_length: 8192
+max_completion_length: 768
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-06
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 60
+output_dir: ${HALO_DATA_ROOT}/checkpoints/corrected-20261213-grpo-base-gated/gated-75-25-grpo
+save_steps: 100
+eval_strategy: 'no'
+save_total_limit: 2
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
+pad_token: <|endoftext|>
+eos_token: <|im_end|>
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: .*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))

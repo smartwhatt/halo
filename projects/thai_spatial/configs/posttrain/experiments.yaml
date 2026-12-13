@@ -1,0 +1,87 @@
+# The real-image-only post-training comparison: recipe and launch matrix.
+#
+# Every run below is a stage of `scripts/posttrain_modal.py`; the driver records the actual job id,
+# run directory, GPU samples and estimated cost in `${HALO_DATA_ROOT}/runs/registry.jsonl` and in each run's
+# `result.json`. This file is the declared recipe: the run identifiers name the artifacts, and the
+# exact commands are in the experiment report. Nothing here is read by Halo; the driver merges these
+# overrides into a project YAML and writes the runtime config into the run directory.
+schema_version: experiment_matrix/1.0
+halo_release: "1.3.1"
+
+model:
+  hub_id: Qwen/Qwen3.5-4B
+  revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+
+dataset:
+  repo_id: SmartWhatt/thai-spatial-real-frozen
+  revision: 0262f5c14eed9ffda4d4656513187aa7a73d41f9
+  dataset_version: real-v1.0.0
+  export_dir: ${HALO_DATA_ROOT}/data/thai-spatial/exports/posttrain-v1
+
+# One H100 per run; the runs fit in 80 GB with LoRA in bf16. Prices are the pinned Modal table.
+compute:
+  gpu_type: H100
+  usd_per_gpu_hour: 4.2912
+
+# Fixed evaluation: eval/val500 (500 questions: 363 direction, 89 label, 30 ordered, 18 boolean),
+# greedy decoding, seed 0, strict + lenient extraction, one image-less control pass per model.
+evaluation:
+  qa: eval/val500/qa.jsonl
+  images: eval/val500/images.jsonl
+  split: val
+  rows: 500
+  seed: 0
+  text_only_baseline: true
+  prompt_version: eval_system_th/1
+
+# Cold-start SFT: LoRA on the text tower only, vision tower frozen by the adapter target regex.
+sft:
+  config: configs/sft/qwen3.5-4b-vl-thai-spatial-lora.yaml
+  lora_r: 32
+  lora_alpha: 64
+  lora_dropout: 0.0
+  learning_rate: 5.0e-5
+  warmup_fraction: 0.03
+  epochs: 1
+  max_length: 4096
+  max_pixels: 1003520
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 4
+  seed: 42
+  save_steps: 100
+
+# Offline GRPO: cached behaviour-policy completions, 8 per prompt, symbolic reward as the primary term.
+rl:
+  config: configs/rl/offline_grpo-qwen3.5-4b.yaml
+  reward_config: configs/rl/rewards.yaml
+  group_size: 8
+  max_completion_length: 512
+  max_prompt_length: 8192
+  max_pixels: 1003520
+  learning_rate: 2.0e-6
+  warmup_fraction: 0.03
+  epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  seed: 42
+  save_steps: 50
+
+# The three controlled experiments. B is secondary: A and C are the priority if time or credits run out.
+experiments:
+  A:
+    name: direct-rl
+    cold_start: none
+    rl_prompts: 1000
+    rl_rollout_policy: base
+  B:
+    name: thai-reasoning-cold-start
+    cold_start: sft/thai_text_train.jsonl
+    cold_start_rows: 1121
+    rl_prompts: 1000
+    rl_rollout_policy: sft-b
+  C:
+    name: mixed-cold-start
+    cold_start: sft/mixed_train.jsonl
+    cold_start_rows: 4121
+    rl_prompts: 1000
+    rl_rollout_policy: sft-c

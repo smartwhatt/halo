@@ -1,0 +1,53 @@
+# Combined real+rendered evaluation defaults for scripts/evaluate.py.
+#
+# The system prompt and prompt version are identical to configs/posttrain/combined.yaml (a test
+# keeps them in step): rollouts, training rows and evaluation must share one prompt, or a metric
+# cannot be traced back to the wording that produced it. The rest of the file is the project's
+# evaluation policy (strict + lenient extraction, bootstrap metrics, text-only control mode).
+system_prompt: 'คุณเป็นผู้ช่วยวิเคราะห์ภาพและตอบคำถามเชิงพื้นที่เป็นภาษาไทย
+
+  ให้สังเกตตำแหน่งของวัตถุในภาพอย่างระมัดระวัง แล้วอธิบายเหตุผลสั้น ๆ เป็นภาษาไทย
+  (ไม่เกิน 3 ประโยค)
+
+  จากนั้นเขียนคำตอบสุดท้ายในรูปแบบ <answer>...</answer> เพียงครั้งเดียว
+
+  คำตอบสุดท้ายต้องเป็นภาษาไทยตามที่คำถามกำหนด (เช่น ใช่/ไม่ใช่ ทางซ้าย/ทางขวา หรือจำนวน)
+
+  ถ้าคำถามให้เรียงลำดับวัตถุ ให้เขียนชื่อวัตถุตามลำดับคั่นด้วย -> แล้วตามด้วยความสัมพันธ์ในวงเล็บ
+  เช่น ก -> ข (ก อยู่ทางซ้ายของ ข)
+
+  ห้ามเขียนคำตอบสุดท้ายซ้ำหรืออธิบายเพิ่มเติมนอกบล็อกคำตอบ'
+prompt_version: combined_system_th/2
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 1024
+server:
+  timeout_seconds: 120
+  max_retries: 4
+  backoff_initial_seconds: 1.0
+  backoff_max_seconds: 30.0
+  api_key_env: OPENAI_API_KEY
+  concurrency: 1
+extraction:
+  mode: both
+  lenient:
+    delimiters:
+    - <answer>
+    - </answer>
+    require_single: false
+    allow_fallbacks: true
+    fallbacks_compliant: true
+    max_answer_chars: 120
+metrics:
+  bootstrap_samples: 2000
+  ci_alpha: 0.05
+  group_by:
+  - domain
+  - difficulty
+  - task_type
+  - relation_family
+  - language
+  - answer_type
+text_only: false
+text_only_baseline: false

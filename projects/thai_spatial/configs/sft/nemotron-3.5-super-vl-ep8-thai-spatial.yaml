@@ -1,0 +1,68 @@
+# SFT-VLM — NVIDIA Nemotron 3.5 Super VL (nemotron_h composite, 120B total / 113B routed experts) on our Thai
+# spatial-reasoning IMAGE rows, EP=8 on one 8x B300 node, bf16 full fine-tune of the text tower.
+# Recipe basis: examples/sft/nemotron_h/nemotron-3.5-super-vl-ep8-full.yaml, adjusted for image rows:
+#   * text_only_model removed (the image run loads the multimodal composite class),
+#   * packing removed (image rows cannot be packed on the VLM path),
+#   * moe_balancing / fp32_grad_reduce / expert_parallel_size kept from the reference recipe,
+#   * no min_pixels / max_pixels: the Nemotron image processor refuses pixel-count bounds,
+#   * attn_implementation left unset (FA4 auto-selects on Blackwell),
+#   * max_length 8192, about 168 GB allocated per rank measured for image SFT at EP8 on 8x B300.
+# See agent-docs/models/nemotron-h.md and agent-docs/training-methods/sft.md#vision-language-models.
+# Rows: `python -m scripts.export_halo ...` writes halo/sft/train.jsonl (one image per row).
+# Launch: torchrun --nproc_per_node=8 scripts/training/sft.py <this config>
+
+# --- Model ---
+model_name_or_path: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16
+moe_balancing: bias_update              # the router's own e_score_correction_bias; the forward has no aux-loss route
+freeze_vision_tower: true               # train the text tower on image rows; the tower stays at its release weights
+
+# --- Dataset ---
+dataset:
+- /data/thai-spatial/sft/train.jsonl
+conversation_field: messages
+images_field: images
+test_size: 0.05
+
+# --- Parallelism & MoE precision (EP=8: 512 routed experts -> 64/rank, one dispatch group on 8 GPUs) ---
+expert_parallel_size: 8
+fp32_grad_reduce: true                  # fp32 gradient reduction for the replicated non-expert parameters
+
+# --- Attention & sequence (no packing on image rows; no pixel bounds for this processor) ---
+max_length: 8192
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8          # 1 x 8 x 8 GPUs = a 64-sequence effective batch
+num_train_epochs: 1.0
+
+# --- Optimizer & LR schedule ---
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 32
+
+# --- Checkpointing & evaluation (each save ~241 GB) ---
+output_dir: /data/thai-spatial/ckpt/nemotron-3.5-super-vl-ep8-thai-spatial
+save_steps: 1000
+eval_strategy: steps
+eval_steps: 300
+save_total_limit: 1
+save_only_model: true
+
+# --- Logging (competition runs turn logging off) ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loading ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+
+# --- Completion masking, tokens & chat template ---
+# The tokenizer pads with its eos, <|im_end|>; <unk> is the pad id the release's config records.
+train_on_completions_only: true        # mask the prompt: only the assistant reasoning + answer block trains
+pad_token: <unk>
+assistant_message_template: "<|im_start|>assistant\n"
+
+# --- PEFT ---
+use_peft: false

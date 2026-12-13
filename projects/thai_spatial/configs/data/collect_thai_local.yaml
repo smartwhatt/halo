@@ -1,0 +1,93 @@
+# Thai collection profile for a workstation/consumer connection. Wikimedia throttles
+# some shared datacenter egress IPs, so Thai images are collected from a host where
+# the thumb CDN answers (as of the 2026-12-09 run: fast, no 429); the LANTA-side
+# config keeps the gentler 1.0 s / 2-worker pacing.
+#
+# Everything else is identical to configs/data/collect_thai.yaml; keep the two files
+# in sync when the query plan changes.
+#
+#   python -m scripts.collect --source wikimedia_commons \
+#       --config configs/data/collect_thai_local.yaml --data-root <root> --limit 25000
+
+domain: thai_real
+
+wikimedia:
+  api_url: "https://commons.wikimedia.org/w/api.php"
+  user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+  thumb_width: 1280
+  min_api_interval_seconds: 1.1
+  request_timeout: 30.0
+  verify_ssl: true
+  max_files_per_query: 2000
+  queries:
+    - {domain: thai_real, search: 'deepcat:"Markets in Thailand" filetype:bitmap', max_results: 800}
+    - {domain: thai_real, search: 'deepcat:"Markets in Bangkok" filetype:bitmap', max_results: 700}
+    - {domain: thai_real, search: 'deepcat:"Floating markets in Thailand" filetype:bitmap', max_results: 300}
+    - {domain: thai_real, search: 'deepcat:"Street food in Thailand" filetype:bitmap', max_results: 500}
+    - {domain: thai_real, search: 'deepcat:"Cuisine of Thailand" filetype:bitmap', max_results: 1200}
+    - {domain: thai_real, search: 'deepcat:"Restaurants in Thailand" filetype:bitmap', max_results: 700}
+    - {domain: thai_real, search: 'deepcat:"Buses in Thailand" filetype:bitmap', max_results: 900}
+    - {domain: thai_real, search: 'deepcat:"Transport in Thailand" filetype:bitmap', max_results: 1200}
+    - {domain: thai_real, search: 'deepcat:"Public transport in Thailand" filetype:bitmap', max_results: 1200}
+    - {domain: thai_real, search: 'deepcat:"Streets in Bangkok" filetype:bitmap', max_results: 1200}
+    - {domain: thai_real, search: 'deepcat:"Streets in Thailand" filetype:bitmap', max_results: 1200}
+    - {domain: thai_real, search: 'deepcat:"Roads in Thailand" filetype:bitmap', max_results: 1200}
+    - {domain: thai_real, search: 'deepcat:"Temples in Thailand" filetype:bitmap', max_results: 500}
+    - {domain: thai_real, search: 'deepcat:"Interiors in Thailand" filetype:bitmap', max_results: 800}
+    - {domain: thai_real, search: 'deepcat:"Schools in Thailand" filetype:bitmap', max_results: 700}
+    - {domain: thai_real, search: 'deepcat:"Houses in Thailand" filetype:bitmap', max_results: 800}
+    - {domain: thai_real, search: 'deepcat:"Villages in Thailand" filetype:bitmap', max_results: 900}
+    - {domain: thai_real, search: 'deepcat:"Agriculture in Thailand" filetype:bitmap', max_results: 1200}
+    - {domain: thai_real, search: 'deepcat:"People of Thailand" filetype:bitmap', max_results: 1600}
+    - {domain: thai_real, search: 'deepcat:"Buildings in Thailand" filetype:bitmap', max_results: 1600}
+    - {domain: thai_real, search: 'deepcat:"Shops in Thailand" filetype:bitmap', max_results: 500}
+    - {domain: thai_real, search: 'deepcat:"Chiang Mai" filetype:bitmap', max_results: 1000}
+    - {domain: thai_real, search: 'deepcat:"Khon Kaen" filetype:bitmap', max_results: 600}
+  category_roots:
+    - {domain: thai_real, category: "Markets in Thailand", max_depth: 2, max_files: 900, max_categories: 60}
+    - {domain: thai_real, category: "Streets in Thailand", max_depth: 2, max_files: 1500, max_categories: 80}
+    - {domain: thai_real, category: "Buildings in Thailand", max_depth: 1, max_files: 3000, max_categories: 150}
+    - {domain: thai_real, category: "Public transport in Thailand", max_depth: 1, max_files: 2500, max_categories: 120}
+    - {domain: thai_real, category: "Cuisine of Thailand", max_depth: 1, max_files: 2500, max_categories: 120}
+    - {domain: thai_real, category: "Agriculture in Thailand", max_depth: 1, max_files: 1500, max_categories: 80}
+    - {domain: thai_real, category: "People of Thailand", max_depth: 1, max_files: 1200, max_categories: 80}
+    - {domain: thai_real, category: "Houses in Thailand", max_depth: 1, max_files: 1200, max_categories: 80}
+
+flickr:
+  api_url: "https://api.flickr.com/services/rest/"
+  api_key_env: FLICKR_API_KEY
+  user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+  per_page: 250
+  preferred_size: "b"
+  max_api_interval_seconds: 1.0
+  request_timeout: 30.0
+  max_results_per_query: 500
+  queries:
+    - {domain: thai_real, text: "Bangkok street market", license_ids: [4, 9, 10, 11], max_results: 200}
+    - {domain: thai_real, geo: {lat: 13.7563, lon: 100.5018, radius_km: 20}, license_ids: [4, 9, 10, 11], max_results: 200}
+
+collection:
+  validation:
+    min_width: 640
+    min_height: 480
+    min_bytes: 20000
+    max_bytes: 8000000
+    allowed_formats: [JPEG, PNG, WEBP]
+  dedup:
+    duplicate_max_hamming: 6
+    group_max_hamming: 12
+  download:
+    user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+    # Wikimedia throttles even consumer egress when thumbnail requests exceed ~1/s;
+    # stay at the documented bot cadence so the long overnight run never bursts.
+    min_host_interval_seconds: 1.0
+    max_retries: 4
+    max_backoff_seconds: 30.0
+    backoff_base_seconds: 1.5
+    timeout_seconds: 20.0
+    total_timeout_seconds: 60.0
+    max_bytes: 8000000
+    concurrency: 1
+  max_run_bytes: 25769803776  # 24 GiB
+  batch_size: 4
+  max_consecutive_failures: 120

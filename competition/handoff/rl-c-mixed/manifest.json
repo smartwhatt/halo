@@ -1,0 +1,334 @@
+{
+ "schema_version": "handoff/1.0",
+ "experiment_id": "rl-c-mixed",
+ "phase": "first-batch real-image only",
+ "status": "complete",
+ "created_at": "2026-12-12",
+ "purpose": "offline GRPO after mixed SFT: format/Thai recovery that gives back accuracy",
+ "method": "offline GRPO (Halo-native, image groups)",
+ "checkpoint_revision": "rl-c-mixed-step475",
+ "halo": {
+  "release": "1.3.1",
+  "trainer_image_hopper": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+  "vllm_image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1",
+  "trainer_script_sft": "/workspace/scripts/training/sft.py",
+  "trainer_script_grpo": "/workspace/scripts/training/grpo/offline.py",
+  "merge_script": "/workspace/scripts/after_training/merge_peft_adapters.py --streaming"
+ },
+ "model": {
+  "base_hub_id": "Qwen/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "family": "qwen3_5 (composite: language model + vision tower)",
+  "init_model": "${HALO_DATA_ROOT}/checkpoints/sft-c-mixed/merged",
+  "init_revision": "sft-c-mixed-step490",
+  "training_mode": "LoRA r32/alpha64 on the text tower, bf16, vision tower frozen, kl_beta 0 (no reference model)"
+ },
+ "checkpoints": {
+  "adapter_path": "${HALO_DATA_ROOT}/checkpoints/rl-c-mixed/grpo/checkpoint-475/adapter_model.safetensors",
+  "adapter_sha256": "f3145ae59a5707b46e21a4db9ff1ae83b63ce2cee72684ccd7e431ec601bbc22",
+  "adapter_bytes": 84972504,
+  "merged_path": "${HALO_DATA_ROOT}/checkpoints/rl-c-mixed/merged",
+  "merged_files": 16,
+  "merged_bytes": 9350067293,
+  "merged_config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+  "merged_index_sha256": "a493d125a8e8d3e99cef5f8a04d3584016028c5bf6f07101a6d2847db01afb6a"
+ },
+ "data": {
+  "repo_id": "SmartWhatt/thai-spatial-real-frozen",
+  "revision": "0262f5c14eed9ffda4d4656513187aa7a73d41f9",
+  "dataset_version": "real-v1.0.0",
+  "images": "${HALO_DATA_ROOT}/data/thai-spatial/records/images.jsonl",
+  "grpo_dataset": "${HALO_DATA_ROOT}/data/thai-spatial/exports/posttrain-v1/rl/offline_grpo/train_c.jsonl",
+  "groups": 500,
+  "group_size": 8,
+  "prompt_pool": "${HALO_DATA_ROOT}/r2/data/rl/pool_selected_500.manifest.json",
+  "prompt_pool_note": "selected by non-saturated base-policy success; the pool manifest carries the behaviour-policy stamp"
+ },
+ "reward": {
+  "config": "configs/rl/rewards.yaml",
+  "file_sha256": "5521eb617a3fdf7653b849fd7241450db076f9110590c99f20a86ac17ff0f9a9",
+  "components": {
+   "correctness": 1.0,
+   "answer_format": 0.1,
+   "thai_reasoning_language": 0.1,
+   "thai_final_answer_language": 0.1
+  },
+  "normalisation": "sum of components; correctness gated on a compliant <answer> extraction"
+ },
+ "rollouts": {
+  "behaviour_policy": "sft-c-mixed (served name sft-c, checkpoint step 490)",
+  "completions": "${HALO_DATA_ROOT}/rollouts/rollout-sft-c-pool500/completions.jsonl",
+  "num_rows": 4000,
+  "num_samples": 8,
+  "seed": 0,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 512,
+  "concurrency": 32,
+  "prompt_tokens": 3116176,
+  "completion_tokens": 856677,
+  "wall_clock": "7.5 min",
+  "policy_stamp_note": "the rollout manifest's policy.model_revision is null because the serve job passed the served name only; the checkpoint is the SFT-C merged step-490 model"
+ },
+ "training": {
+  "stage": "grpo",
+  "config_on_volume": "${HALO_DATA_ROOT}/runs/rl-c-mixed/grpo-20261212T124315Z/config.yaml",
+  "run_dir": "${HALO_DATA_ROOT}/runs/rl-c-mixed/grpo-20261212T124315Z",
+  "output_dir": "${HALO_DATA_ROOT}/checkpoints/rl-c-mixed/grpo",
+  "steps": 475,
+  "hyperparameters": {
+   "loss_type": "grpo",
+   "advantage_method": "quantile_norm",
+   "policy_gradient_formulation": "prob_weighted",
+   "use_chunked_grpo_logprobs": true,
+   "kl_beta": 0.0,
+   "learning_rate": 2e-06,
+   "warmup_fraction": 0.03,
+   "num_train_epochs": 1.0,
+   "per_device_train_batch_size": 1,
+   "gradient_accumulation_steps": 8,
+   "max_prompt_length": 8192,
+   "max_completion_length": 512,
+   "min_log_prob": -3.0,
+   "seed": 42,
+   "lora": {
+    "r": 32,
+    "alpha": 64,
+    "dropout": 0.0
+   }
+  },
+  "wall_clock_seconds": 1824.0,
+  "wall_clock": "30.4 min",
+  "peak_gpu_memory_mib": 10814,
+  "gpu": {
+   "type": "H100",
+   "count": 1,
+   "usd_per_gpu_hour": 4.2912
+  },
+  "throughput": {
+   "steps_per_second": 0.2604,
+   "group_updates": 500,
+   "sequence_forwards": 30400
+  },
+  "estimated_cost_usd": 2.174208
+ },
+ "evaluation": {
+  "fixed_sets": {
+   "val500": {
+    "path": "${HALO_DATA_ROOT}/r2/data/eval/val500/qa.jsonl",
+    "sha256": "1ccb1c1046a2d955c113444fa726099cff0d87287c58ccdb7c961ce02c4d105d",
+    "rows": 500,
+    "selection": "the fixed comparison set of the first batch, snapshotted from posttrain-v1/eval/val500_run",
+    "image_free_control": true
+   },
+   "test500": {
+    "path": "${HALO_DATA_ROOT}/r2/data/eval/test500/qa.jsonl",
+    "sha256": "de1a38e7c970d29e45348c2d90b2fa47def02087bd515b6da869b4fabad64844",
+    "rows": 500,
+    "selection": "split=test, first 500 rows in the recovered records order, snapshotted before evaluation"
+   }
+  },
+  "decoding": "greedy, seed 0, max_new_tokens 1024, native thinking mode, eval system prompt eval_system_th/1",
+  "val": {
+   "overall": {
+    "accuracy_strict": 0.294,
+    "accuracy_ci95": [
+     0.254,
+     0.336
+    ],
+    "accuracy_lenient": 0.53,
+    "compliance_rate": 0.852,
+    "thai_language_consistency_rate": 0.958,
+    "unparseable_answers": 309,
+    "num_rows": 500
+   },
+   "by_answer_type": {
+    "boolean": {
+     "accuracy": 0.7777777777777778,
+     "accuracy_lenient": 0.7777777777777778,
+     "accuracy_strict": 0.7777777777777778,
+     "compliance_rate": 0.8888888888888888,
+     "final_answer_compliance_rate": 0.8888888888888888,
+     "joint_accuracy_and_compliance": 0.7777777777777778,
+     "joint_accuracy_lenient_and_compliance": 0.7777777777777778,
+     "num_compliant": 16,
+     "num_correct": 14,
+     "num_correct_lenient": 14,
+     "num_joint": 14,
+     "num_joint_lenient": 14,
+     "num_rows": 18,
+     "num_thai_consistent": 18,
+     "thai_language_consistency_rate": 1.0,
+     "unparseable_answers": 2,
+     "unparseable_answers_lenient": 1
+    },
+    "direction": {
+     "accuracy": 0.2871536523929471,
+     "accuracy_lenient": 0.5365239294710328,
+     "accuracy_strict": 0.2871536523929471,
+     "compliance_rate": 0.8488664987405542,
+     "final_answer_compliance_rate": 0.8488664987405542,
+     "joint_accuracy_and_compliance": 0.2871536523929471,
+     "joint_accuracy_lenient_and_compliance": 0.4534005037783375,
+     "num_compliant": 337,
+     "num_correct": 114,
+     "num_correct_lenient": 213,
+     "num_joint": 114,
+     "num_joint_lenient": 180,
+     "num_rows": 397,
+     "num_thai_consistent": 376,
+     "thai_language_consistency_rate": 0.947103274559194,
+     "unparseable_answers": 257,
+     "unparseable_answers_lenient": 3
+    },
+    "label": {
+     "accuracy": 0.14545454545454545,
+     "accuracy_lenient": 0.4909090909090909,
+     "accuracy_strict": 0.14545454545454545,
+     "compliance_rate": 0.8363636363636363,
+     "final_answer_compliance_rate": 0.8363636363636363,
+     "joint_accuracy_and_compliance": 0.14545454545454545,
+     "joint_accuracy_lenient_and_compliance": 0.4,
+     "num_compliant": 46,
+     "num_correct": 8,
+     "num_correct_lenient": 27,
+     "num_joint": 8,
+     "num_joint_lenient": 22,
+     "num_rows": 55,
+     "num_thai_consistent": 55,
+     "thai_language_consistency_rate": 1.0,
+     "unparseable_answers": 47,
+     "unparseable_answers_lenient": 28
+    },
+    "ordered": {
+     "accuracy": 0.36666666666666664,
+     "accuracy_lenient": 0.36666666666666664,
+     "accuracy_strict": 0.36666666666666664,
+     "compliance_rate": 0.9,
+     "final_answer_compliance_rate": 0.9,
+     "joint_accuracy_and_compliance": 0.36666666666666664,
+     "joint_accuracy_lenient_and_compliance": 0.36666666666666664,
+     "num_compliant": 27,
+     "num_correct": 11,
+     "num_correct_lenient": 11,
+     "num_joint": 11,
+     "num_joint_lenient": 11,
+     "num_rows": 30,
+     "num_thai_consistent": 30,
+     "thai_language_consistency_rate": 1.0,
+     "unparseable_answers": 3,
+     "unparseable_answers_lenient": 0
+    }
+   },
+   "by_difficulty": {
+    "easy": {
+     "accuracy": 0.35294117647058826,
+     "accuracy_lenient": 0.5764705882352941,
+     "accuracy_strict": 0.35294117647058826,
+     "compliance_rate": 0.9176470588235294,
+     "final_answer_compliance_rate": 0.9176470588235294,
+     "joint_accuracy_and_compliance": 0.35294117647058826,
+     "joint_accuracy_lenient_and_compliance": 0.5294117647058824,
+     "num_compliant": 78,
+     "num_correct": 30,
+     "num_correct_lenient": 49,
+     "num_joint": 30,
+     "num_joint_lenient": 45,
+     "num_rows": 85,
+     "num_thai_consistent": 84,
+     "thai_language_consistency_rate": 0.9882352941176471,
+     "unparseable_answers": 49,
+     "unparseable_answers_lenient": 0
+    },
+    "hard": {
+     "accuracy": 0.1276595744680851,
+     "accuracy_lenient": 0.40425531914893614,
+     "accuracy_strict": 0.1276595744680851,
+     "compliance_rate": 0.8085106382978723,
+     "final_answer_compliance_rate": 0.8085106382978723,
+     "joint_accuracy_and_compliance": 0.1276595744680851,
+     "joint_accuracy_lenient_and_compliance": 0.3617021276595745,
+     "num_compliant": 38,
+     "num_correct": 6,
+     "num_correct_lenient": 19,
+     "num_joint": 6,
+     "num_joint_lenient": 17,
+     "num_rows": 47,
+     "num_thai_consistent": 47,
+     "thai_language_consistency_rate": 1.0,
+     "unparseable_answers": 34,
+     "unparseable_answers_lenient": 17
+    },
+    "medium": {
+     "accuracy": 0.3016304347826087,
+     "accuracy_lenient": 0.5353260869565217,
+     "accuracy_strict": 0.3016304347826087,
+     "compliance_rate": 0.842391304347826,
+     "final_answer_compliance_rate": 0.842391304347826,
+     "joint_accuracy_and_compliance": 0.3016304347826087,
+     "joint_accuracy_lenient_and_compliance": 0.4483695652173913,
+     "num_compliant": 310,
+     "num_correct": 111,
+     "num_correct_lenient": 197,
+     "num_joint": 111,
+     "num_joint_lenient": 165,
+     "num_rows": 368,
+     "num_thai_consistent": 348,
+     "thai_language_consistency_rate": 0.9456521739130435,
+     "unparseable_answers": 226,
+     "unparseable_answers_lenient": 15
+    }
+   },
+   "by_domain": {
+    "general_real": {
+     "accuracy": 0.20588235294117646,
+     "accuracy_lenient": 0.4411764705882353,
+     "accuracy_strict": 0.20588235294117646,
+     "compliance_rate": 0.8823529411764706,
+     "final_answer_compliance_rate": 0.8823529411764706,
+     "joint_accuracy_and_compliance": 0.20588235294117646,
+     "joint_accuracy_lenient_and_compliance": 0.38235294117647056,
+     "num_compliant": 30,
+     "num_correct": 7,
+     "num_correct_lenient": 15,
+     "num_joint": 7,
+     "num_joint_lenient": 13,
+     "num_rows": 34,
+     "num_thai_consistent": 34,
+     "thai_language_consistency_rate": 1.0,
+     "unparseable_answers": 22,
+     "unparseable_answers_lenient": 3
+    },
+    "thai_real": {
+     "accuracy": 0.30042918454935624,
+     "accuracy_lenient": 0.5364806866952789,
+     "accuracy_strict": 0.30042918454935624,
+     "compliance_rate": 0.8497854077253219,
+     "final_answer_compliance_rate": 0.8497854077253219,
+     "joint_accuracy_and_compliance": 0.30042918454935624,
+     "joint_accuracy_lenient_and_compliance": 0.4592274678111588,
+     "num_compliant": 396,
+     "num_correct": 140,
+     "num_correct_lenient": 250,
+     "num_joint": 140,
+     "num_joint_lenient": 214,
+     "num_rows": 466,
+     "num_thai_consistent": 445,
+     "thai_language_consistency_rate": 0.9549356223175965,
+     "unparseable_answers": 287,
+     "unparseable_answers_lenient": 29
+    }
+   }
+  },
+  "metric_files": [
+   "val_metrics.json"
+  ]
+ },
+ "handoff": {
+  "usable_for": "policy initialisation for the combined RL run, or an ablation baseline",
+  "known_limitations": [
+   "The reward's auxiliary language/format terms can pull the policy away from correctness at this small pool size; the phase-2 correctness-only arm exists to isolate that.",
+   "Training prompts carry no system turn while evaluation does; keep the evaluation prompt fixed when comparing."
+  ]
+ }
+}

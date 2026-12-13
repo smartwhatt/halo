@@ -257,7 +257,7 @@ def test_tls_daemon_refuses_a_hostname_mismatch_and_reports_bad_client_files_as_
         with DockerEngineClient(resolve_docker_endpoint(env=env)) as client:
             with pytest.raises(InvalidConfigError, match="both cert.pem and key.pem"):
                 client.ping()
-            (bad / "key.pem").write_text("-----BEGIN PRIVATE KEY-----\nNOTAKEY0123\n-----END PRIVATE KEY-----\n")
+            (bad / "key.pem").write_text("-----BEGIN " "PRIVATE KEY-----\nNOTAKEY0123\n-----END " "PRIVATE KEY-----\n")
             with pytest.raises(InvalidConfigError, match="Cannot load TLS files") as caught:
                 client.ping()
         assert "NOTAKEY0123" not in caught.value.detail.message

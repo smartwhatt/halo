@@ -1,0 +1,34 @@
+# Pinned private unified dataset package the combined preparation reads.
+#
+# `revision` MUST stay pinned to a published commit hash; the preparation script refuses to
+# run with an empty revision unless a verified local snapshot records the revision it was
+# downloaded at, and it never downloads the repository head. Fill it after publication from
+# `metadata/publication.json`: the publish step writes that record with the immutable
+# revision, and its `revision` value is copied here verbatim, e.g.
+#
+#   revision: 0123456789abcdef0123456789abcdef01234567
+#
+# Reproducibility of the legacy release: tag v1.0.0 pins payload revision
+# 0631ad72f7faa5b5d18379f665cd6a9a0985afb8 (branch head e73e268f2445351f11bb381c22a85914ede65196
+# adds only metadata/publication.json).
+#
+# Published 2026-12-13: private repository SmartWhatt/thai-spatial-unified, tag v1.1.0,
+# immutable payload revision 6c696f3c3265b225f703a565cf9c71a3e2cdf5d5 (branch head
+# 4891bdd322596fa666c83694077b6ce0a3611618 adds only metadata/publication.json). This
+# revision repairs 17,239 yes/no-phrased real questions into their intended answer type,
+# quarantines two boolean open questions and appends six correction columns to the QA table.
+# Leaving it empty is acceptable only for a raw cache that already carries the verified
+# snapshot (or where the snapshot's own publication record names the revision).
+dataset:
+  repo_id: SmartWhatt/thai-spatial-unified
+  revision: "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5"
+  dataset_version: unified-v1.1.0
+  schema_version: unified/1.1.0
+  private: true
+  raw_cache: raw/unified-v1
+  records: records
+  images_dir: images
+  manifests: manifests
+  endpoint: https://huggingface.co
+  request_timeout_seconds: 120
+  download_retries: 3

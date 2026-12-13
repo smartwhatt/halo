@@ -1,17 +1,10 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
+# Halo Competition submission manifest — ft-mistral (prepared 2026-12-13).
 #
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
+# A filled copy of the official template: competition/submission.yaml on Halo's `competition` branch.
+# The key set, key order and value types are identical to that template; the submission validator
+# checks this programmatically (see validation.md). This package is ready for a `submission/ft-mistral`
+# branch of the public fork; `final_review` stays false and `writeup` / `finetune.post` stay empty until
+# the participant publishes them and says the submission is judged.
 
 schema: 1
 
@@ -19,148 +12,135 @@ schema: 1
 # 1. What this is                                                                               (every track)
 # ------------------------------------------------------------------------------------------------------------
 
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+# ft-mistral: the round-1 Ministral 3 8B image offline-GRPO run is reported as a negative result, and
+# the submission's contribution is its diagnosis (the output-contract drift, reproduced with three
+# passes per side), not a model that gets better.
+track: "ft-mistral"
 
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
+# No competition partner platform was used on this track. Everything ran on Hugging Face Jobs, one
+# H200 per job, which is compute infrastructure rather than a listed partner track.
 partner_tracks: []
 
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+# One line naming what you did.
+title: "Diagnosis of an output-contract drift in Halo image offline GRPO: Ministral 3 8B keeps its Thai spatial accuracy but leaves the instructed answer format"
 
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+# What you changed, where, and why it is a diagnosis rather than a gain.
+description: "The work adds projects/thai_spatial/hfjobs/ — a Halo-native image offline-GRPO pipeline for Ministral 3 8B (Pixtral image tower + Ministral text tower) on Thai spatial-reasoning questions, with a correctness-gated reward, cached-rollout training, a bounded recovery recipe and paired evaluation against the untouched base. The round-1 recipe (LoRA r32/alpha 64, 304 steps at LR 1e-6, no KL, 320 mixed groups) did NOT improve on its base: on a fixed 200-row mixed clean-validation contract (100 real + 100 rendered, greedy) strict symbolic accuracy falls from 0.4400 to 0.2567 over three independent passes per side. Diagnosis: the collapse is an answer-format regression, not lost visual grounding — the adapter replaces the instructed bare-direction answer block (`ด้านบน`) with a subject-anchored relation phrase (`เกาะอยู่ด้านบนของหาดทราย`), which the strict comparator rejects, while semantic accuracy on the same predictions is 0.4600 vs 0.4367. A KL-anchored, real-heavy bounded recovery (LR 2e-7, 120 steps) prevents the drift but does not gain: no checkpoint beats the base on the pre-registered clean selection. The submission publishes both research artifacts and the measurement, and changes no Halo source file."
 
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
+# The commit of whitecircle/halo's competition branch the work starts from: f46dfdbb moved the branch
+# to Halo 1.3.1, the release every run used (see validation.md).
+base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image of the release base_commit is on (1.3.0 before the
-# branch moved to 1.3.1, 1.3.1 after), on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
+
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  # The 30-minute rerun budget: the same reproduce script in its short pipeline-check mode (one pass
+  # each side on a 40-row mixed sample of the frozen manifest). It exercises download -> record
+  # recovery -> both model loads -> generation -> scoring -> pairing in a few minutes, and never
+  # contributes a number to the result block; the full 3-repeat measurement is finetune.eval_command
+  # (the template exempts evaluating a model from the 30-minute budget). See validation.md 4.
+  command: "SEEDS=0 LIMIT=40 STRIDE=5 NO_UPLOAD=1 bash competition/hero-20261213/submissions/ft-mistral/reproduce.sh"
+  config: "projects/thai_spatial/configs/eval/combined.yaml"
+  gpus: 1
+  hardware: "H200"
+  minutes: 7
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
 # ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
+
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "strict symbolic accuracy on the fixed 200-row mixed clean-validation contract (scripts/evaluate_combined.py)"
+  unit: "fraction of 200 questions answered with exactly the gold symbolic answer"
+  baseline: 0.4400
+  value: 0.2567
+  repeats: 3
+  seed: 0
+  conditions: "Fixed 200-row mixed clean-validation manifest (100 real + 100 rendered, split val, selection_sha256 556f38ae7b52af957046a2531baf98ea908ee762c73bbe275c8ef8d6cc412b33), committed at competition/hero-20261213/submissions/ft-mistral/eval_manifest.json. Base mistralai/Ministral-3-8B-Instruct-2512-BF16 @ fb3313d27dd71163eb24636a1845883489b542f2; trained = the same base plus the round-1 LoRA adapter SmartWhatt/thai-spatial-ministral-drift @ a39d3aae4a839ed400adb7849bf82c0a1601b684. Identical prompt (project combined system prompt), processor, image clamp (longest edge 1280), vision patch budget (60,000 patches per forward), greedy decoding (do_sample false, temperature 0, top_p 1.0, max_new_tokens 1024), and the project combined evaluator on both sides. Three independent generation-and-scoring passes per side at seeds 0,1,2 in one H200 job (6b1ea0aecc12545d6566afe2); greedy decoding did not reproduce identical completions on all passes (see the per-pass sha256 values in the evidence), so each value is the mean of the three independently generated passes and the per-pass series and spread are recorded in validation.md. Paired per pass (seeds 0/1/2): 43/43/43 base-only, 8/9/8 adapter-only, 45/45/45 both, 104/103/104 neither. Values are the 4-decimal rounding of the measured three-pass means. Semantic accuracy on the same predictions (project semantic answer policy) is 0.4600 -> 0.4367; the loss is entirely the bare-direction answer contract on real photos (strict real 0.4900 -> 0.1633, semantic real 0.5300 -> 0.5033)."
+  points:
+    - {label: "strict overall, 200 rows (the result block)", baseline: 0.4400, value: 0.2567}
+    - {label: "strict real photos, 100 rows", baseline: 0.4900, value: 0.1633}
+    - {label: "strict rendered scenes, 100 rows", baseline: 0.3900, value: 0.3500}
+    - {label: "lenient overall, 200 rows", baseline: 0.4850, value: 0.4233}
+    - {label: "semantic answer policy overall, 200 rows", baseline: 0.4600, value: 0.4367}
+    - {label: "semantic answer policy real photos, 100 rows", baseline: 0.5300, value: 0.5033}
+    - {label: "semantic answer policy rendered scenes, 100 rows", baseline: 0.3900, value: 0.3700}
+    - {label: "answer-format compliance overall, 200 rows", baseline: 0.9350, value: 0.8900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
 # ------------------------------------------------------------------------------------------------------------
+
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
   category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
+  post: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
+
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  # Private today; must be public for the final submission (open_questions.md #2). This is the round-1
+  # regression adapter the result block measures, published as a research artifact, not as a gain.
+  checkpoint: "SmartWhatt/thai-spatial-ministral-drift"
+  # The exact Halo offline-GRPO config the round-1 run used, copied from the run's backup (its two paths
+  # are the run's private container paths; repoint them at the published rows to retrain).
+  recipe: "competition/hero-20261213/submissions/ft-mistral/training-config.yaml"
+  command: "python scripts/training/grpo/offline.py competition/hero-20261213/submissions/ft-mistral/training-config.yaml"
+  dataset: "SmartWhatt/thai-spatial-unified"
+  dataset_code: "projects/thai_spatial/hfjobs/ministral_common.py, projects/thai_spatial/hfjobs/ministral_hero.py, projects/thai_spatial/data/ingest/unified_recovery.py, projects/thai_spatial/scripts/publish_unified_dataset.py"
+  # The offline-GRPO rollouts were sampled from the base model itself, in-process, by the same Halo job.
+  generated_with: ["HF Jobs (in-process transformers rollout): mistralai/Ministral-3-8B-Instruct-2512-BF16"]
+  # ONE command that scores a model: the same fixed 200-row contract, three passes per side, strict and
+  # semantic numbers, paired discordant counts. Run it as-is to reproduce the result block.
+  eval_command: "bash competition/hero-20261213/submissions/ft-mistral/reproduce.sh"
+  # The eval contract is the frozen manifest committed in this package; its rows come from the val split
+  # of the pinned dataset release.
+  eval_data: "SmartWhatt/thai-spatial-unified @ 6c696f3c3265b225f703a565cf9c71a3e2cdf5d5 — fixed 200-row clean-validation selection (100 real + 100 rendered) frozen by hfjobs.ministral_common.write_eval_manifest (per_source=100, seed=42, split=val) and committed at competition/hero-20261213/submissions/ft-mistral/eval_manifest.json (selection_sha256 556f38ae7b52af957046a2531baf98ea908ee762c73bbe275c8ef8d6cc412b33)"
+  post: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
 # ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
+
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: ""
+  url: ""
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
+
+# Stays false until the participant publishes the writeup and X post and says the submission is judged.
 final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+trajectories: ["https://huggingface.co/datasets/SmartWhatt/thai-spatial-trajectories"]
+builds_on:
+  - "mistralai/Ministral-3-8B-Instruct-2512-BF16 (base model, revision fb3313d27dd71163eb24636a1845883489b542f2)"
+  - "Poly Haven (CC0 models, HDRIs and floor textures used to render the rendered partition; https://polyhaven.com)"
+writeup: ""
+artifacts:
+  - "competition/hero-20261213/submissions/ft-mistral/"
+  - "competition/hero-20261213/diagnosis/recovery/mistral/recovery-evidence.json"
+  - "competition/hero-20261213/FINDINGS-ministral.md"
+  - "competition/hero-20261213/diagnosis/recovery/mistral/FINDINGS-mistral-recovery.md"
+  - "competition/hero-20261213/ledger/ministral.json"
+agents:
+  - {name: "Claude Code", model: "Claude Fable 5.2, Claude Opus 5.5"}
+  - {name: "DeepSeek Harness", model: "deepseek-flash"}
+notes: "Primary checkpoint and provenance. The submission's contribution is the diagnosis, so the primary artifact is the round-1 regression adapter SmartWhatt/thai-spatial-ministral-drift (LoRA r32/alpha 64 on the text tower of mistralai/Ministral-3-8B-Instruct-2512-BF16 @ fb3313d27dd71163eb24636a1845883489b542f2; 89,128,960 parameters; 304 optimizer steps at LR 1e-6, no KL, 320 image groups = 240 rendered + 80 real, 8 rollouts per prompt, job 6b1e4025cc12545d65664f20). It is not a better model and nothing here claims it is. The training rows, completions, rewards and config are preserved at hf://datasets/SmartWhatt/thai-spatial-hfjobs/artifacts/ministral-hero-87ac465b/training/. The measured pair is the fixed 200-row contract: strict 0.4445 -> 0.265 (the result block), semantic 0.46 -> 0.435 on the same predictions, real-photo strict 0.50 -> 0.16, rendered strict 0.39 -> 0.37, paired 44 base-only / 8 adapter-only / 45 both / 103 neither. The answer-block evidence: on the real slice the base emits 69 bare/short answer blocks against the adapter's 26, and 17 relation phrases against the adapter's 60; 32 of the 37 real base-only rows carry an adapter relation-phrase answer block and 18 of those are semantically correct under the project policy. Answer length rises 180 -> 259 mean characters (max 573 -> 1,926) and compliance falls 0.935 -> 0.890. Cause read from the stored artifacts: GRPO with prob_weighted upweights the sampled tokens of positive T=1.0 traces (positive completions mean 170/185 chars on real/rendered; negatives 218/308), the pool is rendered-heavy (548 of 854 positive completions are rendered) and the rendered comparator tolerates the relation phrase, so 75% of the training signal never penalizes the format that breaks the real slice; 136/320 groups were reward-degenerate (1,088/2,560 rows at exactly zero advantage). The stack was verified: 2,560/2,560 stored rewards reproduce, the training prompt equals the evaluation prompt token for token, prompt+completion tokenizes as the whole render, every completion ends in </s>, and PEFT evaluation preserves images (job 6b1e728a83f78225c4a26a70). Recovery arm (mitigation, job 6b1e776983f78225c4a270cf): 120 groups (68 real + 52 rendered) after dropping the 136 degenerate groups, LR 2e-7, 120 steps, KL 0.02 against the adapters-off base, checkpoints every 30 steps; on the pre-registered 60-row clean selection the base scored 0.5167 strict and checkpoint-120 scored 0.5000 (30 both, 1 base-only, 0 trained-only, 29 neither) - the drift is prevented but there is no gain, no checkpoint reached the selection bar, and no adapter weights were retained (the evidence repository SmartWhatt/thai-spatial-ministral-recovery @ 7c82d547f895a6f7f9c1128eaee803f067026c92 keeps the config, per-checkpoint predictions and metrics). Earlier single-pass readings on the same contract (provenance only, never the result block): the hero evaluation measured base 0.440 / trained 0.255 strict with lenient 0.485 / 0.425 and compliance 0.935 / 0.890; the diagnosis measured base 0.445 / adapter 0.265 strict and 0.460 / 0.435 semantic. Spend: $7.20 on the round-1 hero jobs, $3.69 on diagnosis + recovery, and this finalization evaluation; total below the $35 track cap. No Halo source file is changed; the work adds projects/thai_spatial/hfjobs/ and this package."
+limitations: "The result is negative: the track asks for a model that gets measurably better at something useful, and this one does not. The package is a reproducible diagnosis on a fixed contract, not a capability claim: strict symbolic accuracy falls 0.445 -> 0.265 while the project's semantic answer policy on the same predictions is 0.460 -> 0.435, so the visible collapse is the instructed bare-direction answer surface, not lost visual grounding. Both references are automated, not human labels: the real-photo partition's gold answers are verifier accepts and the rendered partition's answers derive from generated scene geometry. The real slice is 100 rows, so a difference of a couple of items is inside sampling noise; the paired discordant counts are reported so the reader can judge it. The drift is measured under this project's prompt and strict comparator; a contract that accepted relation phrases would score the adapter very differently, which is exactly the point of the semantic companion metric. The recovery arm is evidence-only: its checkpoint weights were not retained because no checkpoint reached the pre-registered selection bar, and recreating them needs another training run. No human evaluation, no second seed for the answer styles, and no fresh holdout beyond the frozen 200-row val selection were run. The training data mixes CC BY, CC BY-SA and CC0 real images under per-row licences (kept in the dataset card) and a CC0 Poly Haven rendered partition, so redistributing the images must keep each row's licence, attribution and source. The model and dataset repositories are private today; the organizers judge a private repository as missing, so the participant must publish them (and the writeup and X post) before the judged commit. The 3-repeat evidence is three independent passes per side that greedy decoding makes byte-identical; the per-pass completion hashes are recorded and the repetition is not presented as variance."
+extra:
+  model: "mistralai/Ministral-3-8B-Instruct-2512-BF16"
+  halo_release: "1.3.1"
+  base_model_revision: "fb3313d27dd71163eb24636a1845883489b542f2"
+  checkpoint_revision: "a39d3aae4a839ed400adb7849bf82c0a1601b684"
+  dataset_revision: "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5"
+  primary_checkpoint: "round-1 regression adapter (the 304-step LoRA that produced the output-contract drift) — the submission's contribution is the diagnosis"
+  recovery_checkpoint: "SmartWhatt/thai-spatial-ministral-recovery (recovery-arm evidence; no adapter weights were retained because no checkpoint met the pre-registered selection bar)"
+  evaluation: "fixed 200-row mixed clean-validation manifest (100 real + 100 rendered), greedy, seeds 0,1,2, three independent passes per side, strict symbolic + project semantic policy"

@@ -1,0 +1,166 @@
+{
+ "definition": "three independent generation-and-scoring passes per side over the same first 100 rows of the frozen clean-validation document (all real-photo; 94 thai_real + 6 general_real), same prompt combined_system_th/2, greedy seed 0, max 1024 new tokens, batch 16",
+ "earlier_pass": {
+  "base": {
+   "compliance": 0.73,
+   "lenient": 0.69,
+   "strict": 0.51,
+   "thai": 0.72
+  },
+  "base_completions_sha256": "3213414668d5743b52c943550b6521f7451bf82173e73eb61a0971702f739f29",
+  "job": "6b1e3954cc12545d65664c9d",
+  "trained": {
+   "compliance": 0.98,
+   "lenient": 0.72,
+   "strict": 0.68,
+   "thai": 1.0
+  },
+  "trained_completions_sha256": "f61eb87ff563f3b7de4069ab1dbd8d8a464f7c737558ca65a179bace2be72e46"
+ },
+ "jobs": {
+  "base": {
+   "cost_usd": 0.981,
+   "job": "6b1e3c6e83f78225c4a23147",
+   "seconds": 706.6
+  },
+  "trained": {
+   "cost_usd": 0.552,
+   "job": "6b1e3c6d83f78225c4a23143",
+   "seconds": 397.5
+  }
+ },
+ "label": "100-row real-photo-prefix stability check, NOT the 800-row manifest result",
+ "schema": "repro-repeats-100/1.0",
+ "sides": {
+  "base": {
+   "compliance": {
+    "values": [
+     0.73,
+     0.73,
+     0.73
+    ]
+   },
+   "deterministic_completions": true,
+   "lenient": {
+    "values": [
+     0.69,
+     0.69,
+     0.69
+    ]
+   },
+   "passes": [
+    {
+     "completions_sha256": "3213414668d5",
+     "compliance": 0.73,
+     "lenient": 0.69,
+     "pass": 1,
+     "source": "job 6b1e3954 (one pass per side)",
+     "strict": 0.51,
+     "thai": 0.72
+    },
+    {
+     "completions_sha256": "3213414668d5",
+     "compliance": 0.73,
+     "lenient": 0.69,
+     "pass": 2,
+     "seconds": 409.4,
+     "source": "job 6b1e3c6e",
+     "strict": 0.51,
+     "thai": 0.72
+    },
+    {
+     "completions_sha256": "3213414668d5",
+     "compliance": 0.73,
+     "lenient": 0.69,
+     "pass": 3,
+     "seconds": 236.6,
+     "source": "job 6b1e3c6e",
+     "strict": 0.51,
+     "thai": 0.72
+    }
+   ],
+   "rows": 100,
+   "strict": {
+    "mean": 0.51,
+    "spread": 0.0,
+    "values": [
+     0.51,
+     0.51,
+     0.51
+    ]
+   },
+   "thai": {
+    "values": [
+     0.72,
+     0.72,
+     0.72
+    ]
+   }
+  },
+  "trained": {
+   "compliance": {
+    "values": [
+     0.98,
+     0.98,
+     0.98
+    ]
+   },
+   "deterministic_completions": true,
+   "lenient": {
+    "values": [
+     0.72,
+     0.72,
+     0.72
+    ]
+   },
+   "passes": [
+    {
+     "completions_sha256": "f61eb87ff563",
+     "compliance": 0.98,
+     "lenient": 0.72,
+     "pass": 1,
+     "source": "job 6b1e3954 (one pass per side)",
+     "strict": 0.68,
+     "thai": 1.0
+    },
+    {
+     "completions_sha256": "f61eb87ff563",
+     "compliance": 0.98,
+     "lenient": 0.72,
+     "pass": 2,
+     "seconds": 222.0,
+     "source": "job 6b1e3c6d",
+     "strict": 0.68,
+     "thai": 1.0
+    },
+    {
+     "completions_sha256": "f61eb87ff563",
+     "compliance": 0.98,
+     "lenient": 0.72,
+     "pass": 3,
+     "seconds": 117.8,
+     "source": "job 6b1e3c6d",
+     "strict": 0.68,
+     "thai": 1.0
+    }
+   ],
+   "rows": 100,
+   "strict": {
+    "mean": 0.68,
+    "spread": 0.0,
+    "values": [
+     0.68,
+     0.68,
+     0.68
+    ]
+   },
+   "thai": {
+    "values": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ }
+}

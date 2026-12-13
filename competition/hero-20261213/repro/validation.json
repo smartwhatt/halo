@@ -1,0 +1,1474 @@
+{
+ "candidates": [
+  {
+   "base_commit": {
+    "errors": [
+     "base_commit must be 40 lowercase hex characters"
+    ],
+    "facts": {
+     "equals_official_1_3_1_base": false,
+     "official_1_3_1_base": "f46dfdbb0bd1217101ed308fd449485d0602d01e"
+    },
+    "value": ""
+   },
+   "candidate": "template (halo/competition:competition/submission.yaml)",
+   "errors": [
+    {
+     "level": "error",
+     "message": "empty; the template names one track ID",
+     "path": "track"
+    },
+    {
+     "level": "error",
+     "message": "base_commit must be 40 lowercase hex characters",
+     "path": "base_commit"
+    }
+   ],
+   "manifest": {
+    "agents": [],
+    "artifacts": [],
+    "base_commit": "",
+    "builds_on": [],
+    "description": "",
+    "extra": {},
+    "final_review": false,
+    "finetune": {
+     "checkpoint": "",
+     "command": "",
+     "dataset": "",
+     "dataset_code": "",
+     "eval_command": "",
+     "eval_data": "",
+     "generated_with": [],
+     "post": "",
+     "recipe": ""
+    },
+    "limitations": "",
+    "notes": "",
+    "optimization": {
+     "category": "",
+     "dataset": "",
+     "dataset_reason": "",
+     "post": "",
+     "subset": ""
+    },
+    "partner": {
+     "url": "",
+     "used": "",
+     "video": ""
+    },
+    "partner_tracks": [],
+    "result": {
+     "baseline": null,
+     "conditions": "",
+     "metric": "",
+     "points": [],
+     "repeats": null,
+     "seed": null,
+     "unit": "",
+     "value": null
+    },
+    "run": {
+     "command": "",
+     "config": "",
+     "gpus": 1,
+     "hardware": "",
+     "minutes": null
+    },
+    "schema": 1,
+    "title": "",
+    "track": "",
+    "trajectories": [],
+    "writeup": ""
+   },
+   "manifest_sha256": "97b0fac80410dac4aa63e314fd2c485a48e465e94c89e629bd668a3467c733e9",
+   "ok": false,
+   "parser": "pyyaml",
+   "semantic": [
+    {
+     "level": "error",
+     "message": "empty; the template names one track ID",
+     "path": "track"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a complete manifest carries the one reproduce command",
+     "path": "run.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a final submission reports its measured numbers",
+     "path": "result"
+    },
+    {
+     "level": "warning",
+     "message": "empty; the judges read this field",
+     "path": "title"
+    },
+    {
+     "level": "warning",
+     "message": "empty; the judges read this field",
+     "path": "description"
+    }
+   ],
+   "structural": [],
+   "template": "halo/competition:competition/submission.yaml",
+   "warnings": [
+    {
+     "level": "warning",
+     "message": "empty; a complete manifest carries the one reproduce command",
+     "path": "run.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a final submission reports its measured numbers",
+     "path": "result"
+    },
+    {
+     "level": "warning",
+     "message": "empty; the judges read this field",
+     "path": "title"
+    },
+    {
+     "level": "warning",
+     "message": "empty; the judges read this field",
+     "path": "description"
+    }
+   ]
+  },
+  {
+   "base_commit": {
+    "errors": [
+     "base_commit is Halo 1.3.0 but the runs were made on 1.3.1; the organizer reruns the reproduce command on the release base_commit names"
+    ],
+    "facts": {
+     "equals_official_1_3_1_base": false,
+     "is_ancestor_of_submitted_branch": true,
+     "official_1_3_1_base": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+     "release": {
+      "available": true,
+      "source": "pyproject.toml",
+      "version": "1.3.0"
+     }
+    },
+    "value": "d18283633f241412d888c2d9a3c3858698be38bd"
+   },
+   "candidate": "origin/feat/thai-spatial-unified-rl-v2",
+   "errors": [
+    {
+     "level": "error",
+     "message": "base_commit is Halo 1.3.0 but the runs were made on 1.3.1; the organizer reruns the reproduce command on the release base_commit names",
+     "path": "base_commit"
+    }
+   ],
+   "manifest": {
+    "agents": [],
+    "artifacts": [],
+    "base_commit": "d18283633f241412d888c2d9a3c3858698be38bd",
+    "builds_on": [],
+    "description": "A license-verified Thai spatial-reasoning data pipeline (image collection, confidence-aware scene graphs, program-first Thai QA, deterministic Thai answer rewards) plus Halo-native VLM SFT and offline-GRPO recipes for post-training Nemotron 3.5 Super VL, with Qwen3.5 small-model ablations before the hero run.",
+    "extra": {
+     "model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+    },
+    "final_review": false,
+    "finetune": {
+     "checkpoint": "",
+     "command": "",
+     "dataset": "",
+     "dataset_code": "",
+     "eval_command": "",
+     "eval_data": "",
+     "generated_with": [],
+     "post": "",
+     "recipe": ""
+    },
+    "limitations": "",
+    "notes": "",
+    "optimization": {
+     "category": "",
+     "dataset": "",
+     "dataset_reason": "",
+     "post": "",
+     "subset": ""
+    },
+    "partner": {
+     "url": "",
+     "used": "Modal: serverless B200 training for VLM SFT and offline GRPO, plus dataset export preprocessing.",
+     "video": ""
+    },
+    "partner_tracks": [
+     "modal"
+    ],
+    "result": {
+     "baseline": null,
+     "conditions": "",
+     "metric": "",
+     "points": [],
+     "repeats": null,
+     "seed": null,
+     "unit": "",
+     "value": null
+    },
+    "run": {
+     "command": "",
+     "config": "",
+     "gpus": 1,
+     "hardware": "",
+     "minutes": null
+    },
+    "schema": 1,
+    "title": "Thai spatial-reasoning curriculum for Nemotron 3.5 Super VL",
+    "track": "ft-nemotron",
+    "trajectories": [],
+    "writeup": ""
+   },
+   "manifest_sha256": "2c0ae7d4c887d81b8128127e574839113c8b8e91198e18c62f26e4e64e36ad5c",
+   "ok": false,
+   "parser": "pyyaml",
+   "semantic": [
+    {
+     "level": "warning",
+     "message": "empty; a complete manifest carries the one reproduce command",
+     "path": "run.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a final submission reports its measured numbers",
+     "path": "result"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.checkpoint"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.recipe"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset_code"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_data"
+    }
+   ],
+   "structural": [],
+   "template": "halo/competition:competition/submission.yaml",
+   "warnings": [
+    {
+     "level": "warning",
+     "message": "empty; a complete manifest carries the one reproduce command",
+     "path": "run.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a final submission reports its measured numbers",
+     "path": "result"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.checkpoint"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.recipe"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset_code"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_data"
+    }
+   ]
+  },
+  {
+   "base_commit": {
+    "errors": [
+     "base_commit is Halo 1.3.0 but the runs were made on 1.3.1; the organizer reruns the reproduce command on the release base_commit names"
+    ],
+    "facts": {
+     "equals_official_1_3_1_base": false,
+     "is_ancestor_of_submitted_branch": true,
+     "official_1_3_1_base": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+     "release": {
+      "available": true,
+      "source": "pyproject.toml",
+      "version": "1.3.0"
+     }
+    },
+    "value": "d18283633f241412d888c2d9a3c3858698be38bd"
+   },
+   "candidate": "hero/final-20261213",
+   "errors": [
+    {
+     "level": "error",
+     "message": "base_commit is Halo 1.3.0 but the runs were made on 1.3.1; the organizer reruns the reproduce command on the release base_commit names",
+     "path": "base_commit"
+    }
+   ],
+   "manifest": {
+    "agents": [],
+    "artifacts": [],
+    "base_commit": "d18283633f241412d888c2d9a3c3858698be38bd",
+    "builds_on": [],
+    "description": "A license-verified Thai spatial-reasoning data pipeline (image collection, confidence-aware scene graphs, program-first Thai QA, deterministic Thai answer rewards) plus Halo-native VLM SFT and offline-GRPO recipes for post-training Nemotron 3.5 Super VL, with Qwen3.5 small-model ablations before the hero run.",
+    "extra": {
+     "model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+    },
+    "final_review": false,
+    "finetune": {
+     "checkpoint": "",
+     "command": "",
+     "dataset": "",
+     "dataset_code": "",
+     "eval_command": "",
+     "eval_data": "",
+     "generated_with": [],
+     "post": "",
+     "recipe": ""
+    },
+    "limitations": "",
+    "notes": "",
+    "optimization": {
+     "category": "",
+     "dataset": "",
+     "dataset_reason": "",
+     "post": "",
+     "subset": ""
+    },
+    "partner": {
+     "url": "",
+     "used": "Modal: serverless B200 training for VLM SFT and offline GRPO, plus dataset export preprocessing.",
+     "video": ""
+    },
+    "partner_tracks": [
+     "modal"
+    ],
+    "result": {
+     "baseline": null,
+     "conditions": "",
+     "metric": "",
+     "points": [],
+     "repeats": null,
+     "seed": null,
+     "unit": "",
+     "value": null
+    },
+    "run": {
+     "command": "",
+     "config": "",
+     "gpus": 1,
+     "hardware": "",
+     "minutes": null
+    },
+    "schema": 1,
+    "title": "Thai spatial-reasoning curriculum for Nemotron 3.5 Super VL",
+    "track": "ft-nemotron",
+    "trajectories": [],
+    "writeup": ""
+   },
+   "manifest_sha256": "2c0ae7d4c887d81b8128127e574839113c8b8e91198e18c62f26e4e64e36ad5c",
+   "ok": false,
+   "parser": "pyyaml",
+   "semantic": [
+    {
+     "level": "warning",
+     "message": "empty; a complete manifest carries the one reproduce command",
+     "path": "run.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a final submission reports its measured numbers",
+     "path": "result"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.checkpoint"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.recipe"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset_code"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_data"
+    }
+   ],
+   "structural": [],
+   "template": "halo/competition:competition/submission.yaml",
+   "warnings": [
+    {
+     "level": "warning",
+     "message": "empty; a complete manifest carries the one reproduce command",
+     "path": "run.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a final submission reports its measured numbers",
+     "path": "result"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.checkpoint"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.recipe"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset_code"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_data"
+    }
+   ]
+  },
+  {
+   "base_commit": {
+    "errors": [
+     "base_commit is Halo 1.3.0 but the runs were made on 1.3.1; the organizer reruns the reproduce command on the release base_commit names"
+    ],
+    "facts": {
+     "equals_official_1_3_1_base": false,
+     "is_ancestor_of_submitted_branch": true,
+     "official_1_3_1_base": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+     "release": {
+      "available": true,
+      "source": "pyproject.toml",
+      "version": "1.3.0"
+     }
+    },
+    "value": "d18283633f241412d888c2d9a3c3858698be38bd"
+   },
+   "candidate": "hero/submission competition/submission.yaml",
+   "errors": [
+    {
+     "level": "error",
+     "message": "base_commit is Halo 1.3.0 but the runs were made on 1.3.1; the organizer reruns the reproduce command on the release base_commit names",
+     "path": "base_commit"
+    }
+   ],
+   "manifest": {
+    "agents": [],
+    "artifacts": [],
+    "base_commit": "d18283633f241412d888c2d9a3c3858698be38bd",
+    "builds_on": [],
+    "description": "A license-verified Thai spatial-reasoning data pipeline (image collection, confidence-aware scene graphs, program-first Thai QA, deterministic Thai answer rewards) plus Halo-native VLM SFT and offline-GRPO recipes for post-training Nemotron 3.5 Super VL, with Qwen3.5 small-model ablations before the hero run.",
+    "extra": {
+     "model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+    },
+    "final_review": false,
+    "finetune": {
+     "checkpoint": "",
+     "command": "",
+     "dataset": "",
+     "dataset_code": "",
+     "eval_command": "",
+     "eval_data": "",
+     "generated_with": [],
+     "post": "",
+     "recipe": ""
+    },
+    "limitations": "",
+    "notes": "",
+    "optimization": {
+     "category": "",
+     "dataset": "",
+     "dataset_reason": "",
+     "post": "",
+     "subset": ""
+    },
+    "partner": {
+     "url": "",
+     "used": "Modal: serverless B200 training for VLM SFT and offline GRPO, plus dataset export preprocessing.",
+     "video": ""
+    },
+    "partner_tracks": [
+     "modal"
+    ],
+    "result": {
+     "baseline": null,
+     "conditions": "",
+     "metric": "",
+     "points": [],
+     "repeats": null,
+     "seed": null,
+     "unit": "",
+     "value": null
+    },
+    "run": {
+     "command": "",
+     "config": "",
+     "gpus": 1,
+     "hardware": "",
+     "minutes": null
+    },
+    "schema": 1,
+    "title": "Thai spatial-reasoning curriculum for Nemotron 3.5 Super VL",
+    "track": "ft-nemotron",
+    "trajectories": [],
+    "writeup": ""
+   },
+   "manifest_sha256": "2c0ae7d4c887d81b8128127e574839113c8b8e91198e18c62f26e4e64e36ad5c",
+   "ok": false,
+   "parser": "pyyaml",
+   "semantic": [
+    {
+     "level": "warning",
+     "message": "empty; a complete manifest carries the one reproduce command",
+     "path": "run.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a final submission reports its measured numbers",
+     "path": "result"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.checkpoint"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.recipe"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset_code"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_data"
+    }
+   ],
+   "structural": [],
+   "template": "halo/competition:competition/submission.yaml",
+   "warnings": [
+    {
+     "level": "warning",
+     "message": "empty; a complete manifest carries the one reproduce command",
+     "path": "run.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a final submission reports its measured numbers",
+     "path": "result"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.checkpoint"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.recipe"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.dataset_code"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_command"
+    },
+    {
+     "level": "warning",
+     "message": "empty; a post-training submission fills every one of these",
+     "path": "finetune.eval_data"
+    }
+   ]
+  },
+  {
+   "base_commit": {
+    "errors": [],
+    "facts": {
+     "equals_official_1_3_1_base": true,
+     "is_ancestor_of_submitted_branch": true,
+     "official_1_3_1_base": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+     "release": {
+      "available": true,
+      "source": "pyproject.toml",
+      "version": "1.3.1"
+     }
+    },
+    "value": "f46dfdbb0bd1217101ed308fd449485d0602d01e"
+   },
+   "candidate": "ft-hf worktree candidate (a67c54d1)",
+   "errors": [],
+   "manifest": {
+    "agents": [
+     {
+      "model": "Claude Fable 5.2, Claude Opus 5.5",
+      "name": "Claude Code"
+     },
+     {
+      "model": "deepseek-flash",
+      "name": "DeepSeek Harness"
+     }
+    ],
+    "artifacts": [
+     "competition/handoff/combined-corrected/",
+     "competition/COMBINED_UNIFIED_EXPERIMENTS.md",
+     "competition/hero-20261213/submissions/ft-hf/"
+    ],
+    "base_commit": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+    "builds_on": [
+     "Qwen/Qwen3.5-4B (base model, Apache-2.0, revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a)",
+     "Poly Haven (CC0 models, HDRIs and floor textures used to render the rendered partition; https://polyhaven.com)"
+    ],
+    "description": "The work adds projects/thai_spatial/: a Thai spatial-reasoning data and evaluation pipeline (a corrected unified real+rendered dataset contract, deterministic symbolic-answer scoring, an image-free shortcut control) and Halo-native recipes for offline image GRPO with a correctness-gated reward, plus the Halo commands that reproduce each stage. It post-trains Qwen/Qwen3.5-4B (LoRA r32/alpha 64 on the text tower, vision tower frozen, one H100, 67.5 minutes) on 1,228 non-saturated image groups sampled from a 75/25 rendered/real prompt mixture; the reward pays 1.0 for the exact symbolic answer and correctness-gated 0.05 terms for answer format, Thai reasoning and Thai final answer. Measured by one shared paired harness on the fixed clean combined validation set (800 questions, greedy, seed 0), strict symbolic accuracy rises from 0.455 for the base model to 0.615 for the merged checkpoint; on the sealed clean test set the same comparison is 0.4225 to 0.5713. The checkpoint's separate frozen native evaluation scores 0.620 strict on the clean validation set and 0.59125 on the sealed clean test, with 0.98875 and 0.9875 answer-format compliance and 1.000 Thai reasoning consistency. The work changes no Halo source file and reuses Halo's own training, merge, evaluation and serving paths.",
+    "extra": {
+     "base_model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+     "checkpoint_revision": "cd93beb6ba8e5e5a4d2ed3a03d1e8af3aa208511",
+     "checkpoint_step": "1100",
+     "dataset_revision": "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5",
+     "evaluation": "clean_combined_val and clean_combined_test, 800 questions each, greedy seed 0, 1024 max new tokens, prompt combined_system_th/2",
+     "halo_release": "1.3.1",
+     "model": "Qwen/Qwen3.5-4B"
+    },
+    "final_review": false,
+    "finetune": {
+     "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined",
+     "command": "python scripts/training/grpo/offline.py competition/hero-20261213/submissions/ft-hf/training-runtime.yaml",
+     "dataset": "SmartWhatt/thai-spatial-unified",
+     "dataset_code": "projects/thai_spatial/scripts/build_corrected_dataset.py, projects/thai_spatial/scripts/publish_unified_dataset.py, projects/thai_spatial/scripts/build_clean_eval.py, projects/thai_spatial/scripts/prepare_combined_posttrain.py, projects/thai_spatial/scripts/build_combined_grpo_rows.py",
+     "eval_command": "bash competition/hero-20261213/submissions/ft-hf/reproduce.sh eval",
+     "eval_data": "SmartWhatt/thai-spatial-unified @ 6c696f3c3265b225f703a565cf9c71a3e2cdf5d5 — clean_combined_val and clean_combined_test (800 questions each) built by scripts/build_clean_eval.py --per-source 400 --seed 42",
+     "generated_with": [
+      "Modal vLLM 0.32.0 rollout server: Qwen/Qwen3.5-4B"
+     ],
+     "post": "",
+     "recipe": "competition/hero-20261213/submissions/ft-hf/training-runtime.yaml"
+    },
+    "limitations": "Two references are automated, not human labels: the real-image partition's answers are verifier accepts and the rendered partition's answers derive from generated scene geometry, so the numbers measure agreement with those references. The legacy evaluation contract keeps yes/no-phrased direction questions whose gold answer is a direction word; a correct literal answer scores zero there by construction, so legacy and corrected numbers are never mixed (legacy test strict 0.39 against 0.5713 on the clean contract). Weak slices remain: ordered answers (0.188 strict) and label/between questions (0.097) on the sealed clean test. The 75/25 mixture did not beat the 100%-rendered control arm on the fixed validation sets (within noise in the narrative record's Experiment B), so the checkpoint is chosen for real-photo prompt coverage, not for a measured mixture gain. Combined SFT was tried and did not help (it was not a viable starting point), so RL starts from the base model. The real-image partition mixes CC BY, CC BY-SA and CC0 images under per-row licences and cannot be redistributed without keeping each row's license, attribution and source; the rendered partition derives from CC0 Poly Haven assets. The training data, model and eval documents are private today and the organizers' pipeline cannot read private Hub repositories, so this package is not yet submittable as judged (open_questions.md #2). The reproduce chain was not executed from a clean checkout on the base commit and the submission commit, and result.repeats is empty.",
+    "notes": "Canonical provenance: competition/handoff/combined-corrected/evaluation_metrics.json and its sibling metrics files. The checkpoint is the merged BF16 step-1100 result of one Halo offline-GRPO run (call fc-01M9NXH38M37TW4WPQFYA555JV, 1,166 steps, 67.5 minutes, peak 10,942 MiB, H100) on 1,228 groups; its adapter is a LoRA r32/alpha-64 delta on the text tower of Qwen/Qwen3.5-4B @851bf6e8. The paired comparison (combined harness, same 800 items, one shared scoring run) is the result block: clean validation 0.455 -> 0.615, clean test 0.4225 -> 0.5713 (146 candidate-only vs 27 base-only items), legacy test 0.2825 -> 0.39. The checkpoint's separate frozen evaluation (native evaluator, scripts/evaluate.py) scores clean validation 0.620 strict / 0.650 lenient / 0.98875 compliance / 1.000 Thai reasoning (496/800) and sealed clean test 0.59125 / 0.62125 / 0.9875 / 1.000 (473/800, 95% bootstrap CI 0.5575-0.62375); it has no shipped base-model counterpart, so those values are reported as single-model scores, never as a paired delta. Reported strict accuracy is agreement with automated verifier accepts (real images) and exact generated-scene geometry (rendered images), not a human-verified benchmark. Image-free control on clean validation: 0.000 strict against 0.620 with images (shortcut delta 0.620). The narrative record in competition/COMBINED_UNIFIED_EXPERIMENTS.md is used only for provenance and its prose values are not carried into this manifest; its selection-run value is not the frozen value and is not used here. Pending: a repeat measurement (one deterministic pass per side; the template's 3 is not met), publication of the private model and eval data, a writeup, an X post and the final trajectory archive.",
+    "optimization": {
+     "category": "",
+     "dataset": "",
+     "dataset_reason": "",
+     "post": "",
+     "subset": ""
+    },
+    "partner": {
+     "url": "",
+     "used": "Modal: all combined-arm training and evaluation on one H100 per stage (offline image GRPO for 1,166 steps in 67.5 minutes; vLLM-served evaluation). 58 Modal stages, about 6.5 H100-hours, 24.91 USD estimated.",
+     "video": ""
+    },
+    "partner_tracks": [
+     "modal"
+    ],
+    "result": {
+     "baseline": 0.455,
+     "conditions": "Combined paired harness: both models' predictions scored on the identical 800-question clean combined validation set (400 real + 400 rendered), greedy decoding (temperature 0.0, seed 0, max_new_tokens 1024), prompt combined_system_th/2, one H100. One deterministic pass per side in the same scoring run (delta +0.160). The checkpoint's separate frozen native evaluation scores 0.620 strict / 0.650 lenient / 0.98875 compliance / 1.000 Thai reasoning on the same 800 items; the two protocols are labelled and never mixed.",
+     "metric": "strict symbolic accuracy on the clean combined validation set",
+     "points": [
+      {
+       "baseline": 0.455,
+       "label": "clean validation: strict, combined paired harness",
+       "value": 0.615
+      },
+      {
+       "baseline": 0.4225,
+       "label": "clean test (sealed, one-shot): strict, combined paired harness",
+       "value": 0.5713
+      },
+      {
+       "baseline": 0.2825,
+       "label": "legacy test: strict, combined paired harness",
+       "value": 0.39
+      }
+     ],
+     "repeats": 1,
+     "seed": 0,
+     "unit": "fraction of 800 questions answered with exactly the gold symbolic answer",
+     "value": 0.615
+    },
+    "run": {
+     "command": "bash competition/hero-20261213/submissions/ft-hf/reproduce.sh",
+     "config": "projects/thai_spatial/configs/eval/combined.yaml",
+     "gpus": 1,
+     "hardware": "H100",
+     "minutes": null
+    },
+    "schema": 1,
+    "title": "Halo-native offline image GRPO post-trains Qwen3.5-4B to higher strict Thai spatial-reasoning accuracy",
+    "track": "ft-hf",
+    "trajectories": [],
+    "writeup": ""
+   },
+   "manifest_sha256": "e8409dc753dce3b886f2613ccc60f35df07297c03197aba74466310dfb475852",
+   "ok": true,
+   "parser": "pyyaml",
+   "semantic": [
+    {
+     "level": "warning",
+     "message": "1 measured pass(es) per side; the template asks for at least 3 (2 through relaxed_repeats.py on a row it lists), so the result numbers do not meet the repeat rule yet",
+     "path": "result.repeats"
+    }
+   ],
+   "structural": [],
+   "template": "halo/competition:competition/submission.yaml",
+   "warnings": [
+    {
+     "level": "warning",
+     "message": "1 measured pass(es) per side; the template asks for at least 3 (2 through relaxed_repeats.py on a row it lists), so the result numbers do not meet the repeat rule yet",
+     "path": "result.repeats"
+    }
+   ]
+  },
+  {
+   "base_commit": {
+    "errors": [],
+    "facts": {
+     "equals_official_1_3_1_base": true,
+     "is_ancestor_of_submitted_branch": true,
+     "official_1_3_1_base": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+     "release": {
+      "available": true,
+      "source": "pyproject.toml",
+      "version": "1.3.1"
+     }
+    },
+    "value": "f46dfdbb0bd1217101ed308fd449485d0602d01e"
+   },
+   "candidate": "ft-hf on hero/submission",
+   "errors": [],
+   "manifest": {
+    "agents": [
+     {
+      "model": "Claude Fable 5.2, Claude Opus 5.5",
+      "name": "Claude Code"
+     },
+     {
+      "model": "deepseek-flash",
+      "name": "DeepSeek Harness"
+     }
+    ],
+    "artifacts": [
+     "competition/handoff/combined-corrected/",
+     "competition/COMBINED_UNIFIED_EXPERIMENTS.md",
+     "competition/hero-20261213/submissions/ft-hf/"
+    ],
+    "base_commit": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+    "builds_on": [
+     "Qwen/Qwen3.5-4B (base model, Apache-2.0, revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a)",
+     "Poly Haven (CC0 models, HDRIs and floor textures used to render the rendered partition; https://polyhaven.com)"
+    ],
+    "description": "The work adds projects/thai_spatial/: a Thai spatial-reasoning data and evaluation pipeline (a corrected unified real+rendered dataset contract, deterministic symbolic-answer scoring, an image-free shortcut control) and Halo-native recipes for offline image GRPO with a correctness-gated reward, plus the Halo commands that reproduce each stage. It post-trains Qwen/Qwen3.5-4B (LoRA r32/alpha 64 on the text tower, vision tower frozen, one H100, 67.5 minutes) on 1,228 non-saturated image groups sampled from a 75/25 rendered/real prompt mixture; the reward pays 1.0 for the exact symbolic answer and correctness-gated 0.05 terms for answer format, Thai reasoning and Thai final answer. Measured by one shared paired harness on the fixed clean combined validation set (800 questions, greedy, seed 0), strict symbolic accuracy rises from 0.455 for the base model to 0.615 for the merged checkpoint; on the sealed clean test set the same comparison is 0.4225 to 0.5713. The checkpoint's separate frozen native evaluation scores 0.620 strict on the clean validation set and 0.59125 on the sealed clean test, with 0.98875 and 0.9875 answer-format compliance and 1.000 Thai reasoning consistency. The work changes no Halo source file and reuses Halo's own training, merge, evaluation and serving paths.",
+    "extra": {
+     "base_model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+     "checkpoint_revision": "cd93beb6ba8e5e5a4d2ed3a03d1e8af3aa208511",
+     "checkpoint_step": "1100",
+     "dataset_revision": "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5",
+     "evaluation": "clean_combined_val and clean_combined_test, 800 questions each, greedy seed 0, 1024 max new tokens, prompt combined_system_th/2",
+     "halo_release": "1.3.1",
+     "model": "Qwen/Qwen3.5-4B"
+    },
+    "final_review": false,
+    "finetune": {
+     "checkpoint": "SmartWhatt/thai-spatial-4b-rl-combined",
+     "command": "python scripts/training/grpo/offline.py competition/hero-20261213/submissions/ft-hf/training-runtime.yaml",
+     "dataset": "SmartWhatt/thai-spatial-unified",
+     "dataset_code": "projects/thai_spatial/scripts/build_corrected_dataset.py, projects/thai_spatial/scripts/publish_unified_dataset.py, projects/thai_spatial/scripts/build_clean_eval.py, projects/thai_spatial/scripts/prepare_combined_posttrain.py, projects/thai_spatial/scripts/build_combined_grpo_rows.py",
+     "eval_command": "bash competition/hero-20261213/submissions/ft-hf/reproduce.sh eval",
+     "eval_data": "SmartWhatt/thai-spatial-unified @ 6c696f3c3265b225f703a565cf9c71a3e2cdf5d5 — clean_combined_val and clean_combined_test (800 questions each) built by scripts/build_clean_eval.py --per-source 400 --seed 42",
+     "generated_with": [
+      "Modal vLLM 0.32.0 rollout server: Qwen/Qwen3.5-4B"
+     ],
+     "post": "",
+     "recipe": "competition/hero-20261213/submissions/ft-hf/training-runtime.yaml"
+    },
+    "limitations": "Two references are automated, not human labels: the real-image partition's answers are verifier accepts and the rendered partition's answers derive from generated scene geometry, so the numbers measure agreement with those references. The legacy evaluation contract keeps yes/no-phrased direction questions whose gold answer is a direction word; a correct literal answer scores zero there by construction, so legacy and corrected numbers are never mixed (legacy test strict 0.39 against 0.5713 on the clean contract). Weak slices remain: ordered answers (0.188 strict) and label/between questions (0.097) on the sealed clean test. The 75/25 mixture did not beat the 100%-rendered control arm on the fixed validation sets (within noise in the narrative record's Experiment B), so the checkpoint is chosen for real-photo prompt coverage, not for a measured mixture gain. Combined SFT was tried and did not help (it was not a viable starting point), so RL starts from the base model. The real-image partition mixes CC BY, CC BY-SA and CC0 images under per-row licences and cannot be redistributed without keeping each row's license, attribution and source; the rendered partition derives from CC0 Poly Haven assets. The training data, model and eval documents are private today and the organizers' pipeline cannot read private Hub repositories, so this package is not yet submittable as judged (open_questions.md #2). The reproduce chain was not executed from a clean checkout on the base commit and the submission commit, and result.repeats is empty.",
+    "notes": "Canonical provenance: competition/handoff/combined-corrected/evaluation_metrics.json and its sibling metrics files. The checkpoint is the merged BF16 step-1100 result of one Halo offline-GRPO run (call fc-01M9NXH38M37TW4WPQFYA555JV, 1,166 steps, 67.5 minutes, peak 10,942 MiB, H100) on 1,228 groups; its adapter is a LoRA r32/alpha-64 delta on the text tower of Qwen/Qwen3.5-4B @851bf6e8. The paired comparison (combined harness, same 800 items, one shared scoring run) is the result block: clean validation 0.455 -> 0.615, clean test 0.4225 -> 0.5713 (146 candidate-only vs 27 base-only items), legacy test 0.2825 -> 0.39. The checkpoint's separate frozen evaluation (native evaluator, scripts/evaluate.py) scores clean validation 0.620 strict / 0.650 lenient / 0.98875 compliance / 1.000 Thai reasoning (496/800) and sealed clean test 0.59125 / 0.62125 / 0.9875 / 1.000 (473/800, 95% bootstrap CI 0.5575-0.62375); it has no shipped base-model counterpart, so those values are reported as single-model scores, never as a paired delta. Reported strict accuracy is agreement with automated verifier accepts (real images) and exact generated-scene geometry (rendered images), not a human-verified benchmark. Image-free control on clean validation: 0.000 strict against 0.620 with images (shortcut delta 0.620). The narrative record in competition/COMBINED_UNIFIED_EXPERIMENTS.md is used only for provenance and its prose values are not carried into this manifest; its selection-run value is not the frozen value and is not used here. Pending: a repeat measurement (one deterministic pass per side; the template's 3 is not met), publication of the private model and eval data, a writeup, an X post and the final trajectory archive.",
+    "optimization": {
+     "category": "",
+     "dataset": "",
+     "dataset_reason": "",
+     "post": "",
+     "subset": ""
+    },
+    "partner": {
+     "url": "",
+     "used": "Modal: all combined-arm training and evaluation on one H100 per stage (offline image GRPO for 1,166 steps in 67.5 minutes; vLLM-served evaluation). 58 Modal stages, about 6.5 H100-hours, 24.91 USD estimated.",
+     "video": ""
+    },
+    "partner_tracks": [
+     "modal"
+    ],
+    "result": {
+     "baseline": 0.455,
+     "conditions": "Combined paired harness: both models' predictions scored on the identical 800-question clean combined validation set (400 real + 400 rendered), greedy decoding (temperature 0.0, seed 0, max_new_tokens 1024), prompt combined_system_th/2, one H100. One deterministic pass per side in the same scoring run (delta +0.160). The checkpoint's separate frozen native evaluation scores 0.620 strict / 0.650 lenient / 0.98875 compliance / 1.000 Thai reasoning on the same 800 items; the two protocols are labelled and never mixed.",
+     "metric": "strict symbolic accuracy on the clean combined validation set",
+     "points": [
+      {
+       "baseline": 0.455,
+       "label": "clean validation: strict, combined paired harness",
+       "value": 0.615
+      },
+      {
+       "baseline": 0.4225,
+       "label": "clean test (sealed, one-shot): strict, combined paired harness",
+       "value": 0.5713
+      },
+      {
+       "baseline": 0.2825,
+       "label": "legacy test: strict, combined paired harness",
+       "value": 0.39
+      }
+     ],
+     "repeats": 1,
+     "seed": 0,
+     "unit": "fraction of 800 questions answered with exactly the gold symbolic answer",
+     "value": 0.615
+    },
+    "run": {
+     "command": "bash competition/hero-20261213/submissions/ft-hf/reproduce.sh",
+     "config": "projects/thai_spatial/configs/eval/combined.yaml",
+     "gpus": 1,
+     "hardware": "H100",
+     "minutes": null
+    },
+    "schema": 1,
+    "title": "Halo-native offline image GRPO post-trains Qwen3.5-4B to higher strict Thai spatial-reasoning accuracy",
+    "track": "ft-hf",
+    "trajectories": [],
+    "writeup": ""
+   },
+   "manifest_sha256": "e8409dc753dce3b886f2613ccc60f35df07297c03197aba74466310dfb475852",
+   "ok": true,
+   "parser": "pyyaml",
+   "semantic": [
+    {
+     "level": "warning",
+     "message": "1 measured pass(es) per side; the template asks for at least 3 (2 through relaxed_repeats.py on a row it lists), so the result numbers do not meet the repeat rule yet",
+     "path": "result.repeats"
+    }
+   ],
+   "structural": [],
+   "template": "halo/competition:competition/submission.yaml",
+   "warnings": [
+    {
+     "level": "warning",
+     "message": "1 measured pass(es) per side; the template asks for at least 3 (2 through relaxed_repeats.py on a row it lists), so the result numbers do not meet the repeat rule yet",
+     "path": "result.repeats"
+    }
+   ]
+  },
+  {
+   "base_commit": {
+    "errors": [
+     "base_commit must be 40 lowercase hex characters"
+    ],
+    "facts": {
+     "equals_official_1_3_1_base": false,
+     "official_1_3_1_base": "f46dfdbb0bd1217101ed308fd449485d0602d01e"
+    },
+    "value": "pending"
+   },
+   "candidate": "ft-meta draft",
+   "errors": [
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.baseline"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.repeats"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.seed"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.value"
+    },
+    {
+     "level": "error",
+     "message": "must be an integer, got str ('pending')",
+     "path": "run.gpus"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "run.minutes"
+    },
+    {
+     "level": "error",
+     "message": "must be an integer 1 to 8, got 'pending'",
+     "path": "run.gpus"
+    },
+    {
+     "level": "error",
+     "message": "must be one of ('H100', 'H200', 'B200', 'B300', 'RTX 6000 PRO'), got 'pending'",
+     "path": "run.hardware"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null",
+     "path": "run.minutes"
+    },
+    {
+     "level": "error",
+     "message": "must be a positive number or null, got 'pending'",
+     "path": "result.repeats"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got 'pending'",
+     "path": "result.baseline"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got 'pending'",
+     "path": "result.value"
+    },
+    {
+     "level": "error",
+     "message": "base_commit must be 40 lowercase hex characters",
+     "path": "base_commit"
+    }
+   ],
+   "manifest": {
+    "agents": [
+     {
+      "model": "pending",
+      "name": "pending"
+     }
+    ],
+    "artifacts": [],
+    "base_commit": "pending",
+    "builds_on": [],
+    "description": "pending",
+    "extra": {
+     "model": "pending"
+    },
+    "final_review": false,
+    "finetune": {
+     "checkpoint": "pending",
+     "command": "pending",
+     "dataset": "pending",
+     "dataset_code": "pending",
+     "eval_command": "pending",
+     "eval_data": "pending",
+     "generated_with": [],
+     "post": "pending",
+     "recipe": "pending"
+    },
+    "limitations": "pending",
+    "notes": "pending",
+    "optimization": {
+     "category": "",
+     "dataset": "",
+     "dataset_reason": "",
+     "post": "",
+     "subset": ""
+    },
+    "partner": {
+     "url": "",
+     "used": "pending",
+     "video": ""
+    },
+    "partner_tracks": [],
+    "result": {
+     "baseline": "pending",
+     "conditions": "pending",
+     "metric": "pending",
+     "points": [],
+     "repeats": "pending",
+     "seed": "pending",
+     "unit": "pending",
+     "value": "pending"
+    },
+    "run": {
+     "command": "pending",
+     "config": "pending",
+     "gpus": "pending",
+     "hardware": "pending",
+     "minutes": "pending"
+    },
+    "schema": 1,
+    "title": "pending",
+    "track": "ft-meta",
+    "trajectories": [],
+    "writeup": ""
+   },
+   "manifest_sha256": "62cec581ccc6dc95aa032e978275070b85ae35771939762b8a370960bff87fc6",
+   "ok": false,
+   "parser": "pyyaml",
+   "semantic": [
+    {
+     "level": "warning",
+     "message": "a partner use is described but partner_tracks is empty",
+     "path": "partner.used"
+    },
+    {
+     "level": "error",
+     "message": "must be an integer 1 to 8, got 'pending'",
+     "path": "run.gpus"
+    },
+    {
+     "level": "error",
+     "message": "must be one of ('H100', 'H200', 'B200', 'B300', 'RTX 6000 PRO'), got 'pending'",
+     "path": "run.hardware"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null",
+     "path": "run.minutes"
+    },
+    {
+     "level": "error",
+     "message": "must be a positive number or null, got 'pending'",
+     "path": "result.repeats"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got 'pending'",
+     "path": "result.baseline"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got 'pending'",
+     "path": "result.value"
+    }
+   ],
+   "structural": [
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.baseline"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.repeats"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.seed"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.value"
+    },
+    {
+     "level": "error",
+     "message": "must be an integer, got str ('pending')",
+     "path": "run.gpus"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "run.minutes"
+    }
+   ],
+   "template": "halo/competition:competition/submission.yaml",
+   "warnings": [
+    {
+     "level": "warning",
+     "message": "a partner use is described but partner_tracks is empty",
+     "path": "partner.used"
+    }
+   ]
+  },
+  {
+   "base_commit": {
+    "errors": [
+     "base_commit must be 40 lowercase hex characters"
+    ],
+    "facts": {
+     "equals_official_1_3_1_base": false,
+     "official_1_3_1_base": "f46dfdbb0bd1217101ed308fd449485d0602d01e"
+    },
+    "value": "pending"
+   },
+   "candidate": "ft-mistral draft",
+   "errors": [
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.baseline"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.repeats"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.seed"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.value"
+    },
+    {
+     "level": "error",
+     "message": "must be an integer, got str ('pending')",
+     "path": "run.gpus"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "run.minutes"
+    },
+    {
+     "level": "error",
+     "message": "must be an integer 1 to 8, got 'pending'",
+     "path": "run.gpus"
+    },
+    {
+     "level": "error",
+     "message": "must be one of ('H100', 'H200', 'B200', 'B300', 'RTX 6000 PRO'), got 'pending'",
+     "path": "run.hardware"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null",
+     "path": "run.minutes"
+    },
+    {
+     "level": "error",
+     "message": "must be a positive number or null, got 'pending'",
+     "path": "result.repeats"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got 'pending'",
+     "path": "result.baseline"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got 'pending'",
+     "path": "result.value"
+    },
+    {
+     "level": "error",
+     "message": "base_commit must be 40 lowercase hex characters",
+     "path": "base_commit"
+    }
+   ],
+   "manifest": {
+    "agents": [
+     {
+      "model": "pending",
+      "name": "pending"
+     }
+    ],
+    "artifacts": [],
+    "base_commit": "pending",
+    "builds_on": [],
+    "description": "pending",
+    "extra": {
+     "model": "pending"
+    },
+    "final_review": false,
+    "finetune": {
+     "checkpoint": "pending",
+     "command": "pending",
+     "dataset": "pending",
+     "dataset_code": "pending",
+     "eval_command": "pending",
+     "eval_data": "pending",
+     "generated_with": [],
+     "post": "pending",
+     "recipe": "pending"
+    },
+    "limitations": "pending",
+    "notes": "pending",
+    "optimization": {
+     "category": "",
+     "dataset": "",
+     "dataset_reason": "",
+     "post": "",
+     "subset": ""
+    },
+    "partner": {
+     "url": "",
+     "used": "pending",
+     "video": ""
+    },
+    "partner_tracks": [],
+    "result": {
+     "baseline": "pending",
+     "conditions": "pending",
+     "metric": "pending",
+     "points": [],
+     "repeats": "pending",
+     "seed": "pending",
+     "unit": "pending",
+     "value": "pending"
+    },
+    "run": {
+     "command": "pending",
+     "config": "pending",
+     "gpus": "pending",
+     "hardware": "pending",
+     "minutes": "pending"
+    },
+    "schema": 1,
+    "title": "pending",
+    "track": "ft-mistral",
+    "trajectories": [],
+    "writeup": ""
+   },
+   "manifest_sha256": "7bccd090c019453cd7b0fce0ddcc04d83bf4d0f2cc30965d0f0fbf22e569c9ae",
+   "ok": false,
+   "parser": "pyyaml",
+   "semantic": [
+    {
+     "level": "warning",
+     "message": "a partner use is described but partner_tracks is empty",
+     "path": "partner.used"
+    },
+    {
+     "level": "error",
+     "message": "must be an integer 1 to 8, got 'pending'",
+     "path": "run.gpus"
+    },
+    {
+     "level": "error",
+     "message": "must be one of ('H100', 'H200', 'B200', 'B300', 'RTX 6000 PRO'), got 'pending'",
+     "path": "run.hardware"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null",
+     "path": "run.minutes"
+    },
+    {
+     "level": "error",
+     "message": "must be a positive number or null, got 'pending'",
+     "path": "result.repeats"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got 'pending'",
+     "path": "result.baseline"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got 'pending'",
+     "path": "result.value"
+    }
+   ],
+   "structural": [
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.baseline"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.repeats"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.seed"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "result.value"
+    },
+    {
+     "level": "error",
+     "message": "must be an integer, got str ('pending')",
+     "path": "run.gpus"
+    },
+    {
+     "level": "error",
+     "message": "must be a number or null, got str",
+     "path": "run.minutes"
+    }
+   ],
+   "template": "halo/competition:competition/submission.yaml",
+   "warnings": [
+    {
+     "level": "warning",
+     "message": "a partner use is described but partner_tracks is empty",
+     "path": "partner.used"
+    }
+   ]
+  }
+ ],
+ "generated_at_utc": "2026-12-13T06:33:27.764654+00:00",
+ "policy": {
+  "base_commit": "40 lowercase hex, a commit on halo/competition, ancestor of --ancestor-ref",
+  "expected_release": "1.3.1",
+  "hardware": [
+   "H100",
+   "H200",
+   "B200",
+   "B300",
+   "RTX 6000 PRO"
+  ],
+  "keys": "exactly the template's keys at every mapping level; only `extra` may add names",
+  "official_base": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+  "partner_tracks": [
+   "modal",
+   "baseten",
+   "nebius",
+   "openrouter",
+   "firecrawl",
+   "lovable",
+   "white-circle"
+  ],
+  "track_roster": [
+   "gpt-oss",
+   "gemma",
+   "mistral",
+   "inkling",
+   "nemotron",
+   "hf",
+   "meta"
+  ],
+  "types": "each value keeps the template's type; null means a number or null unless the path is a bool/string"
+ },
+ "reference_base": {
+  "format_ok": true,
+  "is_ancestor_of_ancestor_ref": true,
+  "is_commit_on_halo_competition": true,
+  "official_base": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+  "release": {
+   "available": true,
+   "source": "pyproject.toml",
+   "version": "1.3.1"
+  }
+ },
+ "schema": "repro-manifest-validation/1.0",
+ "template": {
+  "commit": "b9da225f323f6deb8153d9db6b7fc401abca8b73",
+  "parsed_with": "pyyaml",
+  "path": "competition/submission.yaml",
+  "ref": "halo/competition",
+  "sha256": "97b0fac80410dac4aa63e314fd2c485a48e465e94c89e629bd668a3467c733e9"
+ }
+}

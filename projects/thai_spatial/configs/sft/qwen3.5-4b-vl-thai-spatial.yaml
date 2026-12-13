@@ -1,0 +1,62 @@
+# SFT-VLM — Qwen3.5-4B (natively multimodal, qwen3_5) on our Thai spatial-reasoning image rows, one GPU.
+# Recipe basis: examples/sft/qwen3_5/qwen3.5-9b-vl-docvqa.yaml (image SFT-VLM on Qwen3.5); model id, dataset and
+# output_dir adapted, and report_to turned off for the competition. See agent-docs/training-methods/sft.md.
+# Rows: `python -m scripts.export_halo ...` writes halo/sft/train.jsonl (conversation_field: messages,
+# images: absolute paths, one {"type": "image"} placeholder per user turn).
+# Launch (one GPU):  python scripts/training/sft.py <this config>
+#        (8 GPUs):  torchrun --nproc_per_node=8 scripts/training/sft.py <this config>   # FSDP2 data parallel
+#        (inside the image): whitehalo shell --scratch <big-disk> -- torchrun ... <this config>
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-4B
+attn_implementation: flash_attention_2   # the reference VLM SFT recipe's pinned backend for Qwen3.5
+
+# --- Dataset ---
+dataset:
+- /data/thai-spatial/sft/train.jsonl    # absolute local JSONL; Halo loads a single .jsonl source directly
+conversation_field: messages            # exported message list
+images_field: images                    # exported image column (named explicitly; a raw `images` spelling works too)
+test_size: 0.05                         # Halo needs a test split; carve one out of the train JSONL
+
+# --- Sequence budget (the VLM collator RAISES on over-length rows, it never truncates) ---
+max_length: 16384
+max_pixels: 1003520                     # Qwen pixel-count processor: bounds the tokens each image costs
+
+# --- Completion masking / chat template ---
+train_on_completions_only: true
+assistant_message_template: "<|im_start|>assistant\n"
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false                  # non-reentrant checkpointing, as in the reference VLM recipe
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 20
+
+# --- Checkpointing & evaluation ---
+output_dir: /data/thai-spatial/ckpt/qwen3.5-4b-vl-thai-spatial
+save_steps: 200
+eval_strategy: steps
+eval_steps: 200
+save_total_limit: 2
+save_only_model: true                   # a gathered save IS the engine artifact for this family
+
+# --- Logging (competition runs turn logging off) ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loading ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+
+# --- Tokens ---
+pad_token: <|endoftext|>
+eos_token: <|im_end|>
+
+# --- PEFT ---
+use_peft: false

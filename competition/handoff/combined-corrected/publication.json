@@ -1,0 +1,108 @@
+{
+ "base_repo": "Qwen/Qwen3.5-4B",
+ "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+ "dataset_repo": "SmartWhatt/thai-spatial-unified",
+ "dataset_revision": "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5",
+ "files": [
+  {
+   "bytes": 1570,
+   "path": ".gitattributes"
+  },
+  {
+   "bytes": 11544,
+   "path": "LICENSE"
+  },
+  {
+   "bytes": 3720,
+   "path": "README.md"
+  },
+  {
+   "bytes": 1239,
+   "path": "adapter/adapter_config.json"
+  },
+  {
+   "bytes": 84972504,
+   "path": "adapter/adapter_model.safetensors"
+  },
+  {
+   "bytes": 656,
+   "path": "ancestry.json"
+  },
+  {
+   "bytes": 7756,
+   "path": "chat_template.jinja"
+  },
+  {
+   "bytes": 3161,
+   "path": "config.json"
+  },
+  {
+   "bytes": 15021,
+   "path": "evaluation_metrics.json"
+  },
+  {
+   "bytes": 3353259,
+   "path": "merges.txt"
+  },
+  {
+   "bytes": 4999096432,
+   "path": "model-00001-of-00002.safetensors"
+  },
+  {
+   "bytes": 4320731720,
+   "path": "model-00002-of-00002.safetensors"
+  },
+  {
+   "bytes": 67340,
+   "path": "model.safetensors.index.json"
+  },
+  {
+   "bytes": 390,
+   "path": "preprocessor_config.json"
+  },
+  {
+   "bytes": 1219,
+   "path": "processor_config.json"
+  },
+  {
+   "bytes": 19989339,
+   "path": "tokenizer.json"
+  },
+  {
+   "bytes": 1506,
+   "path": "tokenizer_config.json"
+  },
+  {
+   "bytes": 2503,
+   "path": "training_manifest.json"
+  },
+  {
+   "bytes": 385,
+   "path": "video_preprocessor_config.json"
+  },
+  {
+   "bytes": 6722759,
+   "path": "vocab.json"
+  }
+ ],
+ "private": true,
+ "published_at": "2026-12-12T23:25:02Z",
+ "repo_id": "SmartWhatt/thai-spatial-4b-rl-combined",
+ "revision": "cd93beb6ba8e5e5a4d2ed3a03d1e8af3aa208511",
+ "schema_version": "publication/1.0",
+ "tag": null,
+ "verification": {
+  "downloaded_and_hashed": [
+   "README.md",
+   "adapter/adapter_config.json",
+   "ancestry.json",
+   "config.json",
+   "training_manifest.json"
+  ],
+  "files": 20,
+  "private": true,
+  "size_matched": 20
+ },
+ "verified": true,
+ "weights": []
+}

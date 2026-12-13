@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "CollectionManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes_accepted": {
+          "type": "integer"
+        },
+        "config_hash": {
+          "type": "string"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "duration_seconds": {
+          "type": "number"
+        },
+        "errors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "license_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "outputs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pipeline_version": {
+          "type": "string"
+        },
+        "query_plan": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rejection_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "source",
+        "created_at",
+        "pipeline_version",
+        "config_hash",
+        "query_plan",
+        "counts",
+        "bytes_accepted",
+        "license_counts",
+        "rejection_counts"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://whitecircle.local/thai-spatial/schemas/CollectionManifest.json",
+  "$ref": "#/$defs/CollectionManifest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CollectionManifest"
+}

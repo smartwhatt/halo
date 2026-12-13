@@ -1,0 +1,15 @@
+{
+ "native_qa_ids_sha256": "9f20761645892430256afd6d04b6de13e0596eb785555a4613ccb652214d7080",
+ "out_dir": "/tmp/clean-report",
+ "per_source": 400,
+ "question_ids_sha256": "010fc2b7f01cb6aa98ff9db73f2596d187ae7eb8df8a6a1d15d3b927fb659dcd",
+ "realized": {
+  "real": 400,
+  "rendered": 400
+ },
+ "rows": 800,
+ "sealed": false,
+ "seed": 42,
+ "selection_sha256": "06037eabe5382c4062f20d9a99a540067a487ae7bdfa76689ff2f241834664aa",
+ "split": "val"
+}

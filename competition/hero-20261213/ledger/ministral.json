@@ -1,0 +1,267 @@
+{
+  "track": "ft-mistral",
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "branch": "hero/ministral",
+  "worktree": ".worktrees/ministral",
+  "base_revision": "bcd5599944e9e1258e3b5a4789cb35a237d07ff3",
+  "dataset_revision": "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5",
+  "provider": "hf-jobs",
+  "gpu": "h200",
+  "budget_usd": 35,
+  "spent_usd": 7.2,
+  "stage": "negative-result",
+  "jobs": [
+    {
+      "id": "6b1e35c3cc12545d65664b28",
+      "purpose": "gate attempt 1",
+      "status": "failed-driver-bug",
+      "seconds": 170,
+      "cost_usd": 0.236,
+      "note": "checks 1-5 PASS; GpuPeakSampler Event-shadowing bug aborted checks 6-10"
+    },
+    {
+      "id": "6b1e369acc12545d65664b7a",
+      "purpose": "gate attempt 2",
+      "status": "failed-gate",
+      "seconds": 167,
+      "cost_usd": 0.232,
+      "note": "checks 1-5 PASS; check 6 refused max_pixels on PixtralImageProcessor"
+    },
+    {
+      "id": "6b1e37a683f78225c4a22ef5",
+      "purpose": "gate attempt 3",
+      "status": "failed-gate",
+      "seconds": 104,
+      "cost_usd": 0.144,
+      "note": "checks 1-4 PASS; manual batching stacked differently sized Pixtral pixel tensors"
+    },
+    {
+      "id": "6b1e38b783f78225c4a22fa9",
+      "purpose": "gate attempt 4: ten checks",
+      "status": "passed",
+      "seconds": 281,
+      "cost_usd": 0.39,
+      "note": "ALL TEN CHECKS PASS: image inference 676 prompt tokens / pixels [1,3,532,532], native [SYSTEM_PROMPT]/[INST]/[IMG] template, gated reward 1.0 correct / 0.0 wrong, 6 image offline-GRPO rows accepted, 2 optimizer steps at 6.4 s/step with finite grad_norms [0.1064, 0.1543], adapter 178 MB saved, reload 89.1M adapter params, 8-row eval base 0.75 / trained 0.75, training peak 58.4 GiB"
+    },
+    {
+      "id": "6b1e3a1f83f78225c4a23040",
+      "purpose": "hero smoke attempt 1",
+      "status": "scheduling-failed-no-gpu-cost",
+      "seconds": 0,
+      "cost_usd": 0.0,
+      "note": "ECR Public image pull 429 (data limit); never started"
+    },
+    {
+      "id": "6b1e3aa1cc12545d65664cf3",
+      "purpose": "hero smoke attempt 2",
+      "status": "scheduling-failed-no-gpu-cost",
+      "seconds": 0,
+      "cost_usd": 0.0,
+      "note": "ECR Public image pull 429 (data limit); never started"
+    },
+    {
+      "id": "6b1e3b7acc12545d65664d22",
+      "purpose": "hero run 320 prompts v1",
+      "status": "failed-oom",
+      "seconds": 135,
+      "cost_usd": 0.188,
+      "note": "OOM in Pixtral generate_block_attention_mask (131 GiB) from 64-image batches at native resolution; fixed by clamping longest edge to 1280 px and budgeting 60k patches per vision forward"
+    },
+    {
+      "id": "6b1e3cb383f78225c4a2319a",
+      "purpose": "24-prompt memory smoke with clamped images",
+      "status": "failed-import",
+      "seconds": 427,
+      "cost_usd": 0.593,
+      "note": "rollout 153.6 s (6.4 s/prompt), peak 23.75 GiB allocated, max prompt 1344 tokens; failed on a missing training_evidence import after training completed"
+    },
+    {
+      "id": "6b1e3ec2cc12545d65664e8e",
+      "purpose": "16-prompt end-to-end smoke (no publication)",
+      "status": "passed",
+      "seconds": 341,
+      "cost_usd": 0.474,
+      "note": "rollout 86.1 s, base eval 18.5 s, train 120.9 s (15 steps), trained eval 26.9 s, scoring 3.4 s; adapter backed up to the work dataset"
+    },
+    {
+      "id": "6b1e4025cc12545d65664f20",
+      "purpose": "HERO RUN: 320 prompts x 8 rollouts, Halo offline GRPO LoRA r32 LR 1e-6, 304 optimizer steps",
+      "status": "completed-negative",
+      "seconds": 2610,
+      "cost_usd": 3.625,
+      "note": "rollout 320 prompts in 1211.6 s (20.2 min), train 885.3 s (304 steps, all grad norms finite), base eval 144.8 s, trained eval 263.8 s; NOT PUBLISHED: real-only manifest base strict 0.52 -> trained 0.19; adapter backed up at hf://datasets/SmartWhatt/thai-spatial-hfjobs/artifacts/ministral-hero-87ac465b/training"
+    },
+    {
+      "id": "6b1e4b25cc12545d65665302",
+      "purpose": "fair mixed-manifest evaluation of the backed-up adapter (no training)",
+      "status": "completed-negative",
+      "seconds": 949,
+      "cost_usd": 1.318,
+      "note": "200-row clean val manifest realized 100 real + 100 rendered; base strict 0.44 / lenient 0.485 / compliance 0.935 vs trained 0.255 / 0.425 / 0.89 (delta -0.185 strict, real -0.33, rendered -0.04); NOT PUBLISHED"
+    }
+  ],
+  "checkpoints": [],
+  "evaluation": {
+    "status": "negative",
+    "contract": "clean combined validation, 200 rows, 100 real + 100 rendered val split, greedy decoding, fixed manifest seed 42",
+    "manifest_size": 200,
+    "base": {
+      "strict_accuracy": 0.44,
+      "lenient_accuracy": 0.485,
+      "compliance_rate": 0.935,
+      "real": {
+        "strict": 0.49,
+        "lenient": 0.58,
+        "compliance": 0.99
+      },
+      "rendered": {
+        "strict": 0.39,
+        "lenient": 0.39,
+        "compliance": 0.88
+      }
+    },
+    "trained": {
+      "strict_accuracy": 0.255,
+      "lenient_accuracy": 0.425,
+      "compliance_rate": 0.89,
+      "real": {
+        "strict": 0.16,
+        "lenient": 0.48,
+        "compliance": 0.96
+      },
+      "rendered": {
+        "strict": 0.35,
+        "lenient": 0.37,
+        "compliance": 0.82
+      }
+    },
+    "delta": {
+      "strict": -0.185,
+      "lenient": -0.06,
+      "compliance": -0.045,
+      "real_strict": -0.33,
+      "rendered_strict": -0.04
+    },
+    "mcnemar": {
+      "baseline_only_correct": 44,
+      "both_correct": 44,
+      "candidate_only_correct": 7,
+      "neither_correct": 105,
+      "chi2": 25.41
+    },
+    "lengths": {
+      "base_mean_chars": 179.7,
+      "trained_mean_chars": 260.0,
+      "base_max_chars": 573,
+      "trained_max_chars": 1926
+    },
+    "metrics_path": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/evidence/ministral_eval_publish.json"
+  },
+  "submission_ready": false,
+  "blocker": "image offline GRPO degrades the base at this budget: 304 LoRA r32 steps at LR 1e-6 on 320 groups drop strict accuracy 0.44 -> 0.255 on the fixed 200-row mixed validation contract",
+  "updated_at": "2026-12-13T14:55:23+07:00",
+  "gate_evidence": {
+    "attempt1": {
+      "checks_1_5": "PASS",
+      "image_conditioned": "with-image answer \u0e43\u0e01\u0e25\u0e49\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e01\u0e27\u0e48\u0e32 vs different text-only answer; pixel_values [1,3,532,532]",
+      "native_template": "[SYSTEM_PROMPT]...[/SYSTEM_PROMPT][INST][IMG]...[/INST]; extraction compliant on gold",
+      "gated_reward": "correct completion reward 1.0 (correctness 1, all aux 1); wrong completion reward 0.0 exactly",
+      "offline_row": "4 groups x 8 completions accepted; 7 correct / 32, 28 compliant / 32"
+    }
+  },
+  "gate": {
+    "status": "passed",
+    "job": "6b1e38b783f78225c4a22fa9",
+    "checks": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS",
+      "4": "PASS",
+      "5": "PASS",
+      "6": "PASS",
+      "7": "PASS",
+      "8": "PASS",
+      "9": "PASS",
+      "10": "PASS"
+    },
+    "grad_norms": [
+      0.1064453125,
+      0.154296875
+    ],
+    "step_time_seconds": 6.4,
+    "training_peak_mib": 58377,
+    "adapter_parameters": 89128960,
+    "adapter_bytes": 178329416,
+    "eval_8_rows": {
+      "base_accuracy": 0.75,
+      "trained_accuracy": 0.75,
+      "compliance": 1.0
+    },
+    "evidence_url": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/evidence/ministral_gate.json"
+  },
+  "rollout_scaling": {
+    "measured_seconds_per_prompt": {
+      "24_prompts": 6.4,
+      "16_prompts": 5.37
+    },
+    "measured_full_rollout_expected_minutes_for_320": 32,
+    "chosen_prompts": 320,
+    "chosen_mix": {
+      "rendered": 240,
+      "real": 80
+    },
+    "expected_optimizer_steps": 304,
+    "measured_training_step_seconds": 6.4,
+    "measured_training_seconds_for_15_steps_smoke": 120.9,
+    "measured_peak_allocated_mib_in_smoke": 23751,
+    "measured_max_prompt_tokens": 1344,
+    "measured_max_patches_per_image": 4696,
+    "rollout_budget_minutes": 60,
+    "training_budget_minutes": 90
+  },
+  "model_repo": "SmartWhatt/thai-spatial-ministral-hero (not created: no model published)",
+  "training_run": {
+    "prompts": 320,
+    "mix": {
+      "rendered": 240,
+      "real": 80
+    },
+    "samples_per_prompt": 8,
+    "rollout_seconds": 1211.6,
+    "rollout_correct_rate": 0.3336,
+    "rollout_compliance_rate": 0.8473,
+    "groups_with_both_outcomes": 168,
+    "fully_correct_groups": 22,
+    "optimizer_steps": 304,
+    "learning_rate": 1e-06,
+    "lora": {
+      "r": 32,
+      "alpha": 64,
+      "trainable_parameters": 89128960
+    },
+    "training_seconds": 885.3,
+    "grad_norms_all_finite": true,
+    "peak_training_mib": 38713,
+    "adapter_backup": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/artifacts/ministral-hero-87ac465b/training",
+    "max_prompt_tokens": 1344,
+    "max_image_patches": 4696
+  },
+  "hypothesis": "optimization recipe transfer failure, not a dead reward: 33.4% of sampled completions scored correct with 168/320 mixed groups and all 304 grad norms finite; trained outputs lengthened 180 -> 260 mean chars (max 1926) and format compliance fell 0.935 -> 0.89, with the loss concentrated on real-image direction questions (-0.33) while rendered barely moved (-0.04). Candidate contributors: LR 1e-6 with a 89.1M-parameter adapter, no KL anchor, no clean-val early stopping, and 15% non-compliant rollout completions.",
+  "retry": {
+    "status": "prepared-not-run",
+    "driver": "projects/thai_spatial/hfjobs/ministral_retrain.py",
+    "planned": {
+      "learning_rate": 2e-07,
+      "max_steps": 100,
+      "checkpoint_pick": "earliest checkpoint not below base on 100 clean-val rows"
+    },
+    "stopped_by": "lead at 14:55 ICT to preserve budget"
+  },
+  "artifacts": {
+    "gate_evidence": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/evidence/ministral_gate.json",
+    "hero_evidence": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/evidence/ministral_hero.json",
+    "eval_publish_evidence": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/evidence/ministral_eval_publish.json",
+    "adapter_backup": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/artifacts/ministral-hero-87ac465b/training",
+    "code_bundle": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/code/ministral.tgz"
+  }
+}
