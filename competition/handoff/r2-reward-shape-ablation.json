@@ -1,0 +1,290 @@
+{
+ "schema_version": "r2_reward_ablation/1.0",
+ "fixed_eval": {
+  "val500": {
+   "path": "${HALO_DATA_ROOT}/r2/data/eval/val500/qa.jsonl",
+   "sha256": "1ccb1c1046a2d955",
+   "rows": 500
+  },
+  "test500": {
+   "path": "${HALO_DATA_ROOT}/r2/data/eval/test500/qa.jsonl",
+   "sha256": "de1a38e7c970d29e",
+   "rows": 500
+  }
+ },
+ "decoding": "greedy, seed 0, max_new_tokens 1024, thinking mode, eval_system_th/1",
+ "runs": {
+  "r2-rl-c-correctness-only": {
+   "init": "${HALO_DATA_ROOT}/checkpoints/sft-c-mixed/merged",
+   "init_revision": "sft-c-mixed-step490",
+   "reward_config": "configs/rl/rewards_correctness_only.yaml",
+   "reward_sha256": "1125052b5f5237ef16494530db588a2f60011cbcc8e11ad0acdaddb9161da54a",
+   "system_turn": false,
+   "learning_rate": 2e-06,
+   "dataset": "${HALO_DATA_ROOT}/r2/data/rl/offline_grpo/train_correctness_only.jsonl",
+   "dataset_sha256": "d007c5ede6d145c8",
+   "checkpoint": {
+    "adapter_path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-rl-c-correctness-only/grpo/checkpoint-475",
+    "merged_path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-rl-c-correctness-only/merged",
+    "adapter_sha256": "ac90d04900bb21aa9d8bb03210958e15518b907a0d5f0ab10ed64c000720a036",
+    "adapter_bytes": 84972504,
+    "merged_files": 16,
+    "merged_bytes": 9350067328
+   },
+   "training": {
+    "steps": 475,
+    "wall_clock": "34.5 min",
+    "peak_gpu_memory_mib": 12714,
+    "estimated_cost_usd": 2.465056,
+    "loss_first5_mean": -0.0279,
+    "loss_last5_mean": -0.0736
+   },
+   "validation": {
+    "strict": 0.728,
+    "semantic": 0.728,
+    "yes_no_direction": 0.8785,
+    "well_posed_direction": 0.8142,
+    "compliance": 0.84,
+    "thai_reasoning": 0.1703
+   },
+   "test": {
+    "strict": 0.794,
+    "semantic": 0.798,
+    "yes_no_direction": 0.8923,
+    "well_posed_direction": 0.765,
+    "compliance": 0.884,
+    "thai_reasoning": 0.1367
+   }
+  },
+  "r2-r1b-correctness-sys": {
+   "init": "${HALO_DATA_ROOT}/checkpoints/sft-c-mixed/merged",
+   "init_revision": "sft-c-mixed-step490",
+   "reward_config": "configs/rl/rewards_correctness_only.yaml",
+   "reward_sha256": "1125052b5f5237ef16494530db588a2f60011cbcc8e11ad0acdaddb9161da54a",
+   "system_turn": true,
+   "learning_rate": 1e-06,
+   "dataset": "${HALO_DATA_ROOT}/r2/data/rl/offline_grpo/train_sys_correctness.jsonl",
+   "dataset_sha256": "319ca304056f4083272a6bd99fb4a24738469e5215bb243ff7bb6dbf1ef63a3c",
+   "checkpoint": {
+    "adapter_path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r1b-correctness-sys/grpo/checkpoint-475",
+    "merged_path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r1b-correctness-sys/merged",
+    "adapter": {
+     "path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r1b-correctness-sys/grpo/checkpoint-475",
+     "files": 9,
+     "bytes": 105749838,
+     "adapter_sha256": "4e840368693b61fc53f26c6bff54485b88322f2db4ec38227bf94a0757f899dc",
+     "adapter_bytes": 84972504,
+     "adapter_config_json_sha256": "51a3f423d58be78257eda62515f44b0fac53554c0eb4af0baca163c571c0d36f"
+    },
+    "merged": {
+     "path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r1b-correctness-sys/merged",
+     "files": 16,
+     "bytes": 9350067328,
+     "config_json_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+     "model_safetensors_index_json_sha256": "cc82305bb4d8ac7287c06972aae50e246946ee2914bbdf89deebe3e4378431d3"
+    }
+   },
+   "training": {
+    "steps": 475,
+    "wall_clock": "29.6 min",
+    "peak_gpu_memory_mib": 10820,
+    "estimated_cost_usd": 2.1158,
+    "loss_first5_mean": -0.0317,
+    "loss_last5_mean": -0.0772
+   },
+   "validation": {
+    "strict": 0.74,
+    "semantic": 0.742,
+    "yes_no_direction": 0.8318,
+    "well_posed_direction": 0.8306,
+    "compliance": 0.86,
+    "thai_reasoning": 0.1019
+   }
+  },
+  "r2-r2-gated-aux-sys": {
+   "init": "${HALO_DATA_ROOT}/checkpoints/sft-c-mixed/merged",
+   "init_revision": "sft-c-mixed-step490",
+   "reward_config": "configs/rl/rewards_gated_auxiliary.yaml",
+   "reward_sha256": "ffedf92766f59de8880af95485c78286ee38445f00c3280aee9955926c72f98b",
+   "system_turn": true,
+   "learning_rate": 1e-06,
+   "dataset": "${HALO_DATA_ROOT}/r2/data/rl/offline_grpo/train_sys_gated_aux.jsonl",
+   "dataset_sha256": "1145fd5bbf77fe0a8e7ac583e3962a5819fdfcccfd22e6572f99a6628cf7bfd1",
+   "checkpoint": {
+    "adapter_path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r2-gated-aux-sys/grpo/checkpoint-475",
+    "merged_path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r2-gated-aux-sys/merged",
+    "adapter": {
+     "path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r2-gated-aux-sys/grpo/checkpoint-475",
+     "files": 9,
+     "bytes": 105748480,
+     "adapter_sha256": "5d8e1391a1f1d209ff527dcfb85b665500c806ea1141fd2bc272d12dbad7168a",
+     "adapter_bytes": 84972504,
+     "adapter_config_json_sha256": "51a3f423d58be78257eda62515f44b0fac53554c0eb4af0baca163c571c0d36f"
+    },
+    "merged": {
+     "path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r2-gated-aux-sys/merged",
+     "files": 16,
+     "bytes": 9350067328,
+     "config_json_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+     "model_safetensors_index_json_sha256": "cc82305bb4d8ac7287c06972aae50e246946ee2914bbdf89deebe3e4378431d3"
+    }
+   },
+   "training": {
+    "steps": 475,
+    "wall_clock": "27.0 min",
+    "peak_gpu_memory_mib": 10820,
+    "estimated_cost_usd": 1.933424,
+    "loss_first5_mean": -0.0136,
+    "loss_last5_mean": -0.0846
+   },
+   "validation": {
+    "strict": 0.788,
+    "semantic": 0.788,
+    "yes_no_direction": 0.8972,
+    "well_posed_direction": 0.847,
+    "compliance": 0.92,
+    "thai_reasoning": 0.4686
+   },
+   "test": {
+    "strict": 0.812,
+    "semantic": 0.814,
+    "yes_no_direction": 0.8731,
+    "well_posed_direction": 0.81,
+    "compliance": 0.906,
+    "thai_reasoning": 0.4257
+   }
+  },
+  "r2-r4-base-correctness-sys": {
+   "init": "Qwen/Qwen3.5-4B",
+   "init_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+   "reward_config": "configs/rl/rewards_correctness_only.yaml",
+   "reward_sha256": "1125052b5f5237ef16494530db588a2f60011cbcc8e11ad0acdaddb9161da54a",
+   "system_turn": true,
+   "learning_rate": 2e-06,
+   "dataset": "${HALO_DATA_ROOT}/r2/data/rl/offline_grpo/train_base_correctness_sys.jsonl",
+   "dataset_sha256": "53d5fd922041dfb86397ec564219e37fc99660a40845d9ae446a1ef0a602ed11",
+   "checkpoint": {
+    "adapter_path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r4-base-correctness-sys/grpo/checkpoint-475",
+    "merged_path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r4-base-correctness-sys/merged",
+    "adapter": {
+     "path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r4-base-correctness-sys/grpo/checkpoint-475",
+     "files": 9,
+     "bytes": 105759671,
+     "adapter_sha256": "7fba5b2c0af35f5c713eb689e4263a51b1e4d41809b21db796fdbd4addb65f23",
+     "adapter_bytes": 84972504,
+     "adapter_config_json_sha256": "05596edd67a6431caecdd36d1b59fdbeeca9572cca6395f718fd871c22c8624e"
+    },
+    "merged": {
+     "path": "${HALO_DATA_ROOT}/r2/checkpoints/r2-r4-base-correctness-sys/merged",
+     "files": 16,
+     "bytes": 9350067293,
+     "config_json_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+     "model_safetensors_index_json_sha256": "a493d125a8e8d3e99cef5f8a04d3584016028c5bf6f07101a6d2847db01afb6a"
+    }
+   },
+   "training": {
+    "steps": 475,
+    "wall_clock": "32.3 min",
+    "peak_gpu_memory_mib": 10822,
+    "estimated_cost_usd": 2.31248,
+    "loss_first5_mean": -0.0151,
+    "loss_last5_mean": 0.0114
+   },
+   "validation": {
+    "strict": 0.348,
+    "semantic": 0.67,
+    "yes_no_direction": 0.0374,
+    "well_posed_direction": 0.7104,
+    "compliance": 0.958,
+    "thai_reasoning": 0.979
+   }
+  }
+ },
+ "recommended": {
+  "experiment_id": "r2-r2-gated-aux-sys",
+  "reason": "highest strict accuracy on validation and the held-out test sample, with format compliance and part of the Thai reasoning behaviour restored",
+  "val": {
+   "strict": 0.788,
+   "semantic": 0.788,
+   "yes_no_direction": 0.8972,
+   "well_posed_direction": 0.847,
+   "compliance": 0.92,
+   "thai_reasoning": 0.4686
+  },
+  "test": {
+   "strict": 0.812,
+   "semantic": 0.814,
+   "yes_no_direction": 0.8731,
+   "well_posed_direction": 0.81,
+   "compliance": 0.906,
+   "thai_reasoning": 0.4257
+  },
+  "checkpoint_revision": "r2-r2-gated-aux-sys-step475"
+ },
+ "reference": {
+  "base": {
+   "val": {
+    "strict": 0.31,
+    "semantic": 0.61,
+    "yes_no_direction": 0.028,
+    "well_posed_direction": 0.6393,
+    "compliance": 0.86,
+    "thai_reasoning": 0.916
+   },
+   "test": {
+    "strict": 0.238,
+    "semantic": 0.582,
+    "yes_no_direction": 0.0269,
+    "well_posed_direction": 0.51,
+    "compliance": 0.826,
+    "thai_reasoning": 0.9441
+   }
+  },
+  "mixed_sft_c": {
+   "val": {
+    "strict": 0.454,
+    "semantic": 0.454,
+    "yes_no_direction": 0.6449,
+    "well_posed_direction": 0.4098,
+    "compliance": 0.504,
+    "thai_reasoning": 0.2597
+   },
+   "test": {
+    "strict": 0.498,
+    "semantic": 0.5,
+    "yes_no_direction": 0.6462,
+    "well_posed_direction": 0.365,
+    "compliance": 0.538,
+    "thai_reasoning": 0.2296
+   }
+  },
+  "mixed_reward_rl_c": {
+   "val": {
+    "strict": 0.294,
+    "semantic": 0.576,
+    "yes_no_direction": 0.028,
+    "well_posed_direction": 0.5902,
+    "compliance": 0.852,
+    "thai_reasoning": 0.9631
+   }
+  },
+  "direct_rl_from_base": {
+   "val": {
+    "strict": 0.352,
+    "semantic": 0.678,
+    "yes_no_direction": 0.0374,
+    "well_posed_direction": 0.7213,
+    "compliance": 0.964,
+    "thai_reasoning": 0.9687
+   },
+   "test": {
+    "strict": 0.302,
+    "semantic": 0.692,
+    "yes_no_direction": 0.0385,
+    "well_posed_direction": 0.655,
+    "compliance": 0.974,
+    "thai_reasoning": 0.9828
+   }
+  }
+ }
+}

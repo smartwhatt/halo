@@ -1,0 +1,69 @@
+{
+  "track": "ft-nemotron",
+  "secondary_track": "ft-inkling",
+  "model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+  "secondary_model": "thinkingmachines/Inkling-2-Small",
+  "branch": "hero/nemotron",
+  "worktree": ".worktrees/nemotron",
+  "base_revision": null,
+  "dataset_revision": null,
+  "provider": "hf-jobs",
+  "gpu": "h200",
+  "gpu_flavor_max": "h200x8",
+  "hourly_usd_max": 40.0,
+  "budget_usd": 0,
+  "spent_usd": 0,
+  "stage": "desk-study-complete",
+  "jobs": [],
+  "checkpoints": [],
+  "evaluation": {
+    "status": "not-run",
+    "metrics_path": null,
+    "reason": "no trainable image-bearing path on the reachable compute"
+  },
+  "submission_ready": false,
+  "memo": "competition/hero-20261213/NEMOTRON_INKLING_FEASIBILITY.md",
+  "verdicts": {
+    "ft-nemotron": {
+      "candidate": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "verdict": "infeasible-now",
+      "decisive_constraint": "Only image-capable Nemotron; its image path is a composite full fine-tune measured at 184-188 GB reserved per B300 GPU (B300 reports 287.4 GB), Halo states a full fine-tune at ep8 needs more memory than an H100 or H200 has, and an H200 offers 141 GB. No image-bearing offline-GRPO path is documented for the family either.",
+      "alternatives": [
+        "Nemotron 3.5 Lightning is text-only (no vision tower), so it cannot carry the Thai spatial image task.",
+        "Super VL has never been run on H200 in the docs; the four 20-step H200 runs are Lightning text recipes."
+      ]
+    },
+    "ft-inkling": {
+      "candidate": "thinkingmachines/Inkling-2-Small",
+      "verdict": "infeasible-now",
+      "decisive_constraint": "No image-bearing training path for the release exists in Halo on any GPU (no recipe, no config, no GPU image test, no run); its only trainable form is LoRA over frozen NVFP4/MXFP8 experts, documented at EP4 on B300 with EP2 measured at 181.8 GiB/rank of a 267.7 GiB B300 (over an H200's 140.4 GiB), and expert-LoRA serving is SM100-Blackwell-only while Hopper's quantized-expert backend refuses it. HF Jobs has no B300 and no SM100 Blackwell.",
+      "alternatives": [
+        "Inkling-2-Mini text LoRA at EP1 on one H200 is documented, but it is text-only and not the release the ft-inkling reference rows name.",
+        "Inkling-Small (v1) needs EP16 on 2x8 B300 and 532 GB of bf16 weights; HF Jobs gives at most 8 GPUs on one node."
+      ]
+    }
+  },
+  "cost_arithmetic": {
+    "hypothetical": "400 prompts x 8 rollouts + 300 training steps on one 8xH200 job",
+    "assumptions": [
+      "8xH200 bills $40.00/h (hf jobs hardware, 2026-12-13 13:01 ICT; VERIFIED_FACTS.md:30,33 says $5.00/h per H200).",
+      "Download 248.9 GB at an assumed 1 Gbit/s (not measured): 33.2 min, $22.1.",
+      "Training step derived from the one measured image row (3,198 tok/s/rank at ~6,790 tokens/rank, gradient_accumulation_steps 8) = 17.0 s/step on 8x B300; H200 step time unmeasured, 25.0 s/step assumed from the family's measured H200/B300 LoRA SFT ratio (6,870 vs 10,100 tok/s).",
+      "300 steps at 25.0 s = 7,500 s = 2.08 h, $83.2.",
+      "Rollout cost unknown: no Super VL generation rate exists; 3,200 completions capped at 6,144 tokens = up to 19.66M generated tokens."
+    ],
+    "subtotal_before_rollouts_usd": 105.4,
+    "remaining_before_2100_ict_usd": 24.6,
+    "note": "Moot: the image recipe does not fit an H200 (184-188 GB reserved vs 141 GB), so the run cannot start. The 26 h clock is not the binding constraint."
+  },
+  "unknowns": [
+    "Super VL generation throughput on H200 (rollout cost)",
+    "Super VL training step time on H200",
+    "HF Jobs download bandwidth and whether in-container transformers rollout of a 249 GB composite is practical",
+    "Whether the generic offline-GRPO image path works with the Super VL composite (code does not refuse it; no run, recipe or test)",
+    "Whether Inkling-2-Small fits an 8xH200 node at EP8",
+    "Whether the h200x8 flavor provides NVLink for DeepEP"
+  ],
+  "blocker": "No image-bearing training path for either partner model fits the only reachable compute (HF Jobs H200, no B200/B300): Super VL needs B300-class memory and has no image-GRPO recipe; Inkling-2-Small has no image path at all and its frozen-expert LoRA stack is documented only on B300 with Blackwell-only expert-LoRA serving.",
+  "updated_at": "2026-12-13T13:05:00+07:00"
+}

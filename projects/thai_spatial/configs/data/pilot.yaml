@@ -1,0 +1,34 @@
+# Full-set collection: 25,000 Thai real images and 25,000 general real images.
+# Run it with `python -m scripts.pilot` (or overnight via scripts/overnight_run.sh);
+# inspect the resolved plan first with `--dry-run`, and bound a smoke with
+# `--limit-scale 0.05`. Reruns into the same data root resume (already
+# accepted/rejected candidates are skipped), so an interrupted run continues
+# instead of starting over. The Thai phase runs under the strict license policy:
+# it exhausts the CC0/PD/CC BY pool, and share-alike candidates are recorded as
+# retryable policy rejections for a later opt-in run.
+#
+# Phase `config` paths are relative to the project root; `report` and
+# `contact_sheet_dir` are relative to the data root.
+report: "reports/pilot_report.json"
+contact_sheet_dir: "reports/contact_sheets"
+
+phases:
+  - name: thai_real
+    source: wikimedia_commons
+    config: "configs/data/collect_thai.yaml"
+    limit: 25000
+    domain: thai_real
+
+  - name: general_real
+    source: open_images
+    config: "configs/data/collect_general.yaml"
+    limit: 25000
+    domain: general_real
+
+  # The validation split has ~12k candidates under the spatial-richness filter; the
+  # test split adds more CC BY 2.0 images with boxes so the general target is met.
+  - name: general_real_test
+    source: open_images
+    config: "configs/data/collect_general_test.yaml"
+    limit: 13000
+    domain: general_real

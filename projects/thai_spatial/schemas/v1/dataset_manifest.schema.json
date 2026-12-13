@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "DatasetManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "config_hashes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "dataset_version": {
+          "type": "string"
+        },
+        "dedup_groups": {
+          "type": "integer"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/ManifestFile"
+          },
+          "type": "array"
+        },
+        "images_by_domain": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pipeline_version": {
+          "type": "string"
+        },
+        "qa_by_difficulty": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "qa_by_split": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "qa_by_task_type": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "schema_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "source_manifest_hashes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "split_rule": {
+          "type": "string"
+        },
+        "total_images": {
+          "type": "integer"
+        },
+        "total_qa": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dataset_version",
+        "created_at",
+        "pipeline_version",
+        "schema_versions",
+        "config_hashes",
+        "seed",
+        "total_images",
+        "total_qa",
+        "images_by_domain",
+        "qa_by_task_type",
+        "qa_by_difficulty",
+        "qa_by_split",
+        "split_rule",
+        "files"
+      ],
+      "type": "object"
+    },
+    "ManifestFile": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "integer"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "rows",
+        "bytes"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://whitecircle.local/thai-spatial/schemas/DatasetManifest.json",
+  "$ref": "#/$defs/DatasetManifest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DatasetManifest"
+}

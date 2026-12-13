@@ -1,0 +1,16 @@
+# Local runtime state: never commit downloaded images, caches or virtualenvs.
+.venv/
+.uv-cache/
+.uv-python/
+__pycache__/
+*.egg-info/
+data_store/
+runs/
+predictions/
+.pytest_cache/
+.ruff_cache/
+.secrets/
+# Generated dataset, upload packages and local caches are not committed; HF is the distribution path.
+/data/
+.hf_cache/
+*.jsonl.tmp

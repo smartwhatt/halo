@@ -1,0 +1,164 @@
+{
+ "record_created_at": "2026-12-12T17:50:55Z",
+ "checked_at": "2026-12-12T17:50:55Z",
+ "repositories": {
+  "sft_adapter": {
+   "repo_id": "SmartWhatt/thai-spatial-4b-sft-real",
+   "revision": "ff63e1004446a576127d2be9b0a8109d82716436",
+   "private": true,
+   "files": 9,
+   "bytes": 104982248
+  },
+  "rl_adapter": {
+   "repo_id": "SmartWhatt/thai-spatial-4b-rl-real-lora",
+   "revision": "f8e821ae6788163d5fc5a06c46c082d6ed189aed",
+   "private": true,
+   "files": 9,
+   "bytes": 104982863
+  },
+  "rl_merged": {
+   "repo_id": "SmartWhatt/thai-spatial-4b-rl-real",
+   "revision": "0a194b81bd119f53755ef7c6b0a5168c06f07820",
+   "private": true,
+   "files": 18,
+   "bytes": 9349997220
+  }
+ },
+ "merged_hash_comparison": {
+  "revision": "f05adb9dc8173ad32bcfdd41d8119b264096a4cf",
+  "files": {
+   ".gitattributes": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+    "published": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+   },
+   "LICENSE": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+    "published": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+   },
+   "README.md": {
+    "status": "mismatch",
+    "method": "download_sha256",
+    "local": "39b341d5fe81a7a256393bdec8250cf28d48c346de347a51f40b4eb2ace6fd60",
+    "published": "e95511a211e1596a2cfc8a71514e6fecff8a037cc28ac17c36dfd3a01d0b3328"
+   },
+   "chat_template.jinja": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "published": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+   },
+   "config.json": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+    "published": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+   },
+   "merges.txt": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "published": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+   },
+   "model-00001-of-00002.safetensors": {
+    "status": "match",
+    "method": "lfs_sha256",
+    "local": "2d393964d2fb5813e3090fd07d0178314f08ead57595409dcba398df85f6666a",
+    "published": "2d393964d2fb5813e3090fd07d0178314f08ead57595409dcba398df85f6666a"
+   },
+   "model-00002-of-00002.safetensors": {
+    "status": "match",
+    "method": "lfs_sha256",
+    "local": "7f295c358167910b715baf59d6aa75ab73cc53401a3c2f1aa12420c94ba6592b",
+    "published": "7f295c358167910b715baf59d6aa75ab73cc53401a3c2f1aa12420c94ba6592b"
+   },
+   "model.safetensors.index.json": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "cc82305bb4d8ac7287c06972aae50e246946ee2914bbdf89deebe3e4378431d3",
+    "published": "cc82305bb4d8ac7287c06972aae50e246946ee2914bbdf89deebe3e4378431d3"
+   },
+   "original_adapter_config/adapter_config.json": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "51a3f423d58be78257eda62515f44b0fac53554c0eb4af0baca163c571c0d36f",
+    "published": "51a3f423d58be78257eda62515f44b0fac53554c0eb4af0baca163c571c0d36f"
+   },
+   "preprocessor_config.json": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "published": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+   },
+   "processor_config.json": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "53c399f0bb4d4fe86c592f332e5deacad4ea12cfbfe2ce1c8596f1862ac23659",
+    "published": "53c399f0bb4d4fe86c592f332e5deacad4ea12cfbfe2ce1c8596f1862ac23659"
+   },
+   "tokenizer.json": {
+    "status": "match",
+    "method": "lfs_sha256",
+    "local": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+    "published": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f"
+   },
+   "tokenizer_config.json": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "44d30b6b485384681a21b3de5073e58439aab66cb650f30f2d3d1073da429af0",
+    "published": "44d30b6b485384681a21b3de5073e58439aab66cb650f30f2d3d1073da429af0"
+   },
+   "video_preprocessor_config.json": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "published": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+   },
+   "vocab.json": {
+    "status": "match",
+    "method": "download_sha256",
+    "local": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+    "published": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+   }
+  },
+  "all_match": false,
+  "all_model_files_match": true,
+  "readme_replaced_by_model_card": true,
+  "note": "every training-time merged file is present on the Hub; all model files match by sha256; README.md is intentionally replaced by the model card"
+ },
+ "adapter_hash_comparison": {
+  "local": {
+   "sft_adapter": "1006307cc5dfb8de16cbc5fa108b0ce01f20a5d401d764a793bac9378c3b3b70",
+   "rl_adapter": "5d8e1391a1f1d209ff527dcfb85b665500c806ea1141fd2bc272d12dbad7168a"
+  },
+  "published": {
+   "sft_adapter": "1006307cc5dfb8de16cbc5fa108b0ce01f20a5d401d764a793bac9378c3b3b70",
+   "rl_adapter": "5d8e1391a1f1d209ff527dcfb85b665500c806ea1141fd2bc272d12dbad7168a"
+  },
+  "all_match": true
+ },
+ "non_lfs_files_verified_by_download": true,
+ "served_revision": "f05adb9dc8173ad32bcfdd41d8119b264096a4cf",
+ "merged_same_shards_as_served_revision": {
+  "model-00001-of-00002.safetensors": true,
+  "model-00002-of-00002.safetensors": true
+ },
+ "generation_config": {
+  "present": true,
+  "bytes": 29,
+  "content": {
+   "eos_token_id": 248044
+  },
+  "derivation": "upstream base ships none; derived from the base text config eos_token_id"
+ },
+ "verification_method": "big shards compared through the Hub LFS sha256; small files downloaded and hashed; every local merged file is present on the Hub",
+ "note": "the model files are unchanged across the card-only republication, so the file-level comparison from the weight check applies to the current head; README.md is replaced by the model card",
+ "current_merged_shard_lfs_sha256": {
+  "model-00001-of-00002.safetensors": "2d393964d2fb5813e3090fd07d0178314f08ead57595409dcba398df85f6666a",
+  "model-00002-of-00002.safetensors": "7f295c358167910b715baf59d6aa75ab73cc53401a3c2f1aa12420c94ba6592b"
+ },
+ "current_head": "0a194b81bd119f53755ef7c6b0a5168c06f07820"
+}

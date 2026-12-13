@@ -1,0 +1,76 @@
+# Halo Competition submission manifest — ft-meta SKELETON (not submittable).
+#
+# Prepared 2026-12-13 for the hero-run session. This file carries the official template's exact key set
+# and order (competition/submission.yaml on halo/competition, tip b9da225f) with the literal placeholder
+# "pending" in every identification and result field. A hero agent fills it from its track ledger and
+# measured results; ../validate_manifests.py --skeleton reports the placeholders, and the package must be
+# re-validated without --skeleton before it can be copied to competition/submission.yaml.
+#
+# Track candidate from competition/hero-20261213/VERIFIED_FACTS.md: meta track, Muse Glimmer 30B (dense
+# `muse_glimmer`, image SFT/LoRA proven on B300, offline GRPO text-only so far). Muse Spark's refusals
+# (LoRA-only, EP8 on 8x B300, no online RL/TP/CP/PP/ETP/image rows) apply if Spark is chosen instead.
+# Confirm the model and its Hub ID before filling `model`.
+
+schema: 1
+
+track: "ft-meta"
+
+partner_tracks: []
+
+title: "pending"
+
+description: "pending"
+
+base_commit: "pending"
+
+run:
+  command: "pending"
+  config: "pending"
+  gpus: "pending"
+  hardware: "pending"
+  minutes: "pending"
+
+result:
+  metric: "pending"
+  unit: "pending"
+  baseline: "pending"
+  value: "pending"
+  repeats: "pending"
+  seed: "pending"
+  conditions: "pending"
+  points: []
+
+optimization:
+  category: ""
+  dataset: ""
+  subset: ""
+  dataset_reason: ""
+  post: ""
+
+finetune:
+  checkpoint: "pending"
+  recipe: "pending"
+  command: "pending"
+  dataset: "pending"
+  dataset_code: "pending"
+  generated_with: []
+  eval_command: "pending"
+  eval_data: "pending"
+  post: "pending"
+
+partner:
+  used: "pending"
+  url: ""
+  video: ""
+
+final_review: false
+trajectories: []
+builds_on: []
+writeup: ""
+artifacts: []
+agents:
+  - {name: "pending", model: "pending"}
+notes: "pending"
+limitations: "pending"
+extra:
+  model: "pending"

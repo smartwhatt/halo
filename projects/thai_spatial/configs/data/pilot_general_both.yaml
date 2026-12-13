@@ -1,0 +1,18 @@
+# General-only collection over both Open Images splits, using the metadata Flickr
+# renditions as primary downloads (S3 object as per-image fallback), because the S3
+# bucket throttles sustained bursts. Runs while the Thai shards collect elsewhere.
+report: "reports/pilot_report.json"
+contact_sheet_dir: "reports/contact_sheets"
+
+phases:
+  - name: general_real
+    source: open_images
+    config: "configs/data/collect_general.yaml"
+    limit: 25000
+    domain: general_real
+
+  - name: general_real_test
+    source: open_images
+    config: "configs/data/collect_general_test.yaml"
+    limit: 13000
+    domain: general_real

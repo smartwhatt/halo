@@ -1,0 +1,69 @@
+# Offline GRPO — Qwen3.5-4B on our Thai spatial-reasoning IMAGE groups (pre-computed completions + rewards).
+# Recipe basis: examples/grpo/offline/qwen3_5/offline-grpo-qwen3.6-35b-a3b-gsm8k.yaml plus the image-run rules of
+# agent-docs/training-methods/grpo/offline.md#images (an image run is the only Halo-supported image-bearing RL path).
+# Rows: `python -m scripts.export_halo ...` writes halo/offline_grpo/train.jsonl with prompt/completions/rewards and
+# an `images` column; this recipe names that column with images_field.
+# Config keys: halo/configs/grpo_offline.py (OfflineGRPOConfig + OfflineGRPOScriptArguments) on top of transformers'
+# TrainingArguments. The data column names are hard-coded to prompt/completions/rewards; only images_field exists.
+# Launch (one GPU):  python scripts/training/grpo/offline.py <this config>
+#        (8 GPUs):  torchrun --nproc_per_node=8 scripts/training/grpo/offline.py <this config>
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-4B
+attn_implementation: flash_attention_2   # dense Qwen3.5 GRPO recipes pin FA2
+moe_balancing: none                      # dense model: inert; the GRPO loss carries no router aux term
+
+# --- Dataset (groups split by near-duplicate group in the exporter) ---
+dataset:
+- /data/thai-spatial/rl/offline_grpo/train.jsonl
+test_size: 0.05                          # Halo needs a test split; carve one out of the train JSONL
+images_field: images                     # image column; its entries fill the prompt's {"type": "image"} placeholders
+max_pixels: 1003520                      # bounds image tokens: max_prompt_length counts them after expansion
+
+# --- Offline GRPO hyperparameters ---
+loss_type: grpo                          # per-completion mean, then the weighted row mean
+advantage_method: quantile_norm
+policy_gradient_formulation: prob_weighted
+use_chunked_grpo_logprobs: true          # no [tokens x vocab] logits plane
+min_log_prob: -3.0
+generate_eval_examples: false            # REQUIRED on image runs: the generation prompts are text-only
+max_prompt_length: 8192                  # counts EXPANDED image tokens; an over-budget group is dropped, not cut
+max_completion_length: 1024
+
+# --- Training (image runs need both batch sizes at 1 with the chunked scorer) ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false                   # no EP here; reentrant true is only required under EP
+learning_rate: 5.0e-06
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 10
+
+# --- Checkpointing & evaluation ---
+output_dir: /data/thai-spatial/ckpt/offline-grpo-qwen3.5-4b
+save_steps: 100
+eval_strategy: steps
+eval_steps: 50
+save_total_limit: 2
+save_only_model: true                    # the gathered save is the engine artifact
+
+# --- Logging (competition runs turn logging off) ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loading ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
+
+# --- Tokens ---
+pad_token: <|endoftext|>
+eos_token: <|im_end|>
+
+# --- PEFT ---
+use_peft: false

@@ -1,0 +1,245 @@
+# Real-photo annotation on a GPU: Grounding DINO detection + Depth Anything V2 Small
+# relative depth, then the confidence-aware scene-graph builder.
+#
+# This is the LANTA/GPU variant of configs/data/annotation.yaml: it selects the
+# composite backend, runs both models on CUDA, and lowers the confidence floors to
+# what a zero-shot detector actually produces on 1280 px real photos. The rendered
+# and sidecar pipelines keep the stricter annotation.yaml.
+#
+#   sbatch jobs/lanta_annotate.sbatch
+# Scene annotation: which vision expert annotates each image, where exact annotations
+# come from, and the floor values the scene-graph builder and the affordability gate
+# apply. Every tunable the annotation pipeline reads is set here, never per run in code.
+
+# The interchangeable backend that produces one BackendAnnotation per image.
+# sidecar  = read the exact JSON a rendered or manually reviewed image carries (no model)
+# synthetic = deterministic built-in scene for demos and CPU tests (no model)
+# composite = one real model per stage below; heavy dependencies load lazily
+backend:
+  kind: composite
+  # One real model per stage; the GPU annotation job overrides devices to cuda below.
+  detector: grounding_dino
+  segmenter: null
+  depth: depth_anything_v2
+
+# Sidecar backend: the exact annotation written beside an image or at a path template.
+sidecar:
+  # Template with {image_id}, {stem} or {image_path}; null reads a sibling file with
+  # `suffix`. A relative template resolves under THAI_SPATIAL_DATA_ROOT.
+  path: null
+  suffix: .json
+  # Provenance recorded when the sidecar file omits its own backend_runs.
+  model: rendered-pipeline
+  revision: "1.0"
+  # Confidence assigned to an object depth the sidecar states without one.
+  depth_confidence: 1.0
+
+# Synthetic backend: a fixed demo scene; object specs may override it per run.
+synthetic:
+  # null uses the built-in scene. Each spec: label, label_th, bbox (normalized, or
+  # pixel coordinates when any value exceeds 1), and optional score, relative_depth,
+  # aliases, attributes.
+  scene: null
+  # Deterministic per-image box shift in normalized units, seeded by the image id.
+  jitter: 0.0
+  detection_score: 0.92
+  depth_confidence: 0.82
+
+# Grounding DINO zero-shot detector (backend.kind: composite, detector stage).
+# `classes` is the grounding vocabulary: one Thai-labelled prompt per thing to find.
+grounding_dino:
+  model: IDEA-Research/grounding-dino-tiny
+  revision: main
+  device: cuda
+  box_threshold: 0.30
+  text_threshold: 0.25
+  classes:
+    - {label: person, label_th: คน, prompt: person}
+    - {label: man, label_th: ผู้ชาย, prompt: man}
+    - {label: woman, label_th: ผู้หญิง, prompt: woman}
+    - {label: child, label_th: เด็ก, prompt: child}
+    - {label: face, label_th: ใบหน้า, prompt: face}
+    - {label: hand, label_th: มือ, prompt: hand}
+    - {label: cup, label_th: ถ้วย, prompt: cup}
+    - {label: mug, label_th: แก้ว, prompt: mug}
+    - {label: glass, label_th: แก้ว, prompt: drinking glass}
+    - {label: bottle, label_th: ขวด, prompt: bottle}
+    - {label: bowl, label_th: ชาม, prompt: bowl}
+    - {label: plate, label_th: จาน, prompt: plate}
+    - {label: spoon, label_th: ช้อน, prompt: spoon}
+    - {label: fork, label_th: ส้อม, prompt: fork}
+    - {label: knife, label_th: มีด, prompt: knife}
+    - {label: chopsticks, label_th: ตะเกียบ, prompt: chopsticks}
+    - {label: pot, label_th: หม้อ, prompt: cooking pot}
+    - {label: pan, label_th: กระทะ, prompt: frying pan}
+    - {label: food, label_th: อาหาร, prompt: food}
+    - {label: fruit, label_th: ผลไม้, prompt: fruit}
+    - {label: vegetable, label_th: ผัก, prompt: vegetable}
+    - {label: rice, label_th: ข้าว, prompt: rice}
+    - {label: noodle, label_th: ก๋วยเตี๋ยว, prompt: noodle soup}
+    - {label: drink, label_th: เครื่องดื่ม, prompt: drink}
+    - {label: table, label_th: โต๊ะ, prompt: table}
+    - {label: chair, label_th: เก้าอี้, prompt: chair}
+    - {label: bench, label_th: ม้านั่ง, prompt: bench}
+    - {label: stool, label_th: ตั่ง, prompt: stool}
+    - {label: basket, label_th: ตะกร้า, prompt: basket}
+    - {label: box, label_th: กล่อง, prompt: box}
+    - {label: bag, label_th: กระเป๋า, prompt: bag}
+    - {label: backpack, label_th: กระเป๋าเป้, prompt: backpack}
+    - {label: umbrella, label_th: ร่ม, prompt: umbrella}
+    - {label: book, label_th: หนังสือ, prompt: book}
+    - {label: phone, label_th: โทรศัพท์, prompt: mobile phone}
+    - {label: plant, label_th: ต้นไม้, prompt: potted plant}
+    - {label: flower, label_th: ดอกไม้, prompt: flower}
+    - {label: tree, label_th: ต้นไม้, prompt: tree}
+    - {label: sign, label_th: ป้าย, prompt: sign}
+    - {label: street light, label_th: เสาไฟ, prompt: street light}
+    - {label: building, label_th: อาคาร, prompt: building}
+    - {label: house, label_th: บ้าน, prompt: house}
+    - {label: shop, label_th: ร้านค้า, prompt: shop}
+    - {label: stall, label_th: แผงลอย, prompt: market stall}
+    - {label: market, label_th: ตลาด, prompt: market}
+    - {label: car, label_th: รถยนต์, prompt: car}
+    - {label: truck, label_th: รถบรรทุก, prompt: truck}
+    - {label: bus, label_th: รถบัส, prompt: bus}
+    - {label: van, label_th: รถตู้, prompt: van}
+    - {label: motorcycle, label_th: รถจักรยานยนต์, prompt: motorcycle}
+    - {label: bicycle, label_th: รถจักรยาน, prompt: bicycle}
+    - {label: boat, label_th: เรือ, prompt: boat}
+
+# SAM 2 promptable segmenter (segmenter stage); only runs when masks are stored.
+sam2:
+  model: facebook/sam2.1-hiera-tiny
+  revision: main
+  device: cpu
+
+# Depth Anything V2 Small relative depth (depth stage), reduced to one median per box.
+depth_anything_v2:
+  model: depth-anything/Depth-Anything-V2-Small-hf
+  revision: main
+  device: cuda
+  confidence: 0.70
+
+# Mask storage. Off by default: one mask file per object grows the dataset quickly.
+storage:
+  masks: false
+  mask_dir: annotations/masks
+  mask_format: png
+
+scene_graph:
+  # Detection floors: a box below either floor never becomes an object.
+  objects:
+    min_score: 0.25
+    min_bbox_area: 0.0005
+    max_objects: 64
+  # Relation derivation: confidence floor, caps and predicate priority (earlier wins).
+  relations:
+    # Detector confidences on real photos are lower than sidecar scores; the
+    # question generator applies its own floor on top of these.
+    min_confidence: 0.30
+    max_per_object: 10
+    max_total: 200
+    priority:
+      - left_of
+      - right_of
+      - above
+      - below
+      - in_front_of
+      - behind
+      - inside
+      - contains
+      - near
+      - far_from
+      - larger_than
+      - smaller_than
+      - touching
+      - occludes
+      - occluded_by
+      - horizontally_aligned
+      - vertically_aligned
+      - same_depth_layer
+      - on_persons_left
+      - on_persons_right
+      - in_front_of_person
+      - behind_person
+    # Geometry thresholds of thai_spatial.spatial.relations; see RelationThresholds.
+    thresholds:
+      left_right_min_center_delta: 0.03
+      above_below_min_center_delta: 0.03
+      alignment_tolerance: 0.03
+      near_max_center_distance: 0.35
+      near_max_gap: 0.05
+      far_min_center_distance: 0.60
+      far_min_gap: 0.10
+      touching_max_gap: 0.01
+      containment_min_ratio: 0.90
+      occlusion_min_overlap_ratio: 0.20
+      size_min_area_ratio: 1.25
+      depth_min_gap: 0.08
+      perspective_min_orientation_confidence: 0.60
+  # Ordinal depth layers: cluster relative depths when a gap exceeds `layer_gap`, or
+  # keep the exact layers a calibrated pipeline supplied through the sidecar.
+  depth:
+    layer_gap: 0.12
+    use_backend_layers: true
+    default_confidence: 0.75
+  # When an object counts as unambiguously referenceable in a Thai question.
+  reference:
+    min_attribute_confidence: 0.50
+    min_center_delta: 0.15
+  # Graph-level flags raised at these thresholds.
+  flags:
+    crowded_object_count: 12
+    low_confidence_floor: 0.40
+  # How object, detection, depth and relation confidence combine into graph confidence.
+  # `missing_*` stands in for a component the annotation does not carry.
+  confidence:
+    object: 0.35
+    detection: 0.25
+    depth: 0.25
+    relation: 0.15
+    missing_depth: 0.0
+    missing_relations: 0.0
+  # Provenance recorded on every graph; created_at null stamps the build time.
+  provenance:
+    pipeline_version: "0.1.0"
+    created_at: null
+    seed: null
+
+# Spatial Reasoning Affordance Score: whether one graph supports enough varied
+# questions to be admitted to generation. Read by thai_spatial.spatial.affordance.
+affordance:
+  weights:
+    object_diversity: 0.20
+    depth_diversity: 0.15
+    relation_diversity: 0.20
+    multi_hop_diversity: 0.15
+    reference_uniqueness: 0.15
+    visual_clarity: 0.15
+    # Sub-weights of the relation and clarity components.
+    relation_family: 0.60
+    relation_count: 0.40
+    clarity_resolution: 0.25
+    clarity_confidence: 0.35
+    clarity_small_objects: 0.20
+    clarity_occlusion: 0.20
+  thresholds:
+    admit_total: 0.40
+    component_floor: 0.15
+    min_objects: 2
+    min_relations: 1
+    min_unique_references: 1
+  # Counts at which each diversity component saturates to 1.0.
+  target_labels: 5
+  target_depth_layers: 3
+  target_relation_families: 4
+  target_relation_count: 5
+  target_multi_hop_pairs: 4
+  # A relation is "reliable" above this confidence; an object is "trusted" above this one.
+  reliable_relation_confidence: 0.30
+  min_object_confidence: 0.30
+  # Visual-clarity inputs: small-object floor, box-overlap occlusion floor, and the
+  # short-edge resolution at which the resolution proxy saturates.
+  small_object_area: 0.01
+  occlusion_overlap_ratio: 0.25
+  good_resolution_px: 1024

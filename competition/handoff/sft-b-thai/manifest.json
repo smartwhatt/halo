@@ -1,0 +1,297 @@
+{
+ "schema_version": "handoff/1.0",
+ "experiment_id": "sft-b-thai",
+ "phase": "first-batch real-image only",
+ "status": "complete",
+ "created_at": "2026-12-12",
+ "purpose": "Thai-reasoning-only cold start; a negative control, not a usable task model",
+ "method": "sft",
+ "checkpoint_revision": "sft-b-thai-step133",
+ "halo": {
+  "release": "1.3.1",
+  "trainer_image_hopper": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+  "vllm_image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1",
+  "trainer_script_sft": "/workspace/scripts/training/sft.py",
+  "trainer_script_grpo": "/workspace/scripts/training/grpo/offline.py",
+  "merge_script": "/workspace/scripts/after_training/merge_peft_adapters.py --streaming"
+ },
+ "model": {
+  "base_hub_id": "Qwen/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "family": "qwen3_5 (composite: language model + vision tower)",
+  "training_mode": "LoRA r32/alpha64, assistant-only loss, bf16, vision tower frozen"
+ },
+ "checkpoints": {
+  "adapter_path": "${HALO_DATA_ROOT}/checkpoints/sft-b-thai/sft/checkpoint-133/adapter_model.safetensors",
+  "adapter_sha256": "525ae902e6619c3ba72ec03bbb85ab9f7ce515a06968063d339f5742be0648ec",
+  "adapter_bytes": 84972504,
+  "merged_path": "${HALO_DATA_ROOT}/checkpoints/sft-b-thai/merged",
+  "merged_files": 16,
+  "merged_bytes": 9350067293,
+  "merged_config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+  "merged_index_sha256": "a493d125a8e8d3e99cef5f8a04d3584016028c5bf6f07101a6d2847db01afb6a"
+ },
+ "data": {
+  "repo_id": "SmartWhatt/thai-spatial-real-frozen",
+  "revision": "0262f5c14eed9ffda4d4656513187aa7a73d41f9",
+  "dataset_version": "real-v1.0.0",
+  "images": "${HALO_DATA_ROOT}/data/thai-spatial/records/images.jsonl",
+  "train_dataset": "${HALO_DATA_ROOT}/data/thai-spatial/exports/posttrain-v1/sft/thai_text_train.jsonl",
+  "train_rows": 1119,
+  "prepared_manifests": "${HALO_DATA_ROOT}/data/thai-spatial/exports/posttrain-v1/manifests/",
+  "label_defect_filter": "label-answer yes/no rows excluded; see the prepared manifests"
+ },
+ "training": {
+  "stage": "sft",
+  "config_on_volume": "${HALO_DATA_ROOT}/runs/sft-b-thai/sft-20261212T114052Z/config.yaml",
+  "run_dir": "${HALO_DATA_ROOT}/runs/sft-b-thai/sft-20261212T114052Z",
+  "output_dir": "${HALO_DATA_ROOT}/checkpoints/sft-b-thai/sft",
+  "steps": 133,
+  "hyperparameters": {
+   "learning_rate": 5e-05,
+   "warmup_fraction": 0.03,
+   "num_train_epochs": 1.0,
+   "per_device_train_batch_size": 4,
+   "gradient_accumulation_steps": 2,
+   "max_length": 4096,
+   "lora": {
+    "r": 32,
+    "alpha": 64,
+    "dropout": 0.0
+   },
+   "precision": "bf16"
+  },
+  "wall_clock_seconds": 303.0,
+  "wall_clock": "5.0 min",
+  "peak_gpu_memory_mib": 20754,
+  "gpu": {
+   "type": "H100",
+   "count": 1,
+   "usd_per_gpu_hour": 4.2912
+  },
+  "throughput": {
+   "steps_per_second": 0.4389,
+   "rows_per_second": 3.693
+  },
+  "estimated_cost_usd": 0.361176
+ },
+ "evaluation": {
+  "fixed_sets": {
+   "val500": {
+    "path": "${HALO_DATA_ROOT}/r2/data/eval/val500/qa.jsonl",
+    "sha256": "1ccb1c1046a2d955c113444fa726099cff0d87287c58ccdb7c961ce02c4d105d",
+    "rows": 500,
+    "selection": "the fixed comparison set of the first batch, snapshotted from posttrain-v1/eval/val500_run",
+    "image_free_control": true
+   },
+   "test500": {
+    "path": "${HALO_DATA_ROOT}/r2/data/eval/test500/qa.jsonl",
+    "sha256": "de1a38e7c970d29e45348c2d90b2fa47def02087bd515b6da869b4fabad64844",
+    "rows": 500,
+    "selection": "split=test, first 500 rows in the recovered records order, snapshotted before evaluation"
+   }
+  },
+  "decoding": "greedy, seed 0, max_new_tokens 1024, native thinking mode, eval system prompt eval_system_th/1",
+  "val": {
+   "overall": {
+    "accuracy_strict": 0.086,
+    "accuracy_ci95": [
+     0.062,
+     0.11
+    ],
+    "accuracy_lenient": 0.566,
+    "compliance_rate": 0.642,
+    "thai_language_consistency_rate": 0.6,
+    "unparseable_answers": 439,
+    "num_rows": 500
+   },
+   "by_answer_type": {
+    "boolean": {
+     "accuracy": 0.05555555555555555,
+     "accuracy_lenient": 0.4444444444444444,
+     "accuracy_strict": 0.05555555555555555,
+     "compliance_rate": 0.5555555555555556,
+     "final_answer_compliance_rate": 0.5555555555555556,
+     "joint_accuracy_and_compliance": 0.05555555555555555,
+     "joint_accuracy_lenient_and_compliance": 0.2777777777777778,
+     "num_compliant": 10,
+     "num_correct": 1,
+     "num_correct_lenient": 8,
+     "num_joint": 1,
+     "num_joint_lenient": 5,
+     "num_rows": 18,
+     "num_thai_consistent": 15,
+     "thai_language_consistency_rate": 0.8333333333333334,
+     "unparseable_answers": 16,
+     "unparseable_answers_lenient": 9
+    },
+    "direction": {
+     "accuracy": 0.08564231738035265,
+     "accuracy_lenient": 0.6221662468513854,
+     "accuracy_strict": 0.08564231738035265,
+     "compliance_rate": 0.6977329974811083,
+     "final_answer_compliance_rate": 0.6977329974811083,
+     "joint_accuracy_and_compliance": 0.08564231738035265,
+     "joint_accuracy_lenient_and_compliance": 0.4609571788413098,
+     "num_compliant": 277,
+     "num_correct": 34,
+     "num_correct_lenient": 247,
+     "num_joint": 34,
+     "num_joint_lenient": 183,
+     "num_rows": 397,
+     "num_thai_consistent": 230,
+     "thai_language_consistency_rate": 0.5793450881612091,
+     "unparseable_answers": 354,
+     "unparseable_answers_lenient": 21
+    },
+    "label": {
+     "accuracy": 0.03636363636363636,
+     "accuracy_lenient": 0.4,
+     "accuracy_strict": 0.03636363636363636,
+     "compliance_rate": 0.36363636363636365,
+     "final_answer_compliance_rate": 0.36363636363636365,
+     "joint_accuracy_and_compliance": 0.03636363636363636,
+     "joint_accuracy_lenient_and_compliance": 0.12727272727272726,
+     "num_compliant": 20,
+     "num_correct": 2,
+     "num_correct_lenient": 22,
+     "num_joint": 2,
+     "num_joint_lenient": 7,
+     "num_rows": 55,
+     "num_thai_consistent": 36,
+     "thai_language_consistency_rate": 0.6545454545454545,
+     "unparseable_answers": 53,
+     "unparseable_answers_lenient": 33
+    },
+    "ordered": {
+     "accuracy": 0.2,
+     "accuracy_lenient": 0.2,
+     "accuracy_strict": 0.2,
+     "compliance_rate": 0.4666666666666667,
+     "final_answer_compliance_rate": 0.4666666666666667,
+     "joint_accuracy_and_compliance": 0.2,
+     "joint_accuracy_lenient_and_compliance": 0.2,
+     "num_compliant": 14,
+     "num_correct": 6,
+     "num_correct_lenient": 6,
+     "num_joint": 6,
+     "num_joint_lenient": 6,
+     "num_rows": 30,
+     "num_thai_consistent": 19,
+     "thai_language_consistency_rate": 0.6333333333333333,
+     "unparseable_answers": 16,
+     "unparseable_answers_lenient": 0
+    }
+   },
+   "by_difficulty": {
+    "easy": {
+     "accuracy": 0.10588235294117647,
+     "accuracy_lenient": 0.6470588235294118,
+     "accuracy_strict": 0.10588235294117647,
+     "compliance_rate": 0.6823529411764706,
+     "final_answer_compliance_rate": 0.6823529411764706,
+     "joint_accuracy_and_compliance": 0.10588235294117647,
+     "joint_accuracy_lenient_and_compliance": 0.47058823529411764,
+     "num_compliant": 58,
+     "num_correct": 9,
+     "num_correct_lenient": 55,
+     "num_joint": 9,
+     "num_joint_lenient": 40,
+     "num_rows": 85,
+     "num_thai_consistent": 54,
+     "thai_language_consistency_rate": 0.6352941176470588,
+     "unparseable_answers": 73,
+     "unparseable_answers_lenient": 8
+    },
+    "hard": {
+     "accuracy": 0.0851063829787234,
+     "accuracy_lenient": 0.2978723404255319,
+     "accuracy_strict": 0.0851063829787234,
+     "compliance_rate": 0.46808510638297873,
+     "final_answer_compliance_rate": 0.46808510638297873,
+     "joint_accuracy_and_compliance": 0.0851063829787234,
+     "joint_accuracy_lenient_and_compliance": 0.19148936170212766,
+     "num_compliant": 22,
+     "num_correct": 4,
+     "num_correct_lenient": 14,
+     "num_joint": 4,
+     "num_joint_lenient": 9,
+     "num_rows": 47,
+     "num_thai_consistent": 34,
+     "thai_language_consistency_rate": 0.723404255319149,
+     "unparseable_answers": 38,
+     "unparseable_answers_lenient": 20
+    },
+    "medium": {
+     "accuracy": 0.08152173913043478,
+     "accuracy_lenient": 0.5815217391304348,
+     "accuracy_strict": 0.08152173913043478,
+     "compliance_rate": 0.654891304347826,
+     "final_answer_compliance_rate": 0.654891304347826,
+     "joint_accuracy_and_compliance": 0.08152173913043478,
+     "joint_accuracy_lenient_and_compliance": 0.41304347826086957,
+     "num_compliant": 241,
+     "num_correct": 30,
+     "num_correct_lenient": 214,
+     "num_joint": 30,
+     "num_joint_lenient": 152,
+     "num_rows": 368,
+     "num_thai_consistent": 212,
+     "thai_language_consistency_rate": 0.5760869565217391,
+     "unparseable_answers": 328,
+     "unparseable_answers_lenient": 35
+    }
+   },
+   "by_domain": {
+    "general_real": {
+     "accuracy": 0.08823529411764706,
+     "accuracy_lenient": 0.6176470588235294,
+     "accuracy_strict": 0.08823529411764706,
+     "compliance_rate": 0.5882352941176471,
+     "final_answer_compliance_rate": 0.5882352941176471,
+     "joint_accuracy_and_compliance": 0.08823529411764706,
+     "joint_accuracy_lenient_and_compliance": 0.38235294117647056,
+     "num_compliant": 20,
+     "num_correct": 3,
+     "num_correct_lenient": 21,
+     "num_joint": 3,
+     "num_joint_lenient": 13,
+     "num_rows": 34,
+     "num_thai_consistent": 19,
+     "thai_language_consistency_rate": 0.5588235294117647,
+     "unparseable_answers": 28,
+     "unparseable_answers_lenient": 4
+    },
+    "thai_real": {
+     "accuracy": 0.08583690987124463,
+     "accuracy_lenient": 0.5622317596566524,
+     "accuracy_strict": 0.08583690987124463,
+     "compliance_rate": 0.6459227467811158,
+     "final_answer_compliance_rate": 0.6459227467811158,
+     "joint_accuracy_and_compliance": 0.08583690987124463,
+     "joint_accuracy_lenient_and_compliance": 0.4034334763948498,
+     "num_compliant": 301,
+     "num_correct": 40,
+     "num_correct_lenient": 262,
+     "num_joint": 40,
+     "num_joint_lenient": 188,
+     "num_rows": 466,
+     "num_thai_consistent": 281,
+     "thai_language_consistency_rate": 0.6030042918454935,
+     "unparseable_answers": 411,
+     "unparseable_answers_lenient": 59
+    }
+   }
+  },
+  "metric_files": [
+   "val_metrics.json"
+  ]
+ },
+ "handoff": {
+  "usable_for": "warm start for RL, or a student initialisation; adapter + base revision fully specified",
+  "known_limitations": [
+   "Strict accuracy falls to 8.6%: the long full-sentence Thai answer style does not match the short symbolic answer contract.",
+   "Keep it only as the cold-start half of the Thai-text ablation; pairing it with RL is optional and not yet run."
+  ]
+ }
+}

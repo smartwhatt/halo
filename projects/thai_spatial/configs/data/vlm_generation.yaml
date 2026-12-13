@@ -1,0 +1,90 @@
+# VLM-first question generation configuration.
+#
+# Provider model IDs and prices verified 2026-12-09 (see the README VLM section):
+# GLM-5.3-Flash is the cheap pilot model on OpenRouter/Nebius/Baseten; GLM-5.4 is the
+# stronger final-pass model. The deterministic pipeline remains the baseline; this
+# config only drives the VLM path.
+vlm:
+  provider: mistral
+  # Pilot model: zai-org/GLM-5.3-Flash on Baseten (vision, JSON, Thai-only output in
+  # probes, ~5s/call with reasoning disabled). OpenRouter qwen4 leaks other languages
+  # mid-sentence and is kept only as a fallback. GLM-5.4 is the stronger final pass.
+  # Provider-specific model ids: the same GLM-5.3-Flash weights are served under
+  # different ids by OpenRouter, Nebius and Baseten.
+  generation_model: mistral-large-2512
+  solver_model: qwen/qwen4-35b-a3b
+  critic_model: mistral-large-2512
+  final_generation_model: mistral-large-2512
+  models:
+    baseten:
+      generation_model: zai-org/GLM-5.3-Flash
+    nebius:
+      generation_model: zai-org/GLM-5.3-Flash
+    openrouter:
+      generation_model: qwen/qwen4-35b-a3b
+    nebius:
+      generation_model: zai-org/GLM-5.3-Flash
+    baseten:
+      generation_model: zai-org/GLM-5.3-Flash
+    nebius:
+      generation_model: zai-org/GLM-5.3-Flash
+  constitution: prompts/vlm_question_constitution_v2.md
+  temperature: 0.25
+  # Pilot speed/consistency: disable always-on reasoning tokens; flip to true for the
+  # stronger final pass if the QC comparison shows the pilot needs more depth.
+  reasoning_enabled: false
+  # Baseten rate-limits bursts; retry with Retry-After and keep concurrency modest.
+  max_retries: 6
+  request_timeout_seconds: 180.0
+  max_questions: 3
+  candidates_per_tier: 1
+  selection_policy: best_per_difficulty_v1
+  verification_enabled: true
+  answer_contract_enabled: true
+  difficulty_policy_enabled: true
+  skills_enabled: true
+  skill_seed: 0
+  skill_min_per_image: 2
+  skill_max_per_image: 3
+  skill_weights:
+    conditional_counting: 0.18
+    multi_hop_reference: 0.16
+    logical_composition: 0.16
+    spatial_comparison: 0.16
+    depth_ordering: 0.12
+    perspective_transform: 0.10
+    relative_position: 0.12
+  # Role-separated verification: GLM generates; a different VLM blind-solves.
+  solver_provider: openrouter
+  solver_model: qwen/qwen4-35b-a3b
+  critic_provider: mistral
+  critic_model: mistral-large-2512
+  # Secondary verification is optional; keep it empty for the pilot because the
+  # mandatory-reasoning OpenRouter models stall the hard-question escalation.
+  secondary_solver_provider: mistral
+  secondary_solver_model: mistral-large-2512
+  secondary_trigger: hard_or_disagreement
+  escalation_bands: [hard]
+  require_secondary_agreement: true
+  reject_critic_ambiguity: true
+  reject_solver_ambiguity: true
+  reject_low_confidence: true
+  concurrency: 4
+  # Bounded pilot: 600 images x 3 calls at GLM-5.3-Flash prices is roughly $1-2.5.
+  max_cost_usd: 3.0
+  require_critic_pass: true
+  require_solver_agreement: true
+  rendered_requires_exact_crosscheck: true
+  cache_dir: data_store/vlm_cache
+  output_dir: data_store/vlm_pilot_out
+  split_seed: 0
+  dataset_version: thai_spatial-vlm-pilot-20261209
+  # price table for dry-run cost estimates ($/1M tokens); provider client may override.
+  price_input_per_mtok: 0.06
+  price_output_per_mtok: 0.36
+
+pilot:
+  reviewed_only: false
+  thai_limit: 100
+  general_limit: 100
+  seed: 20261209

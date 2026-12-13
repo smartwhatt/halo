@@ -1,0 +1,18 @@
+# Answer-correctness-only control reward.
+#
+# Every auxiliary weight is 0, so the reward is exactly 1.0 for a correct answer and
+# exactly 0.0 for a wrong one: this is the no-shaped-reward baseline the composed
+# reward is compared against in the empirical-difficulty analysis.
+#
+# Correctness stays gated on the same extraction policy as configs/rl/rewards.yaml
+# (one well-formed <answer> block): the gate decides whether an answer exists at all,
+# it is not a reward, so a model that only answers inside its reasoning still scores
+# 0. Load it with:
+#     python -m scripts.score_completions ... --config configs/rl/rewards_correctness_only.yaml
+correctness_weight: 1.0
+compliance_weight: 0.0
+language_weight: 0.0
+final_answer_language_weight: 0.0
+gated_language_weight: 0.0
+process_reward_weight: 0.0
+process_reward_hook: null

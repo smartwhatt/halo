@@ -1,0 +1,534 @@
+{
+  "$defs": {
+    "AnnotationProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "backends": {
+          "items": {
+            "$ref": "#/$defs/BackendRun"
+          },
+          "type": "array"
+        },
+        "config_hash": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "pipeline_version": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "created_at",
+        "pipeline_version",
+        "config_hash",
+        "backends"
+      ],
+      "type": "object"
+    },
+    "Attribute": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "BackendRun": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "task": {
+          "enum": [
+            "detection",
+            "segmentation",
+            "depth",
+            "attributes",
+            "sidecar"
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "model",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "DepthInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "number"
+        },
+        "layer": {
+          "type": "integer"
+        },
+        "metric_depth_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position_3d": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relative_depth": {
+          "type": "number"
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relative_depth",
+        "layer",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "DepthLayer": {
+      "additionalProperties": false,
+      "properties": {
+        "depth_range": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layer": {
+          "type": "integer"
+        },
+        "object_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "layer",
+        "object_ids"
+      ],
+      "type": "object"
+    },
+    "DetectionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "type": "string"
+        },
+        "class_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "backend",
+        "score"
+      ],
+      "type": "object"
+    },
+    "GeometryInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "camera": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "metric_geometry_available": {
+          "type": "boolean"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "exact_3d",
+            "estimated_relative",
+            "none"
+          ]
+        },
+        "units": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "MaskRef": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "number"
+        },
+        "format": {
+          "enum": [
+            "png",
+            "npz",
+            "rle"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "format"
+      ],
+      "type": "object"
+    },
+    "ObjectReference": {
+      "additionalProperties": false,
+      "properties": {
+        "ambiguity_notes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number"
+        },
+        "unique": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "unique",
+        "score"
+      ],
+      "type": "object"
+    },
+    "SceneGraph": {
+      "additionalProperties": false,
+      "properties": {
+        "annotation": {
+          "$ref": "#/$defs/AnnotationProvenance"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "depth_layers": {
+          "items": {
+            "$ref": "#/$defs/DepthLayer"
+          },
+          "type": "array"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "frame": {
+          "enum": [
+            "image",
+            "scene",
+            "object"
+          ],
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/GeometryInfo"
+        },
+        "image_id": {
+          "type": "string"
+        },
+        "image_size": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "objects": {
+          "items": {
+            "$ref": "#/$defs/SceneObject"
+          },
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/SpatialRelation"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_id",
+        "image_size",
+        "objects",
+        "relations",
+        "depth_layers",
+        "geometry",
+        "annotation",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "SceneObject": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "attributes": {
+          "items": {
+            "$ref": "#/$defs/Attribute"
+          },
+          "type": "array"
+        },
+        "bbox": {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "depth": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DepthInfo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detection": {
+          "$ref": "#/$defs/DetectionRef"
+        },
+        "label": {
+          "type": "string"
+        },
+        "label_th": {
+          "type": "string"
+        },
+        "mask": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaskRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "object_id": {
+          "type": "string"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjectReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_id",
+        "label",
+        "label_th",
+        "bbox",
+        "detection",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "SpatialRelation": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "type": "number"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "frame": {
+          "enum": [
+            "image",
+            "scene",
+            "object"
+          ],
+          "type": "string"
+        },
+        "object_id": {
+          "type": "string"
+        },
+        "predicate": {
+          "enum": [
+            "left_of",
+            "right_of",
+            "above",
+            "below",
+            "horizontally_aligned",
+            "vertically_aligned",
+            "in_front_of",
+            "behind",
+            "same_depth_layer",
+            "inside",
+            "contains",
+            "near",
+            "far_from",
+            "touching",
+            "occludes",
+            "occluded_by",
+            "larger_than",
+            "smaller_than",
+            "on_persons_left",
+            "on_persons_right",
+            "in_front_of_person",
+            "behind_person"
+          ],
+          "type": "string"
+        },
+        "relation_id": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "subject_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation_id",
+        "subject_id",
+        "predicate",
+        "object_id",
+        "frame",
+        "confidence"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://whitecircle.local/thai-spatial/schemas/SceneGraph.json",
+  "$ref": "#/$defs/SceneGraph",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SceneGraph"
+}

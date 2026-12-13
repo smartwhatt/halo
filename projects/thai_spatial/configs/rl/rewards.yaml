@@ -1,0 +1,55 @@
+# Deterministic verifiable reward for the Thai spatial-reasoning curriculum.
+#
+# Consumed by scripts/score_completions.py to write Halo's offline-GRPO `rewards`
+# column. No online LLM judge: every component is computed data-side from the QA
+# record, the completion and the configured delimiters.
+#
+# Weight policy: the positive weights sum to 1.30, so each component's normalized
+# share of the maximum reward 1.0 is weight / 1.30:
+#   correctness           1.00  -> 76.92%  symbolic answer must match the gold answer
+#   compliance            0.10  ->  7.69%  exactly one well-formed <answer> block
+#   language              0.10  ->  7.69%  Thai reasoning consistency
+#   final_answer_language 0.10  ->  7.69%  Thai (or script-neutral) final answer
+#   gated_language        0.00  ->  0.00%  retired; the field still pays when positive
+#   process_reward        0.00  ->  0.00%  optional hook, disabled by default
+#
+# Correctness is gated on a compliant answer, so an answer that only appears in the
+# reasoning scores 0 there. The final-answer language component pays only for a
+# compliant answer: a Thai answer or a letterless one (a count, a number) keeps it,
+# a Latin-only answer loses it. A wrong but well-formed Thai answer with Thai
+# reasoning floors at (0.10 + 0.10 + 0.10) / 1.30 = 0.2308; a correct Thai answer
+# with no reasoning scores (1.00 + 0.10 + 0.10) / 1.30 = 0.9231; a correct Latin-only
+# answer with no reasoning scores (1.00 + 0.10) / 1.30 = 0.8462. Change any one
+# weight without touching the others.
+correctness_weight: 1.0
+compliance_weight: 0.1
+language_weight: 0.1
+final_answer_language_weight: 0.1
+gated_language_weight: 0.0
+
+# Optional intermediate process reward. Off by default; set a positive weight and a
+# "package.module:function" path (the hook gets (qa, completion) and returns [0, 1])
+# only after a deterministic process signal exists and is validated offline.
+process_reward_weight: 0.0
+process_reward_hook: null
+
+language:
+  # Thai share of Thai+Latin letters a reasoning trace needs for full credit.
+  min_thai_ratio: 0.60
+  # Latin share tolerated before the Thai-language score starts degrading.
+  max_latin_ratio: 0.25
+  # Reasoning shorter than this earns no language score (a one-word non-answer cannot).
+  min_chars: 20
+  # English scene-graph labels a reasoner may quote without losing language credit.
+  allow_entity_latin: []
+
+extraction:
+  # The SFT/rollout format. First delimiter opens the answer, second closes it.
+  delimiters: ["<answer>", "</answer>"]
+  # true: exactly one complete answer block, duplicates are non-compliant and score no
+  # correctness. false: keep the last complete block for diagnostics, still non-compliant.
+  require_single: true
+  # A longer block is a reasoning dump, not an answer: non-compliant, no correctness.
+  max_answer_chars: 120
+  # \boxed{...} and "คำตอบ:" lines are extracted for diagnostics but never compliant.
+  allow_fallbacks: true

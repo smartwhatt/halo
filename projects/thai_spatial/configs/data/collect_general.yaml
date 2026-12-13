@@ -1,0 +1,69 @@
+# General real-world collection. Open Images v7 validation is the primary source and
+# ships object boxes; Openverse is secondary and its license field is aggregator
+# metadata, so the default policy denies it (a candidate is still fetched and recorded
+# as a license rejection). Only add `aggregator_claims: opt_in` under licenses and pass
+# --accept-opt-in when the team has decided to trust Openverse metadata for a run.
+domain: general_real
+
+open_images:
+  metadata_url: "https://storage.googleapis.com/openimages/2018_04/validation/validation-images-with-rotation.csv"
+  bbox_url: "https://storage.googleapis.com/openimages/v5/validation-annotations-bbox.csv"
+  class_names_url: "https://storage.googleapis.com/openimages/v7/oidv7-class-descriptions-boxable.csv"
+  image_url_template: "https://open-images-dataset.s3.amazonaws.com/{split}/{image_id}.jpg"
+  split: validation
+  user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+  min_objects: 2
+  max_objects: 20
+  preferred_labels: [person, car, truck, bus, bicycle, motorcycle, chair, table, cup, bottle, bowl, plate, book,
+                     bench, dog, cat, tree, building, house, sign, street light, traffic light, backpack, handbag,
+                     luggage, umbrella, food, fruit]
+  confidence_floor: 0.5
+  # Most boxes must have a Thai surface, else the verifier rejects the Thai questions
+  # those objects would produce (unmapped labels fall back to English label_th).
+  # A lower mapped-label ratio admits far more validation images (the full 25K set)
+  # at the cost of some boxes whose labels stay English; the QA verifier rejects any
+  # Thai question that would contain an English label, so this only reduces yield.
+  min_thai_label_ratio: 0.2
+  # Prefer the Flickr CDN 1024 px rendition; fall back to the S3 object. The S3
+  # bucket throttles sustained bursts, the Flickr CDN does not share that limit.
+  prefer_flickr_rendition: true
+  max_api_interval_seconds: 0.25
+  request_timeout: 60.0
+  cache_dir: "cache/open_images"
+
+openverse:
+  api_url: "https://api.openverse.org/v1/images/"
+  user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+  page_size: 20
+  max_api_interval_seconds: 0.7
+  request_timeout: 30.0
+  queries:
+    - {domain: general_real, q: "living room furniture", license: "cc0,pdm,by", max_results: 10}
+
+licenses:
+  # The Open Images CSV is the dataset's own license listing; recording it as
+  # authoritative is this pipeline's decision (the dataset card states the claim's origin).
+  trusted_license_sources: [wikimedia_commons, flickr, open_images]
+
+collection:
+  validation:
+    min_width: 640
+    min_height: 480
+    min_bytes: 20000
+    max_bytes: 8000000
+    allowed_formats: [JPEG, PNG, WEBP]
+  dedup:
+    duplicate_max_hamming: 6
+    group_max_hamming: 12
+  download:
+    user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+    min_host_interval_seconds: 0.2
+    max_retries: 3
+    max_backoff_seconds: 20.0
+    backoff_base_seconds: 1.5
+    timeout_seconds: 20.0
+    total_timeout_seconds: 60.0
+    max_bytes: 8000000
+    concurrency: 6
+  max_run_bytes: 25769803776  # 24 GiB run budget
+  batch_size: 8

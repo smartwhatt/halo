@@ -1,0 +1,200 @@
+{
+ "anonymous_access_refused": true,
+ "anonymous_access_status": 401,
+ "declared_missing_from_repo": [],
+ "file_list_and_sizes_match": true,
+ "generated_at_utc": "2026-12-13T06:14:06.294839+00:00",
+ "hash_checks": [
+  {
+   "actual_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+   "expected_bytes": 11544,
+   "expected_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+   "match": true,
+   "method": "downloaded-sha256",
+   "path": "LICENSE",
+   "repo_bytes": 11544,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "42814451286fc055826c5e232aedf510db7e24745d0d802ff50465696b28602c",
+   "expected_bytes": 77674,
+   "expected_sha256": "39b341d5fe81a7a256393bdec8250cf28d48c346de347a51f40b4eb2ace6fd60",
+   "match": false,
+   "method": "downloaded-sha256",
+   "path": "README.md",
+   "repo_bytes": 3720,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "a4c2ee9437cf9b70baa11430ce5d35fd834f274ed9fe5fddbf6c8fc5e18b378d",
+   "expected_bytes": null,
+   "expected_sha256": "a4c2ee9437cf9b70baa11430ce5d35fd834f274ed9fe5fddbf6c8fc5e18b378d",
+   "match": true,
+   "method": "lfs-object-id",
+   "path": "adapter/adapter_model.safetensors",
+   "repo_bytes": 84972504,
+   "source": "verification.json"
+  },
+  {
+   "actual_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "expected_bytes": 7756,
+   "expected_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "match": true,
+   "method": "downloaded-sha256",
+   "path": "chat_template.jinja",
+   "repo_bytes": 7756,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+   "expected_bytes": 3161,
+   "expected_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+   "match": true,
+   "method": "downloaded-sha256",
+   "path": "config.json",
+   "repo_bytes": 3161,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+   "expected_bytes": 3353259,
+   "expected_sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+   "match": true,
+   "method": "downloaded-sha256",
+   "path": "merges.txt",
+   "repo_bytes": 3353259,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "08a1277ad5c418a8f919dc93ab181fa677e695b56ad3ab7df6c066c51f46bd04",
+   "expected_bytes": 4999096432,
+   "expected_sha256": "08a1277ad5c418a8f919dc93ab181fa677e695b56ad3ab7df6c066c51f46bd04",
+   "match": true,
+   "method": "lfs-object-id",
+   "path": "model-00001-of-00002.safetensors",
+   "repo_bytes": 4999096432,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "5a8adfcb8c831ccc175ddff4ae0bbade4db91782b72257695436964d8143688a",
+   "expected_bytes": 4320731720,
+   "expected_sha256": "5a8adfcb8c831ccc175ddff4ae0bbade4db91782b72257695436964d8143688a",
+   "match": true,
+   "method": "lfs-object-id",
+   "path": "model-00002-of-00002.safetensors",
+   "repo_bytes": 4320731720,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "a493d125a8e8d3e99cef5f8a04d3584016028c5bf6f07101a6d2847db01afb6a",
+   "expected_bytes": 67340,
+   "expected_sha256": "a493d125a8e8d3e99cef5f8a04d3584016028c5bf6f07101a6d2847db01afb6a",
+   "match": true,
+   "method": "downloaded-sha256",
+   "path": "model.safetensors.index.json",
+   "repo_bytes": 67340,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+   "expected_bytes": 390,
+   "expected_sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+   "match": true,
+   "method": "downloaded-sha256",
+   "path": "preprocessor_config.json",
+   "repo_bytes": 390,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "53c399f0bb4d4fe86c592f332e5deacad4ea12cfbfe2ce1c8596f1862ac23659",
+   "expected_bytes": 1219,
+   "expected_sha256": "53c399f0bb4d4fe86c592f332e5deacad4ea12cfbfe2ce1c8596f1862ac23659",
+   "match": true,
+   "method": "downloaded-sha256",
+   "path": "processor_config.json",
+   "repo_bytes": 1219,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+   "expected_bytes": 19989339,
+   "expected_sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+   "match": true,
+   "method": "lfs-object-id",
+   "path": "tokenizer.json",
+   "repo_bytes": 19989339,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "44d30b6b485384681a21b3de5073e58439aab66cb650f30f2d3d1073da429af0",
+   "expected_bytes": 1506,
+   "expected_sha256": "44d30b6b485384681a21b3de5073e58439aab66cb650f30f2d3d1073da429af0",
+   "match": true,
+   "method": "downloaded-sha256",
+   "path": "tokenizer_config.json",
+   "repo_bytes": 1506,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+   "expected_bytes": 385,
+   "expected_sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+   "match": true,
+   "method": "downloaded-sha256",
+   "path": "video_preprocessor_config.json",
+   "repo_bytes": 385,
+   "source": "manifest.json.merged_files"
+  },
+  {
+   "actual_sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+   "expected_bytes": 6722759,
+   "expected_sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+   "match": true,
+   "method": "downloaded-sha256",
+   "path": "vocab.json",
+   "repo_bytes": 6722759,
+   "source": "manifest.json.merged_files"
+  }
+ ],
+ "hashes_match": false,
+ "inconsistencies": [
+  {
+   "detail": "publication.json lists the repository's 3,720-byte model card and matches it, while verification.json and training_manifest.json record a 77,674-byte README from the local merged directory; those hash rows verify the local merged copy, not the published repo file",
+   "kind": "handoff-hash-target",
+   "path": "README.md"
+  }
+ ],
+ "publication_claims": {
+  "downloaded_and_hashed": [
+   "README.md",
+   "adapter/adapter_config.json",
+   "ancestry.json",
+   "config.json",
+   "training_manifest.json"
+  ],
+  "files": 20,
+  "private": true,
+  "size_matched": 20
+ },
+ "publication_private_field": true,
+ "release_tag": null,
+ "repo_extra_not_declared": [],
+ "repo_heads_ref": [
+  {
+   "name": "main",
+   "target_commit": "fcdf546bff9059725e47ee14a400134eae89d657"
+  }
+ ],
+ "repo_id": "SmartWhatt/thai-spatial-4b-rl-combined",
+ "repo_private": true,
+ "requested_revision": "cd93beb6ba8e5e5a4d2ed3a03d1e8af3aa208511",
+ "resolved_revision": "cd93beb6ba8e5e5a4d2ed3a03d1e8af3aa208511",
+ "schema": "repro-publication-verification/1.0",
+ "size_mismatches": [],
+ "totals": {
+  "publication_declared_bytes": 9434984023,
+  "publication_declared_files": 20,
+  "repo_bytes": 9434984023,
+  "repo_files": 20
+ }
+}

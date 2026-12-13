@@ -1,0 +1,627 @@
+torch=2.11.0+cu130 cuda=13.0 transformers probe start
+transformers=5.26.0 gpu=NVIDIA H200 total_mem=139.8 GiB HF_TOKEN_set=True HF_HOME=/root/.cache/huggingface
+has AutoModelForMultimodalLM=True has AutoModelForImageTextToText=True
+
+processor_config.json:   0%|          | 0.00/1.69k [00:00<?, ?B/s][Aprocessor_config.json: 100%|██████████| 1.69k/1.69k [00:00<00:00, 9.99MB/s]
+
+chat_template.jinja:   0%|          | 0.00/18.6k [00:00<?, ?B/s][Achat_template.jinja: 100%|██████████| 18.6k/18.6k [00:00<00:00, 68.7MB/s]
+
+config.json:   0%|          | 0.00/5.14k [00:00<?, ?B/s][Aconfig.json: 100%|██████████| 5.14k/5.14k [00:00<00:00, 31.2MB/s]
+
+tokenizer_config.json:   0%|          | 0.00/3.08k [00:00<?, ?B/s][Atokenizer_config.json: 100%|██████████| 3.08k/3.08k [00:00<00:00, 18.8MB/s]
+
+tokenizer.json: reconstructing file:   0%|          |  0.00B / 32.2MB            [Atokenizer.json: downloading bytes:           |  0.00B            tokenizer.json: downloading bytes: ▏         |  691kB, 22.2kB/s  
+tokenizer.json: reconstructing file:  48%|████▊     | 15.3MB / 32.2MB            [Atokenizer.json: downloading bytes: ██████████| 8.75MB,  815kB/s  tokenizer.json: downloading bytes: ██████████| 8.75MB,  815kB/s  
+tokenizer.json: reconstructing file: 100%|██████████| 32.2MB / 32.2MB, 3.04MB/s  
+
+### STAGE processor_load: OK :: {"processor_class": "Gemma4Processor", "image_processor_class": "Gemma4ImageProcessor", "tokenizer_class": "GemmaTokenizer", "vocab_size": 262144}
+PROCESSOR=Gemma4Processor image_processor=Gemma4ImageProcessor
+NCCL version 2.31.2+cuda13.3
+
+[2026-12-13 06:03:35] j-smartwhatt-6b1e351a83f78225c4a22d9e-1wc156g2-a698a-qp6rv:579:579 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):278 NCCL WARN NET/OFI Failed to initialize rdma protocol
+
+[2026-12-13 06:03:35] j-smartwhatt-6b1e351a83f78225c4a22d9e-1wc156g2-a698a-qp6rv:579:579 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):418 NCCL WARN NET/OFI aws-ofi-nccl initialization failed
+
+[2026-12-13 06:03:35] j-smartwhatt-6b1e351a83f78225c4a22d9e-1wc156g2-a698a-qp6rv:579:579 [0] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):79 NCCL WARN NET/OFI Initializing plugin failed
+
+[2026-12-13 06:03:35] j-smartwhatt-6b1e351a83f78225c4a22d9e-1wc156g2-a698a-qp6rv:579:579 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-13 06:03:35] j-smartwhatt-6b1e351a83f78225c4a22d9e-1wc156g2-a698a-qp6rv:579:579 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-13 06:03:35] j-smartwhatt-6b1e351a83f78225c4a22d9e-1wc156g2-a698a-qp6rv:579:579 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 16.0GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 16.0GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.0kB / 16.0GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.2kB / 16.0GB            [A
+Downloading bytes:           |  723kB,   ???B/s  [A
+Reconstructing (incomplete total...):   0%|          |  348kB / 16.0GB            [A
+Downloading bytes:           |  198MB,  710kB/s  [A
+Downloading bytes: ▌         |  971MB,  115MB/s  [A
+Downloading bytes: █         | 1.71GB,  414MB/s  [A
+Reconstructing (incomplete total...):   1%|          |  101MB / 16.0GB,  311kB/s  [A
+Downloading bytes: █▋        | 2.68GB,  541MB/s  [A
+Reconstructing (incomplete total...):  13%|█▎        | 2.15GB / 16.0GB, 26.7MB/s  [A
+Downloading bytes: ██▍       | 3.83GB,  694MB/s  [A
+Reconstructing (incomplete total...):  28%|██▊       | 4.43GB / 16.0GB,  561MB/s  [A
+Downloading bytes: ███▏      | 5.06GB,  842MB/s  [A
+Reconstructing (incomplete total...):  39%|███▊      | 6.17GB / 16.0GB,  976MB/s  [A
+Downloading bytes: ███▉      | 6.33GB,  964MB/s  [A
+Reconstructing (incomplete total...):  49%|████▉     | 7.80GB / 16.0GB, 1.06GB/s  [A
+Downloading bytes: ████▊     | 7.66GB, 1.06GB/s  [A
+Reconstructing (incomplete total...):  59%|█████▉    | 9.49GB / 16.0GB, 1.20GB/s  [A
+Downloading bytes: █████▋    | 9.05GB, 1.13GB/s  [A
+Downloading bytes: ██████▌   | 10.5GB, 1.20GB/s  [A
+Reconstructing (incomplete total...):  71%|███████   | 11.3GB / 16.0GB, 1.26GB/s  [A
+Downloading bytes: ███████▌  | 12.1GB, 1.28GB/s  [A
+Reconstructing (incomplete total...):  84%|████████▎ | 13.4GB / 16.0GB, 1.36GB/s  [A
+Downloading bytes: ████████▍ | 13.5GB, 1.36GB/s  [A
+Reconstructing (incomplete total...):  95%|█████████▌| 15.2GB / 16.0GB, 1.51GB/s  [A
+Fetching 9 files: 100%|██████████| 9/9 [00:13<00:00,  1.55s/it][AFetching 9 files: 100%|██████████| 9/9 [00:13<00:00,  1.55s/it]
+
+Downloading bytes: ██████████| 13.6GB, 1.33GB/s  [A
+Download complete: ██████████| 13.6GB, 1.33GB/s  [A
+Reconstruction complete: 100%|██████████| 16.0GB / 16.0GB, 1.60GB/s               [A[INFO|configuration_utils.py:1043] 2026-12-13 06:03:49,663 >> loading configuration file config.json from cache at /root/.cache/huggingface/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/config.json
+[INFO|configuration_utils.py:1115] 2026-12-13 06:03:49,670 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": {
+    "attention_chunk_size": 12,
+    "attention_context_left": 13,
+    "attention_context_right": 0,
+    "attention_invalid_logits_value": -1000000000.0,
+    "attention_logit_cap": 50.0,
+    "conv_kernel_size": 5,
+    "dtype": "bfloat16",
+    "gradient_clipping": 10000000000.0,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "initializer_range": 0.02,
+    "model_type": "gemma4_audio",
+    "num_attention_heads": 8,
+    "num_hidden_layers": 12,
+    "output_proj_dims": 1536,
+    "residual_weight": 0.5,
+    "rms_norm_eps": 1e-06,
+    "subsampling_conv_channels": [
+      128,
+      32
+    ],
+    "use_clipped_linears": true
+  },
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": false,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": false,
+    "eos_token_id": 1,
+    "expert_intermediate_size": null,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2560,
+    "hidden_size_per_layer_input": 256,
+    "initializer_range": 0.02,
+    "intermediate_size": 10240,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": null,
+    "num_attention_heads": 8,
+    "num_experts": null,
+    "num_hidden_layers": 42,
+    "num_key_value_heads": 2,
+    "num_kv_shared_layers": 18,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512
+      },
+      "11": {
+        "head_dim": 512
+      },
+      "17": {
+        "head_dim": 512
+      },
+      "23": {
+        "head_dim": 512
+      },
+      "29": {
+        "head_dim": 512
+      },
+      "35": {
+        "head_dim": 512
+      },
+      "41": {
+        "head_dim": 512
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 512,
+    "tie_word_embeddings": true,
+    "top_k_experts": null,
+    "use_bidirectional_attention": null,
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 64,
+    "head_dim": 64,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 768,
+    "initializer_range": 0.02,
+    "intermediate_size": 3072,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 12,
+    "num_hidden_layers": 16,
+    "num_key_value_heads": 12,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": false,
+    "use_clipped_linears": true
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+12/13/2026 06:03:49 - WARNING - halo.models.attention.selection - head_dim=512 attention is unsupported by flash_attention_3 (FA2 caps at 256; FA4 overflows tensor memory); falling back to attn_implementation='sdpa'.
+12/13/2026 06:03:49 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/13/2026 06:03:49 - WARNING - halo.models.attention.backend_setup - Wide-head SDPA patch: forcing mem-efficient SDPA and use_gqa_in_sdpa=False PROCESS-GLOBALLY — every other sdpa model in this process (e.g. a frozen teacher beside a narrower-headed policy) takes the manual-KV-repeat path too (numerics identical; perf/memory only).
+[INFO|configuration_utils.py:1043] 2026-12-13 06:03:49,709 >> loading configuration file config.json from cache at /root/.cache/huggingface/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/config.json
+[INFO|configuration_utils.py:1115] 2026-12-13 06:03:49,716 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": {
+    "attention_chunk_size": 12,
+    "attention_context_left": 13,
+    "attention_context_right": 0,
+    "attention_invalid_logits_value": -1000000000.0,
+    "attention_logit_cap": 50.0,
+    "conv_kernel_size": 5,
+    "dtype": "bfloat16",
+    "gradient_clipping": 10000000000.0,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "initializer_range": 0.02,
+    "model_type": "gemma4_audio",
+    "num_attention_heads": 8,
+    "num_hidden_layers": 12,
+    "output_proj_dims": 1536,
+    "residual_weight": 0.5,
+    "rms_norm_eps": 1e-06,
+    "subsampling_conv_channels": [
+      128,
+      32
+    ],
+    "use_clipped_linears": true
+  },
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": false,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": false,
+    "eos_token_id": 1,
+    "expert_intermediate_size": null,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2560,
+    "hidden_size_per_layer_input": 256,
+    "initializer_range": 0.02,
+    "intermediate_size": 10240,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": null,
+    "num_attention_heads": 8,
+    "num_experts": null,
+    "num_hidden_layers": 42,
+    "num_key_value_heads": 2,
+    "num_kv_shared_layers": 18,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512
+      },
+      "11": {
+        "head_dim": 512
+      },
+      "17": {
+        "head_dim": 512
+      },
+      "23": {
+        "head_dim": 512
+      },
+      "29": {
+        "head_dim": 512
+      },
+      "35": {
+        "head_dim": 512
+      },
+      "41": {
+        "head_dim": 512
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 512,
+    "tie_word_embeddings": true,
+    "top_k_experts": null,
+    "use_bidirectional_attention": null,
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 64,
+    "head_dim": 64,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 768,
+    "initializer_range": 0.02,
+    "intermediate_size": 3072,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 12,
+    "num_hidden_layers": 16,
+    "num_key_value_heads": 12,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": false,
+    "use_clipped_linears": true
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+Download complete: ██████████| 13.6GB, 1.33GB/s  
+Reconstruction complete: 100%|██████████| 16.0GB / 16.0GB, 1.60GB/s  
+[INFO|modeling_utils.py:765] 2026-12-13 06:03:52,176 >> loading weights file model.safetensors from cache at /root/.cache/huggingface/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/model.safetensors
+[INFO|configuration_utils.py:1159] 2026-12-13 06:03:52,179 >> Generate config GenerationConfig {
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+
+
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s][A
+Loading weights:  36%|███▋      | 755/2076 [00:01<00:01, 730.44it/s][A
+Loading weights:  72%|███████▏  | 1486/2076 [00:02<00:00, 655.99it/s][ALoading weights: 100%|██████████| 2076/2076 [00:02<00:00, 892.51it/s]
+[INFO|configuration_utils.py:1115] 2026-12-13 06:03:54,972 >> loading configuration file generation_config.json from cache at /root/.cache/huggingface/hub/models--google--gemma-4-E4B-it/snapshots/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/generation_config.json
+[INFO|configuration_utils.py:1159] 2026-12-13 06:03:54,973 >> Generate config GenerationConfig {
+  "bos_token_id": 2,
+  "do_sample": true,
+  "eos_token_id": [
+    1,
+    106,
+    50
+  ],
+  "pad_token_id": 0,
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+}
+
+
+### STAGE halo_load: OK :: {"seconds": 19.7, "tokenizer_class": "GemmaTokenizer", "peak_alloc_gb": 14.79}
+model class            : Gemma4ForConditionalGeneration
+model_type             : gemma4
+architectures          : ['Gemma4ForConditionalGeneration']
+parameters             : 7,941,100,832
+param dtype            : torch.bfloat16
+text model_type        : gemma4_text
+text layers            : 42
+enable_moe_block       : False
+num_experts            : None
+global_head_dim        : None
+attn implementation    : sdpa_flex_sliding
+media modules          : {'model.vision_tower': 167364608, 'model.audio_tower': 304824608, 'model.embed_vision': 1966080, 'model.embed_audio': 3932160}
+vision_config present  : True
+audio_config present   : True
+image_token_id         : 258880
+vision_soft_tok/image  : 280
+
+### STAGE model_facts: OK :: {"class_name": "Gemma4ForConditionalGeneration", "params": 7941100832, "text_layers": 42, "enable_moe_block": false, "num_experts": null, "attn": "sdpa_flex_sliding", "media_modules": {"model.vision_tower": 167364608, "model.audio_tower": 304824608, "model.embed_vision": 1966080, "model.embed_audio": 3932160}, "has_vision_config": true, "has_audio_config": true}
+RENDERED PROMPT:
+<bos><|turn>user
+<|image|>ภาพนี้มีอะไรบ้าง? ตอบเป็นภาษาไทยสั้น ๆ<turn|>
+<|turn>model
+
+
+
+### STAGE processor_image_row: OK :: {"processor_class": "Gemma4Processor", "image_processor_class": "Gemma4ImageProcessor", "input_len": 280, "image_token_id": 258880, "image_tokens": 256, "vision_soft_tokens_per_image": 280, "batch_keys": ["attention_mask", "image_position_ids", "input_ids", "mm_token_type_ids", "pixel_values"]}
+input_len=280 image_tokens=256 keys=['attention_mask', 'image_position_ids', 'input_ids', 'mm_token_type_ids', 'pixel_values']
+[INFO|logging.py:355] 2026-12-13 06:03:55,844 >> We will be switching to 'batched_mm' for the decoding stage as it is much more performant than 'grouped_mm' on smaller inputs. If you experience any issues with this, please open an issue on the Hugging Face Transformers GitHub repository.
+
+### STAGE generate: OK :: {"seconds": 2.3, "thai_reply": "ภาพนี้มี **พื้นหลังสีฟ้า**, **วงกลมสีแดง**, **สี่เหลี่ยมจัตุรัสสีเหลือง**, และ **แถบสีเขียว** อยู่ด้านล่าง", "raw_reply": "ภาพนี้มี **พื้นหลังสีฟ้า**, **วงกลมสีแดง**, **สี่เหลี่ยมจัตุรัสสีเหลือง**, และ **แถบสีเขียว** อยู่ด้านล่าง<turn|>", "new_tokens": 42, "peak_alloc_gb": 14.89}
+THAI GENERATION: ภาพนี้มี **พื้นหลังสีฟ้า**, **วงกลมสีแดง**, **สี่เหลี่ยมจัตุรัสสีเหลือง**, และ **แถบสีเขียว** อยู่ด้านล่าง
+
+### STAGE image_effect: OK :: {"max_abs_logit_diff": 2.09375, "mean_abs_logit_diff": 0.33986, "argmax_a": 28710, "argmax_b": 28710}
+
+### STAGE lora_module_scan: OK :: {"attn_projection_modules": 244, "language_model_modules": 132, "other_tower_modules": 112, "sample_language_names": ["model.language_model.layers.0.self_attn.q_proj", "model.language_model.layers.0.self_attn.k_proj", "model.language_model.layers.0.self_attn.v_proj"]}
+
+### STAGE lora_apply: OK :: {"adapted_modules": 264, "trainable_params": 4538368}
+
+### STAGE lora_backward: OK :: {"seconds": 0.3, "loss": 4.49754, "grad_norm": 3.81502, "params_with_grad": 264, "peak_alloc_gb": 18.09, "labels_masked": true}
+LOSS=4.49754 GRAD_NORM=3.81502 peaks=18.09 GiB
+
+===SUMMARY_JSON===
+{
+ "processor_load": {
+  "ok": true,
+  "seconds": 10.6,
+  "processor_class": "Gemma4Processor",
+  "image_processor_class": "Gemma4ImageProcessor",
+  "tokenizer_class": "GemmaTokenizer",
+  "vocab_size": 262144
+ },
+ "halo_load": {
+  "ok": true,
+  "seconds": 19.7,
+  "tokenizer_class": "GemmaTokenizer",
+  "peak_alloc_gb": 14.79
+ },
+ "model_facts": {
+  "ok": true,
+  "seconds": 37.5,
+  "class_name": "Gemma4ForConditionalGeneration",
+  "params": 7941100832,
+  "text_layers": 42,
+  "enable_moe_block": false,
+  "num_experts": null,
+  "attn": "sdpa_flex_sliding",
+  "media_modules": {
+   "model.vision_tower": 167364608,
+   "model.audio_tower": 304824608,
+   "model.embed_vision": 1966080,
+   "model.embed_audio": 3932160
+  },
+  "has_vision_config": true,
+  "has_audio_config": true
+ },
+ "processor_image_row": {
+  "ok": true,
+  "seconds": 37.6,
+  "processor_class": "Gemma4Processor",
+  "image_processor_class": "Gemma4ImageProcessor",
+  "input_len": 280,
+  "image_token_id": 258880,
+  "image_tokens": 256,
+  "vision_soft_tokens_per_image": 280,
+  "batch_keys": [
+   "attention_mask",
+   "image_position_ids",
+   "input_ids",
+   "mm_token_type_ids",
+   "pixel_values"
+  ]
+ },
+ "generate": {
+  "ok": true,
+  "seconds": 2.3,
+  "thai_reply": "ภาพนี้มี **พื้นหลังสีฟ้า**, **วงกลมสีแดง**, **สี่เหลี่ยมจัตุรัสสีเหลือง**, และ **แถบสีเขียว** อยู่ด้านล่าง",
+  "raw_reply": "ภาพนี้มี **พื้นหลังสีฟ้า**, **วงกลมสีแดง**, **สี่เหลี่ยมจัตุรัสสีเหลือง**, และ **แถบสีเขียว** อยู่ด้านล่าง<turn|>",
+  "new_tokens": 42,
+  "peak_alloc_gb": 14.89
+ },
+ "image_effect": {
+  "ok": true,
+  "seconds": 40.1,
+  "max_abs_logit_diff": 2.09375,
+  "mean_abs_logit_diff": 0.33986,
+  "argmax_a": 28710,
+  "argmax_b": 28710
+ },
+ "lora_module_scan": {
+  "ok": true,
+  "seconds": 40.1,
+  "attn_projection_modules": 244,
+  "language_model_modules": 132,
+  "other_tower_modules": 112,
+  "sample_language_names": [
+   "model.language_model.layers.0.self_attn.q_proj",
+   "model.language_model.layers.0.self_attn.k_proj",
+   "model.language_model.layers.0.self_attn.v_proj"
+  ]
+ },
+ "lora_apply": {
+  "ok": true,
+  "seconds": 40.3,
+  "adapted_modules": 264,
+  "trainable_params": 4538368
+ },
+ "lora_backward": {
+  "ok": true,
+  "seconds": 0.3,
+  "loss": 4.49754,
+  "grad_norm": 3.81502,
+  "params_with_grad": 264,
+  "peak_alloc_gb": 18.09,
+  "labels_masked": true
+ },
+ "summary": {
+  "halo_loader": true,
+  "processor": true,
+  "image_row": true,
+  "generate": true,
+  "lora_backward": true,
+  "total_seconds": 40.6,
+  "peak_alloc_gb": 18.09
+ }
+}
+summary written to /workspace/gemma_probe.json
+[rank0]:[W1213 06:03:58.103632359 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

@@ -1,0 +1,40 @@
+{
+ "schema_version": "hf-serving-verification/1.0",
+ "repository": "SmartWhatt/thai-spatial-4b-rl-real",
+ "served_revision": "f05adb9dc8173ad32bcfdd41d8119b264096a4cf",
+ "current_revision": "0a194b81bd119f53755ef7c6b0a5168c06f07820",
+ "weight_shards_identical_to_current_head": true,
+ "weight_shard_lfs_sha256": {
+  "model-00001-of-00002.safetensors": "2d393964d2fb5813e3090fd07d0178314f08ead57595409dcba398df85f6666a",
+  "model-00002-of-00002.safetensors": "7f295c358167910b715baf59d6aa75ab73cc53401a3c2f1aa12420c94ba6592b"
+ },
+ "evaluation": {
+  "qa": "${HALO_DATA_ROOT}/r2/data/eval/val500/qa.jsonl",
+  "split": "val",
+  "limit": 100,
+  "seed": 0,
+  "metrics": {
+   "accuracy": 0.81,
+   "accuracy_lenient": 0.85,
+   "compliance_rate": 0.94,
+   "thai_language_consistency_rate": 0.42
+  },
+  "local_merged_same_100_rows": {
+   "accuracy": 0.8,
+   "compliance_rate": 0.92,
+   "extracted_final_answers_identical": "94/100",
+   "correctness_decisions_identical": "95/100"
+  }
+ },
+ "sampled_commands": {
+  "serve": "vllm serve SmartWhatt/thai-spatial-4b-rl-real --revision f05adb9dc8173ad32bcfdd41d8119b264096a4cf --dtype bfloat16 --max-model-len 8192 --limit-mm-per-prompt {\"image\": 1, \"video\": 0} --chat-template _assets/qwen3.5-native.jinja",
+  "evaluate": "python -m scripts.evaluate --model SmartWhatt/thai-spatial-4b-rl-real --model-revision hf-f05adb9d --qa ${HALO_DATA_ROOT}/r2/data/eval/val500/qa.jsonl --split val --limit 100 --seed 0"
+ },
+ "evidence": {
+  "modal_call": "fc-01M9NH80W6W5P7BEQAX8BEFG2H",
+  "eval_directory": "${HALO_DATA_ROOT}/r2/evaluation/eval-hf-merged-sample/seed0",
+  "gpu_type": "H100",
+  "estimated_cost_usd": 0.298
+ },
+ "note": "The serving run used the earlier published merged revision; the current head keeps the same weight shards, so the check applies to the weights. The final answers difference comes from vLLM batching, with hash-identical weights."
+}

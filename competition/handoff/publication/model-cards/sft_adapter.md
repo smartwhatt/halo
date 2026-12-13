@@ -1,0 +1,94 @@
+# Thai spatial 4B: mixed-SFT LoRA adapter (real images)
+
+This is a PEFT LoRA adapter for `Qwen/Qwen3.5-4B` revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`, trained with Halo
+1.3.1 on real Thai images plus Thai text reasoning. It is the first stage of the
+published real-image chain and the warm start the RL adapter builds on.
+
+## Recipe
+
+- 4119 rows: real-image question/answer rows over the frozen dataset plus curated
+  Thai reasoning and instruction-replay text; every row opens with the `eval_system_th/1`
+  system prompt.
+- LoRA r=32 / alpha=64 on the text-tower
+  attention and MLP projections only; the vision tower stays frozen.
+- 490 optimizer steps, learning rate 5e-05,
+  3% warmup, one epoch, BF16.
+- Adapter files: `adapter_model.safetensors`, `adapter_config.json`, tokenizer/processor files and the native
+  Qwen3.5 chat template.
+
+## Ancestry
+
+`Qwen/Qwen3.5-4B` revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` plus this adapter gives the mixed-SFT merged checkpoint.
+The RL adapter in `SmartWhatt/thai-spatial-4b-rl-real-lora` is trained against *that merged checkpoint*, not against the base
+model; see `ancestry.json`.
+
+## Evaluation contract and results
+
+`val500` has 500 real-image questions, held fixed across
+every checkpoint of the real-image batch. Decoding is greedy with seed 0, 1024 new tokens, the native
+Qwen3.5 thinking mode and the `eval_system_th/1` system prompt. The score is **strict
+symbolic accuracy**: the designated `<answer>` block must equal the gold answer surface. On
+53.9% of the direction questions the Thai wording is a yes/no question
+while the gold is still a direction word ("...อยู่ทางด้านขวาของ...หรือไม่?" -> `ด้านขวา`), so a literal
+"ใช่" scores zero by contract.
+
+| Metric | Validation (500) | Held-out test (500) |
+| --- | --- | --- |
+| Strict symbolic accuracy | 78.8% | 81.2% |
+| Lenient accuracy | 85.6% | 88.6% |
+| Format compliance | 92.0% | 90.6% |
+| Thai reasoning consistency | 44.6% | 40.2% |
+| Convention-free relation subset | 84.7% | 81.0% |
+
+These numbers are **agreement with automated references, not human-verified spatial reasoning
+accuracy**. The references are automated Tier-B verifier accepts with no human review; a fresh image
+assessment of eight failures found reference-side defects in most of them, including ill-posed
+reference phrases and annotation-granularity mismatches.
+
+## Dataset and limitations
+
+- Training data: `SmartWhatt/thai-spatial-real-frozen` revision `0262f5c14eed` (`real-v1.0.0`), a
+  private Thai real-image spatial dataset. It is not redistributed with this model.
+- Only the real-image partition was used. The rendered partition was not integrated.
+- Malformed annotation convention: 462 of the 1,310 label-answer rows (35.3%) are yes/no-phrased while their gold is an object label; they are excluded from training and the fixed evaluation sets.
+- The RL prompt pool is 500 prompts, the capacity-limited non-saturated
+  slice of the real-image training split; conclusions carry that scope.
+- Base model: `Qwen/Qwen3.5-4B` revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` (license `apache-2.0`).
+
+## Loading and continuation training
+
+```bash
+# A. Standalone merged model (recommended for serving and continuation training)
+huggingface-cli download SmartWhatt/thai-spatial-4b-rl-real --revision <sha> --local-dir outputs/rl-merged
+vllm serve outputs/rl-merged --dtype bfloat16 --max-model-len 8192 \
+    --limit-mm-per-prompt '{"image": 1, "video": 0}' --chat-template outputs/rl-merged/chat_template.jinja
+
+# B. Reproduce the merged model from the published adapters with Halo
+python /workspace/scripts/after_training/merge_peft_adapters.py \
+    --adapter_dir outputs/sft-adapter --output_dir outputs/sft-merged --streaming
+python /workspace/scripts/after_training/merge_peft_adapters.py \
+    --adapter_dir outputs/rl-adapter --output_dir outputs/final-merged --streaming
+
+# C. Continuation training: point Halo's model_name_or_path at the merged directory and keep PEFT enabled
+#    (LoRA r=32, alpha=64, learning rate 1e-6 for the validated RL recipe).
+```
+
+The evaluation prompt is `eval_system_th/1`, the same instruction every training row and rollout was sent; the SFT and RL checkpoints condition on it, so keep it in a continuation setup.
+
+## Precision and files
+
+Stored precision is `bfloat16`. The safetensors tensor dtypes are
+`{'F32': 48, 'BF16': 690}`.
+The checkpoint is not quantized, so it is suitable for continuation training. Generation configuration:
+the upstream base ships no generation_config.json; one is written here from the base text config's token ids only (['eos_token_id']). The vision tower and multimodal projector keep the base
+checkpoint's weights and configuration.
+
+## Competition compliance
+
+Built for the White Circle Halo Competition. Training and parameter updates use Halo 1.3.1
+exclusively (SFT and Halo-native offline image GRPO; no TRL/veRL/SkyRL/Axolotl/Unsloth/DeepSpeed), on one
+Hopper GPU per run. These repositories are **private**: they are the team handoff and a fallback, not the
+competition submission. Competition rules treat a private model repository as missing for judging, so the
+public release of the final model is the participant's decision before the submission cutoff.
+
+Private repository. The team handoff (`competition/handoff/FINAL_HANDOFF.md`) records the immutable revision to pin; every published commit keeps the same weights and configuration.

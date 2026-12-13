@@ -1,0 +1,85 @@
+# Thai GeoSearch grid over Thailand (Wikimedia Commons geotagged files).
+# Commons caps a bbox call at 500 results and rejects large boxes, so dense cells are
+# split into quadrants. max_cells bounds one run: 0.1 deg cells over the land regions
+# are ~7k cells, so a full sweep is meant for a long resumable session; a run resumes
+# by skipping titles already accepted in the data root.
+# Thai real-world collection. Wikimedia Commons is the primary source; Flickr is used
+# when FLICKR_API_KEY is exported (its adapter refuses to start without the key).
+# Queries are Thai categories verified live on Commons; each deepcat search expands to
+# File pages and the adapter downloads a bounded 1280 px rendition, never the original
+# (original URLs on upload.wikimedia.org answer bots with HTTP 429). The license policy
+# is strict: CC0 / public domain / CC BY only; CC BY-SA is opt-in and is recorded as a
+# retryable policy rejection, so enabling the opt-in later reuses this same data root.
+domain: thai_real
+
+wikimedia:
+  api_url: "https://commons.wikimedia.org/w/api.php"
+  user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+  thumb_width: 1280
+  min_api_interval_seconds: 1.1
+  request_timeout: 30.0
+  verify_ssl: true
+  # Per-query discovery cap (the search API serves up to 500 results per page and
+  # stops at a 10,000 offset; the adapter paginates).
+  max_files_per_query: 2000
+  # Everyday Thai environments first: markets, food, transport, streets, homes,
+  # interiors, schools and villages. Counts are recursive deepcat hits verified live;
+  # a category that has few files simply yields fewer candidates.
+  queries: []
+  category_roots: []
+  geo_grids:
+    - domain: thai_real
+      regions:
+      - {south: 17.0, west: 97.3, north: 20.5, east: 101.5}
+      - {south: 14.0, west: 101.0, north: 18.5, east: 105.7}
+      - {south: 13.0, west: 98.5, north: 17.0, east: 101.5}
+      - {south: 12.0, west: 100.8, north: 14.5, east: 103.0}
+      - {south: 9.5, west: 98.0, north: 12.5, east: 100.5}
+      - {south: 5.6, west: 99.5, north: 9.5, east: 102.5}
+      cell_degrees: 0.1
+      max_cells: 1200
+      max_results: 500
+      max_split_depth: 2
+      api_interval_seconds: 4.0
+
+flickr:
+  api_url: "https://api.flickr.com/services/rest/"
+  api_key_env: FLICKR_API_KEY
+  user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+  per_page: 250
+  preferred_size: "b"
+  max_api_interval_seconds: 1.0
+  request_timeout: 30.0
+  max_results_per_query: 500
+  queries:
+    # License ids 4/9/10/11 are CC BY variants; geo queries are limited to 250 results.
+    - {domain: thai_real, text: "Bangkok street market", license_ids: [4, 9, 10, 11], max_results: 200}
+    - {domain: thai_real, geo: {lat: 13.7563, lon: 100.5018, radius_km: 20}, license_ids: [4, 9, 10, 11], max_results: 200}
+
+collection:
+  validation:
+    min_width: 640
+    min_height: 480
+    min_bytes: 20000
+    max_bytes: 8000000
+    allowed_formats: [JPEG, PNG, WEBP]
+  dedup:
+    duplicate_max_hamming: 6
+    group_max_hamming: 12
+  download:
+    # Rate limits are per host: the Commons API is queried at 1.1 s (wikimedia above),
+    # while upload.wikimedia.org and Flickr's static hosts are fetched at 0.4 s.
+    user_agent: "thai-spatial-collector/0.1 (Halo Competition; contact: smartwhatt)"
+    # Wikimedia thumb hosts answer HTTP 429 when this shared LANTA egress IP bursts;
+    # one request per second is sustainable and still finishes the Thai pool.
+    min_host_interval_seconds: 2.2
+    max_retries: 4
+    max_backoff_seconds: 20.0
+    backoff_base_seconds: 1.5
+    timeout_seconds: 20.0
+    total_timeout_seconds: 60.0
+    max_bytes: 8000000
+    concurrency: 1
+  max_run_bytes: 25769803776  # 24 GiB run budget
+  batch_size: 8
+  max_consecutive_failures: 40

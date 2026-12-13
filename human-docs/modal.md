@@ -69,10 +69,10 @@ image = (
             "PYTHONPATH": "/workspace",
             "CUDA_DEVICE_MAX_CONNECTIONS": "1",
             "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
-            "HF_HOME": "/mnt/halo/hf",
-            "HF_DATASETS_CACHE": "/mnt/halo/hf/datasets",
-            "TMPDIR": "/mnt/halo/tmp",
-            "HALO_DATA_ROOT": "/mnt/halo",
+            "HF_HOME": "${HALO_DATA_ROOT}/hf",
+            "HF_DATASETS_CACHE": "${HALO_DATA_ROOT}/hf/datasets",
+            "TMPDIR": "${HALO_DATA_ROOT}/tmp",
+            "HALO_DATA_ROOT": "${HALO_DATA_ROOT}",
         }
     )
 )
@@ -83,7 +83,7 @@ volume = modal.Volume.from_name("halo-runs", create_if_missing=True, version=2)
 @app.function(
     image=image,
     gpu="B200",
-    volumes={"/mnt/halo": volume},
+    volumes={"${HALO_DATA_ROOT}": volume},
     secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=4 * 3600,
 )
@@ -92,11 +92,11 @@ def train_sft(hub_model_id: str | None = None) -> int:
     import whitehalo as wh
 
     for subdir in ("hf", "hf/datasets", "tmp", "checkpoints"):
-        (Path("/mnt/halo") / subdir).mkdir(parents=True, exist_ok=True)
+        (Path("${HALO_DATA_ROOT}") / subdir).mkdir(parents=True, exist_ok=True)
 
     os.chdir("/workspace")
     overrides = [
-        wh.override("output_dir", "/mnt/halo/checkpoints/qwen3-4b-lora"),
+        wh.override("output_dir", "${HALO_DATA_ROOT}/checkpoints/qwen3-4b-lora"),
         wh.override("report_to", "none"),
     ]
     if hub_model_id:
@@ -143,7 +143,7 @@ so `wh.InlineConfig` writes your settings to a YAML file and launches from it:
 @app.function(
     image=image,
     gpu="B200",
-    volumes={"/mnt/halo": volume},
+    volumes={"${HALO_DATA_ROOT}": volume},
     secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=4 * 3600,
 )
@@ -152,12 +152,12 @@ def train_custom() -> int:
     import whitehalo as wh
 
     for subdir in ("hf", "hf/datasets", "tmp", "checkpoints"):
-        (Path("/mnt/halo") / subdir).mkdir(parents=True, exist_ok=True)
+        (Path("${HALO_DATA_ROOT}") / subdir).mkdir(parents=True, exist_ok=True)
 
     os.chdir("/workspace")
     cfg = wh.InlineConfig(
         model_name_or_path="Qwen/Qwen3-4B-Instruct-2507",
-        output_dir=Path("/mnt/halo/checkpoints/qwen3-4b-custom"),
+        output_dir=Path("${HALO_DATA_ROOT}/checkpoints/qwen3-4b-custom"),
         dataset=("HuggingFaceH4/ultrachat_200k@train_sft[:2000]",),
         extra=(
             wh.ConfigEntry(key="conversation_field", value="messages"),
@@ -201,7 +201,7 @@ Request eight GPUs and pass `nproc=8`, and `whitehalo` starts
 @app.function(
     image=image,
     gpu="B200:8",  # or "H200:8" with public.ecr.aws/whitecircle/halo:hopper-1.3.1
-    volumes={"/mnt/halo": volume},
+    volumes={"${HALO_DATA_ROOT}": volume},
     secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=12 * 3600,
 )
@@ -210,14 +210,14 @@ def train_8gpu() -> int:
     import whitehalo as wh
 
     for subdir in ("hf", "hf/datasets", "tmp", "checkpoints"):
-        (Path("/mnt/halo") / subdir).mkdir(parents=True, exist_ok=True)
+        (Path("${HALO_DATA_ROOT}") / subdir).mkdir(parents=True, exist_ok=True)
 
     os.chdir("/workspace")
     result = wh.sft(
         wh.example("examples/sft/qwen3/qwen3-4b-ultrachat.yaml"),
         nproc=8,
         overrides=[
-            wh.override("output_dir", "/mnt/halo/checkpoints/qwen3-4b-8gpu"),
+            wh.override("output_dir", "${HALO_DATA_ROOT}/checkpoints/qwen3-4b-8gpu"),
             wh.override("report_to", "none"),
         ],
     )
@@ -251,7 +251,7 @@ import modal.experimental
 @app.function(
     image=image,
     gpu="B200:8",
-    volumes={"/mnt/halo": volume},
+    volumes={"${HALO_DATA_ROOT}": volume},
     secrets=[modal.Secret.from_name("huggingface-secret")],
     env={
         "DIST_SHARED_FILESYSTEM": "0",
@@ -268,7 +268,7 @@ def train_multinode() -> None:
 
     cluster = modal.experimental.get_cluster_info()
     master_addr = cluster.container_ips[0]
-    node_out = Path(f"/mnt/halo/checkpoints/gptoss-20b-ep/node-{cluster.rank}")
+    node_out = Path(f"${HALO_DATA_ROOT}/checkpoints/gptoss-20b-ep/node-{cluster.rank}")
     for directory in (Path("/tmp/halo/hf/datasets"), Path("/tmp/halo/tmp"), node_out):
         directory.mkdir(parents=True, exist_ok=True)
 
@@ -365,7 +365,7 @@ as a web endpoint. Modal's
   many files and large `.safetensors` shards, and Volumes v2 avoid v1's
   file-count limits and commit faster.
 - Call `volume.commit()` before the function returns. Other containers see
-  writes to `/mnt/halo` only after the commit.
+  writes to `${HALO_DATA_ROOT}` only after the commit.
 - `.entrypoint([])` clears the image's NGC entrypoint script,
   `/opt/nvidia/nvidia_entrypoint.sh`, which Modal does not need.
 

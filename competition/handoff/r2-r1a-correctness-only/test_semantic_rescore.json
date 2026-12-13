@@ -1,0 +1,72 @@
+{
+ "strict": {
+  "accuracy_strict": 0.794,
+  "accuracy_ci95": [
+   0.758,
+   0.8280499999999997
+  ],
+  "accuracy_lenient": 0.88,
+  "compliance_rate": 0.884,
+  "thai_language_consistency_rate": 0.084,
+  "unparseable_answers": 74,
+  "num_rows": 500,
+  "by_answer_type": {
+   "boolean": {
+    "accuracy": 1.0,
+    "accuracy_lenient": 1.0,
+    "num_rows": 3
+   },
+   "direction": {
+    "accuracy": 0.8369565217391305,
+    "accuracy_lenient": 0.9065217391304348,
+    "num_rows": 460
+   },
+   "label": {
+    "accuracy": 0.1724137931034483,
+    "accuracy_lenient": 0.5517241379310345,
+    "num_rows": 29
+   },
+   "ordered": {
+    "accuracy": 0.5,
+    "accuracy_lenient": 0.5,
+    "num_rows": 8
+   }
+  }
+ },
+ "semantic": {
+  "accuracy_strict": 0.798,
+  "accuracy_ci95": [
+   0.762,
+   0.832
+  ],
+  "accuracy_lenient": null,
+  "compliance_rate": 0.884,
+  "thai_language_consistency_rate": 0.084,
+  "unparseable_answers": 72,
+  "num_rows": 500,
+  "by_answer_type": {
+   "boolean": {
+    "accuracy": 1.0,
+    "accuracy_lenient": null,
+    "num_rows": 3
+   },
+   "direction": {
+    "accuracy": 0.841304347826087,
+    "accuracy_lenient": null,
+    "num_rows": 460
+   },
+   "label": {
+    "accuracy": 0.1724137931034483,
+    "accuracy_lenient": null,
+    "num_rows": 29
+   },
+   "ordered": {
+    "accuracy": 0.5,
+    "accuracy_lenient": null,
+    "num_rows": 8
+   }
+  }
+ },
+ "accuracy_delta": 0.0040000000000000036,
+ "yes_no_question_share": 0.52
+}

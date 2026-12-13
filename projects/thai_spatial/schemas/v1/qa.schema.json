@@ -1,0 +1,696 @@
+{
+  "$defs": {
+    "CriticEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "call": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VlmCall"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dimensions": {
+          "additionalProperties": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "overall_pass": {
+          "type": "boolean"
+        },
+        "rejection_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "overall_pass",
+        "dimensions"
+      ],
+      "type": "object"
+    },
+    "Difficulty": {
+      "additionalProperties": false,
+      "properties": {
+        "band": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ],
+          "type": "string"
+        },
+        "compositional": {
+          "type": "number"
+        },
+        "features": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "linguistic": {
+          "type": "number"
+        },
+        "overall": {
+          "type": "number"
+        },
+        "perceptual": {
+          "type": "number"
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "band",
+        "overall",
+        "compositional",
+        "perceptual",
+        "linguistic"
+      ],
+      "type": "object"
+    },
+    "GenerationInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "config_hash": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "generator_version": {
+          "type": "string"
+        },
+        "llm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LlmInfo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "enum": [
+            "program_first",
+            "llm_assisted",
+            "manual",
+            "vlm_first"
+          ]
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "method",
+        "generator_version",
+        "created_at",
+        "config_hash"
+      ],
+      "type": "object"
+    },
+    "LlmInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "QARecord": {
+      "additionalProperties": false,
+      "properties": {
+        "answer_aliases_th": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "answer_symbolic": {
+          "$ref": "#/$defs/SymbolicAnswer"
+        },
+        "answer_th": {
+          "type": "string"
+        },
+        "difficulty": {
+          "$ref": "#/$defs/Difficulty"
+        },
+        "domain": {
+          "enum": [
+            "thai_real",
+            "general_real",
+            "rendered"
+          ],
+          "type": "string"
+        },
+        "generation": {
+          "$ref": "#/$defs/GenerationInfo"
+        },
+        "image_id": {
+          "type": "string"
+        },
+        "program": {
+          "type": "string"
+        },
+        "qa_id": {
+          "type": "string"
+        },
+        "question_th": {
+          "type": "string"
+        },
+        "reasoning_th": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reference_frame": {
+          "enum": [
+            "image",
+            "scene",
+            "object"
+          ],
+          "type": "string"
+        },
+        "reference_object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required_objects": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "split": {
+          "enum": [
+            "train",
+            "val",
+            "test"
+          ]
+        },
+        "symbolic_surfaces": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "task_type": {
+          "enum": [
+            "relative_position",
+            "depth_order",
+            "ordering",
+            "containment",
+            "spatial_counting",
+            "comparison",
+            "multi_hop",
+            "logical_composition",
+            "perspective",
+            "existence"
+          ],
+          "type": "string"
+        },
+        "template_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification": {
+          "$ref": "#/$defs/VerificationInfo"
+        },
+        "vlm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VlmProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "qa_id",
+        "image_id",
+        "domain",
+        "split",
+        "question_th",
+        "answer_th",
+        "answer_symbolic",
+        "program",
+        "task_type",
+        "difficulty",
+        "reference_frame",
+        "verification",
+        "generation"
+      ],
+      "type": "object"
+    },
+    "SolverEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "ambiguity_flags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "answer_symbolic": {
+          "$ref": "#/$defs/SymbolicAnswer"
+        },
+        "answer_th": {
+          "type": "string"
+        },
+        "call": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VlmCall"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "reasoning_th": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "answer_th",
+        "answer_symbolic",
+        "confidence",
+        "reasoning_th"
+      ],
+      "type": "object"
+    },
+    "SymbolicAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "label_th": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "boolean",
+            "count",
+            "direction",
+            "label",
+            "set",
+            "ordered"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "type": "object"
+    },
+    "VerificationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "passed"
+      ],
+      "type": "object"
+    },
+    "VerificationInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/VerificationCheck"
+          },
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "rejected",
+            "pending"
+          ],
+          "type": "string"
+        },
+        "verified_at": {
+          "type": "string"
+        },
+        "verifier": {
+          "enum": [
+            "deterministic",
+            "llm",
+            "none"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "verifier",
+        "checks"
+      ],
+      "type": "object"
+    },
+    "VlmCall": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_usd": {
+          "type": "number"
+        },
+        "latency_seconds": {
+          "type": "number"
+        },
+        "model": {
+          "type": "string"
+        },
+        "prompt_version": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tokens_in": {
+          "type": "integer"
+        },
+        "tokens_out": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "prompt_version"
+      ],
+      "type": "object"
+    },
+    "VlmProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "affordance": {
+          "anyOf": [
+            {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agreement": {
+          "enum": [
+            "agree",
+            "disagree",
+            "unverified"
+          ]
+        },
+        "candidate_rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidates_generated": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "constitution_version": {
+          "type": "string"
+        },
+        "critic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CriticEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cultural_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cultural_relevance": {
+          "type": "string"
+        },
+        "deterministic_crosscheck": {
+          "anyOf": [
+            {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "generator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VlmCall"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_suitability": {
+          "type": "string"
+        },
+        "primitive_dependencies": {
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "reasoning_primitives": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reference_grounding": {
+          "anyOf": [
+            {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "repair": {
+          "anyOf": [
+            {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "selection_policy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "solver": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SolverEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spatial_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "uncertainty_flags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "visual_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "constitution_version",
+        "image_suitability",
+        "cultural_relevance"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://whitecircle.local/thai-spatial/schemas/QARecord.json",
+  "$ref": "#/$defs/QARecord",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QARecord"
+}

@@ -1,0 +1,122 @@
+{
+ "track": "repro",
+ "model": "SmartWhatt/thai-spatial-4b-rl-combined",
+ "branch": "hero/repro",
+ "worktree": ".worktrees/repro",
+ "base_revision": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+ "base_revision_note": "official Halo 1.3.1 base on halo/competition; the handed-in ft-hf candidate and the validator pass it. The older competition/submission.yaml copies on hero/final-20261213 and hero/submission still name d1828363 (Halo 1.3.0).",
+ "dataset_revision": "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5",
+ "provider": "hf-jobs",
+ "gpu": "h200",
+ "image": "public.ecr.aws/whitecircle/halo:hopper",
+ "image_release": {
+  "halo": "1.3.1",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.26.0"
+ },
+ "budget_usd": 8,
+ "spent_usd": 3.306,
+ "stage": "complete",
+ "jobs": [
+  {
+   "id": "6b1e366b83f78225c4a22e55",
+   "purpose": "40-row smoke attempt 1: generated and scored, crashed in the optional combined cross-check (metrics key)",
+   "status": "error",
+   "seconds": 136.4,
+   "cost_usd": 0.19
+  },
+  {
+   "id": "6b1e375acc12545d65664bcc",
+   "purpose": "40-row smoke: strict 0.70 (28/40), lenient 0.725, compliance 1.0 recorded and uploaded; 800-row stage failed on rendered native record ids",
+   "status": "error",
+   "seconds": 151.6,
+   "cost_usd": 0.211
+  },
+  {
+   "id": "6b1e3864cc12545d65664c56",
+   "purpose": "full 800-row pass attempt: measured per-batch cost put 800 rows past the 20-minute job cap; cancelled before timeout",
+   "status": "cancelled",
+   "seconds": 220,
+   "cost_usd": 0.306
+  },
+  {
+   "id": "6b1e3954cc12545d65664c9d",
+   "purpose": "paired clean pass, 100-row real-photo prefix: trained strict 0.680 vs base 0.510 (delta +0.170; trained-only 21, base-only 4)",
+   "status": "completed",
+   "seconds": 666.7,
+   "cost_usd": 0.926
+  },
+  {
+   "id": "6b1e3bf983f78225c4a230fd",
+   "purpose": "mixed 40-row rerun (stride 20): printed halo=1.3.1 torch=2.11.0+cu130 transformers=5.26.0, then cancelled to run the repeats",
+   "status": "cancelled",
+   "seconds": 100,
+   "cost_usd": 0.14
+  },
+  {
+   "id": "6b1e3c6d83f78225c4a23143",
+   "purpose": "trained checkpoint: 100-row passes 2 and 3; strict 0.680 both, completions byte-identical",
+   "status": "completed",
+   "seconds": 397.5,
+   "cost_usd": 0.552
+  },
+  {
+   "id": "6b1e3c6e83f78225c4a23147",
+   "purpose": "base policy: 100-row passes 2 and 3; strict 0.510 both, completions byte-identical",
+   "status": "completed",
+   "seconds": 706.6,
+   "cost_usd": 0.981
+  }
+ ],
+ "checkpoints": [],
+ "evaluation": {
+  "status": "complete",
+  "smoke_40rows": {
+   "strict_accuracy": 0.7,
+   "lenient_accuracy": 0.725,
+   "compliance_rate": 1.0,
+   "thai_language_consistency_rate": 1.0,
+   "rows": 40,
+   "jobs": [
+    "6b1e375acc12545d65664bcc"
+   ]
+  },
+  "paired_100_real_rows": {
+   "trained_strict": 0.68,
+   "base_strict": 0.51,
+   "delta": 0.17,
+   "trained_only": 21,
+   "base_only": 4,
+   "job": "6b1e3954cc12545d65664c9d"
+  },
+  "stability_100_real_rows": {
+   "trained": {
+    "strict_mean": 0.68,
+    "spread": 0.0,
+    "passes": 3
+   },
+   "base": {
+    "strict_mean": 0.51,
+    "spread": 0.0,
+    "passes": 3
+   },
+   "deterministic_completions": true,
+   "jobs": [
+    "6b1e3c6d83f78225c4a23143",
+    "6b1e3c6e83f78225c4a23147"
+   ]
+  },
+  "full_800_rows": {
+   "status": "not_run",
+   "reason": "measured cost ~40 min per side, beyond the 20-minute GPU job cap"
+  },
+  "artifacts": "hf://datasets/SmartWhatt/thai-spatial-hfjobs/repro/ and competition/hero-20261213/repro/",
+  "report": "competition/hero-20261213/REPRODUCIBILITY.md",
+  "manifest_validation": "competition/hero-20261213/repro/validation.json (handed-in ft-hf candidate: 0 errors, 1 repeats warning)",
+  "secret_scan": "competition/hero-20261213/repro/secret_scan.json, secret_scan_submission.json (no live credential; 0 files >10 MB)",
+  "publication_verification": "competition/hero-20261213/repro/model_repo_verification.json (20/20 files and bytes, hashes match, private, anonymous 401)"
+ },
+ "submission_ready": false,
+ "blocker": "the model repository SmartWhatt/thai-spatial-4b-rl-combined and the eval data (dataset 6c696f3c, 800 clean-validation rows + images) are private, so a token-free organizer rerun cannot read them; publish both, or publish a dedicated public eval bundle, before the cutoff",
+ "updated_at": "2026-12-13T13:47:11+07:00"
+}

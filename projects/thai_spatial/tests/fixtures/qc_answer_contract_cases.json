@@ -1,0 +1,877 @@
+{
+  "source": "qc_comparison_ratings (1).csv",
+  "note": "Thai question/answer/symbolic records copied from the QC comparison export. Selected rows are the primary regression set; rejected rows cover rule categories the QC already removed. Do not edit the fields to make a test pass: a changed surface means the contract rule changed and the test should say so.",
+  "cases": [
+    {
+      "pair_id": "candidates_3::img_0f02e5cb5d807340::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "boolean_answer_with_extra_reasoning",
+      "question_th": "กระจกหน้ารถอยู่เหนือกว่าโลโก้ดาวสามแฉกที่กระจังหน้าหรือไม่",
+      "answer_th": "ใช่ กระจกหน้าอยู่สูงกว่าโลโก้",
+      "answer_symbolic": {
+        "type": "boolean",
+        "value": true,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_3::img_5a4ed4871848089f::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "direction_answer_with_trailing_region",
+      "question_th": "เรือนไม้ที่อยู่ใกล้ผู้ชมที่สุดในภาพอยู่ด้านซ้ายหรือด้านขวาของภาพ?",
+      "answer_th": "อยู่ด้านขวาของภาพ",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "right",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_3::img_9e7285ed775940fc::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "boolean_question_comparative_surface",
+      "question_th": "กระจกหน้าของรถสีแดงคันนี้อยู่สูงกว่าฝากระโปรงหน้าหรือไม่",
+      "answer_th": "สูงกว่า",
+      "answer_symbolic": {
+        "type": "boolean",
+        "value": true,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_3::img_d5ef94d60fa1a063::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "direction_answer_with_verb",
+      "question_th": "รถเก๋งสีเงินคันนี้จอดอยู่หน้าหรือหลังรถสีแดงเปิดประทุน?",
+      "answer_th": "จอดอยู่หน้ารถสีแดงเปิดประทุน",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "front",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_5a4ed4871848089f::0",
+      "status": "selected",
+      "task_type": "comparison",
+      "category": "comparison_axis_without_direction_ontology",
+      "question_th": "เรือนไม้หลังใหญ่ด้านขวาอยู่ใกล้ผู้ชมภาพมากกว่าหรือไกลกว่าเรือนไม้กลุ่มเล็กฝั่งตรงข้าม",
+      "answer_th": "ใกล้กว่า",
+      "answer_symbolic": {
+        "type": "label",
+        "value": "ใกล้กว่า",
+        "schema_version": "qa/1.0",
+        "label_th": "ใกล้กว่า"
+      },
+      "codes": [
+        "comparison_axis_without_direction_ontology"
+      ],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_9e7285ed775940fc::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "boolean_answer_with_extra_reasoning",
+      "question_th": "ต้นไม้อยู่ด้านหลังรถสีแดงหรือไม่",
+      "answer_th": "ใช่ ต้นไม้อยู่ด้านหลังรถ",
+      "answer_symbolic": {
+        "type": "boolean",
+        "value": true,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_d5ef94d60fa1a063::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "direction_answer_with_verb",
+      "question_th": "รถสีเงินคันที่อยู่ตรงกลางภาพ จอดอยู่ข้างหน้าหรือข้างหลังรถสีแดง",
+      "answer_th": "จอดอยู่ข้างหน้ารถสีแดง",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "front",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_d5ef94d60fa1a063::1",
+      "status": "selected",
+      "task_type": "depth_order",
+      "category": "ordered_answer_unseparated_items",
+      "question_th": "เรียงลำดับรถจากใกล้ผู้ชมที่สุดไปไกลที่สุด ระหว่างรถสีขาว รถสีเงิน และรถสีแดง",
+      "answer_th": "รถสีขาว รถสีเงิน รถสีแดง",
+      "answer_symbolic": {
+        "type": "ordered",
+        "value": [
+          "รถสีขาว",
+          "รถสีเงิน",
+          "รถสีแดง"
+        ],
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_e79fc2fb76c62591::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "boolean_question_comparative_surface",
+      "question_th": "เบาะนั่งในรถอยู่สูงกว่าฝากระโปรงหน้าหรือไม่",
+      "answer_th": "สูงกว่า",
+      "answer_symbolic": {
+        "type": "boolean",
+        "value": true,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_0f02e5cb5d807340::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "boolean_answer_with_extra_reasoning",
+      "question_th": "กระจกหน้ารถสีน้ำเงินคันนี้อยู่สูงกว่าไฟหน้ารถหรือไม่",
+      "answer_th": "ใช่ กระจกหน้าอยู่สูงกว่าไฟหน้า",
+      "answer_symbolic": {
+        "type": "boolean",
+        "value": true,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_0f02e5cb5d807340::2",
+      "status": "selected",
+      "task_type": "depth_order",
+      "category": "ordered_answer_unseparated_items",
+      "question_th": "เรียงลำดับจากใกล้ไปไกลของส่วนต่าง ๆ ของรถ: กระจังหน้า กระจกหน้า และล้อหลังซ้าย",
+      "answer_th": "กระจังหน้า กระจกหน้า ล้อหลังซ้าย",
+      "answer_symbolic": {
+        "type": "ordered",
+        "value": [
+          "กระจังหน้า",
+          "กระจกหน้า",
+          "ล้อหลังซ้าย"
+        ],
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_5a4ed4871848089f::0",
+      "status": "selected",
+      "task_type": "comparison",
+      "category": "label_vs_direction_mismatch",
+      "question_th": "กระถางต้นไม้ที่วางอยู่หน้าเรือนไม้หลังใหญ่ อยู่สูงกว่าหรือต่ำกว่าผิวน้ำ",
+      "answer_th": "สูงกว่าผิวน้ำ",
+      "answer_symbolic": {
+        "type": "label",
+        "value": "สูงกว่า",
+        "schema_version": "qa/1.0",
+        "label_th": "สูงกว่าผิวน้ำ"
+      },
+      "codes": [
+        "answer_type_mismatch"
+      ],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_72b5609f686516b2::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "label_answer_is_reasoning",
+      "question_th": "วัตถุใดอยู่ระหว่างผู้หญิงทั้งสองคน พวงมาลัย แผงหน้าปัด หรือกระจกมองหลัง",
+      "answer_th": "แผงหน้าปัดและกระจกมองหลังอยู่ตรงกลาง แต่สิ่งที่อยู่ระหว่างกันที่ระดับตัวคือแผงหน้าปัด",
+      "answer_symbolic": {
+        "type": "label",
+        "value": "แผงหน้าปัด",
+        "schema_version": "qa/1.0",
+        "label_th": "แผงหน้าปัดและกระจกมองหลังอยู่ตรงกลาง แต่สิ่งที่อยู่ระหว่างกันที่ระดับตัวคือแผงหน้าปัด"
+      },
+      "codes": [
+        "label_answer_is_reasoning"
+      ],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_72b5609f686516b2::1",
+      "status": "selected",
+      "task_type": "depth_order",
+      "category": "ordered_answer_unseparated_items",
+      "question_th": "เรียงลำดับวัตถุจากใกล้กล้องที่สุดไปไกลกล้องที่สุด พวงมาลัย กระจกมองหลัง และแผงหน้าปัด",
+      "answer_th": "พวงมาลัย แผงหน้าปัด กระจกมองหลัง",
+      "answer_symbolic": {
+        "type": "ordered",
+        "value": [
+          "พวงมาลัย",
+          "แผงหน้าปัด",
+          "กระจกมองหลัง"
+        ],
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_7e22f1834aa06567::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "direction_answer_with_trailing_region",
+      "question_th": "กล่องโฟมสีขาวที่อยู่บนพื้นถนน อยู่ทางซ้ายหรือขวาของหญิงสาวที่กำลังระบายสี",
+      "answer_th": "อยู่ทางซ้ายของหญิงสาว",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "left",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_d47aaaa21570b159::0",
+      "status": "selected",
+      "task_type": "depth_order",
+      "category": "ordered_answer_for_single_entity_question",
+      "question_th": "เมื่อเรียงกลุ่มขวดน้ำปลาฉลากสีส้มจากชั้นบนสุด ชั้นกลาง และชั้นล่างสุดตามลำดับจากใกล้ผู้ชมไปไกล ควรเรียงชั้นใดไว้ลำดับแรก?",
+      "answer_th": "ชั้นล่างสุด",
+      "answer_symbolic": {
+        "type": "ordered",
+        "value": [
+          "ชั้นล่างสุด",
+          "ชั้นกลาง",
+          "ชั้นบนสุด"
+        ],
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_type_mismatch",
+        "ordered_answer_for_single_entity_question"
+      ],
+      "roundtrip": false,
+      "normalizable": false
+    },
+    {
+      "pair_id": "candidates_9::img_e79fc2fb76c62591::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "direction_answer_with_trailing_region",
+      "question_th": "ไฟหน้ารถอยู่ตำแหน่งใดเมื่อเทียบกับกระจกหน้ารถ",
+      "answer_th": "อยู่ด้านล่างของกระจกหน้ารถ",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "below",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_th_needs_canonicalization"
+      ],
+      "roundtrip": false,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_e79fc2fb76c62591::1",
+      "status": "selected",
+      "task_type": "depth_order",
+      "category": "compound_question",
+      "question_th": "ล้อหน้าซ้ายของรถกับล้อหลังซ้าย ล้อใดอยู่ใกล้ผู้ชมมากกว่า และล้อที่ไกลกว่าอยู่ตรงไหนของล้อที่ใกล้กว่า",
+      "answer_th": "ล้อหน้าซ้ายใกล้กว่า ส่วนล้อหลังซ้ายอยู่ด้านหลัง",
+      "answer_symbolic": {
+        "type": "ordered",
+        "value": [
+          "ล้อหน้าซ้าย",
+          "ล้อหลังซ้าย"
+        ],
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "compound_question",
+        "ordered_answer_for_single_entity_question"
+      ],
+      "roundtrip": false,
+      "normalizable": false
+    },
+    {
+      "pair_id": "candidates_3::img_354da2e7c7f68f89::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "ขวดที่มีหูจับอยู่ทางด้านซ้ายหรือด้านขวาของขวดทรงสูงคอยาวที่อยู่ตรงกลางภาพ",
+      "answer_th": "ด้านซ้าย",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "left",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_3::img_72b5609f686516b2::0",
+      "status": "selected",
+      "task_type": "spatial_counting",
+      "category": "clean_selected_control",
+      "question_th": "มีกี่คนที่นั่งอยู่ในแถวหน้าของรถ",
+      "answer_th": "2 คน",
+      "answer_symbolic": {
+        "type": "count",
+        "value": 2,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_3::img_f54e6f92eb0aed8d::0",
+      "status": "selected",
+      "task_type": "spatial_counting",
+      "category": "clean_selected_control",
+      "question_th": "บนหลังช้างมีคนนั่งอยู่กี่คน",
+      "answer_th": "2 คน",
+      "answer_symbolic": {
+        "type": "count",
+        "value": 2,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_0f02e5cb5d807340::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "กระจกหน้าวิ่งของรถสีน้ำเงินคันนี้ อยู่ด้านซ้ายหรือด้านขวาของตราสัญลักษณ์วงกลมกลางกระจังหน้า",
+      "answer_th": "อยู่ด้านซ้าย",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "left",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_0f02e5cb5d807340::1",
+      "status": "selected",
+      "task_type": "comparison",
+      "category": "clean_selected_control",
+      "question_th": "แผงโฆษณาตัวอักษรสีขาวบนเสาด้านขวาของภาพ อยู่สูงกว่าหรือต่ำกว่าหลังคาของรถสีน้ำเงิน",
+      "answer_th": "สูงกว่า",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "above",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_354da2e7c7f68f89::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "ขวดที่มีจุกเกือบปิดสีแดงอยู่ทางซ้ายหรือขวาของขวดทรงสูงที่คอยาวที่สุด",
+      "answer_th": "ทางซ้าย",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "left",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_354da2e7c7f68f89::1",
+      "status": "selected",
+      "task_type": "perspective",
+      "category": "clean_selected_control",
+      "question_th": "ถ้ามองจากด้านหลังชั้นวางวัตถุเหล่านี้ ขวดจุกสีแดงจะอยู่ทางซ้ายหรือขวาของขวดคอยาว",
+      "answer_th": "ทางขวา",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "right",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_5e2cc1410decac47::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "ดอกไม้ที่อยู่ใกล้มุมขวาบนของภาพมากที่สุดอยู่ต่ำกว่าหรือสูงกว่าดอกไม้กลุ่มใหญ่ตรงกลางภาพ",
+      "answer_th": "สูงกว่า",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "above",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_72b5609f686516b2::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "คนขับรถนั่งอยู่ด้านซ้ายหรือด้านขวาของผู้โดยสารที่นั่งข้างเคียง",
+      "answer_th": "ด้านซ้าย",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "left",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_7e22f1834aa06567::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "กระป๋องสีที่วางอยู่บนพื้นอยู่ทางซ้ายหรือขวาของผู้หญิงที่กำลังวาดภาพ",
+      "answer_th": "อยู่ทางซ้าย",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "left",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_d47aaaa21570b159::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "ขวดน้ำปลาที่อยู่บนชั้นวางล่างสุดของภาพ วางอยู่ทางซ้ายหรือขวาของขวดซีอิ๊วที่มีฉลากสีเขียว",
+      "answer_th": "ทางซ้าย",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "left",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_f54e6f92eb0aed8d::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "ขาหน้าของช้างที่ยกขึ้นจากพื้นทราย อยู่ด้านซ้ายหรือด้านขวาของขาหน้าที่วางอยู่บนพื้นทราย",
+      "answer_th": "อยู่ด้านขวา",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "right",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_f92a7db26fbfbdcb::0",
+      "status": "selected",
+      "task_type": "spatial_counting",
+      "category": "clean_selected_control",
+      "question_th": "มีกรวยจราจรสีส้มกี่ใบที่วางอยู่บนพื้นทางซ้ายของรถโดยสารคันหน้า",
+      "answer_th": "สองใบ",
+      "answer_symbolic": {
+        "type": "count",
+        "value": 2,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_6::img_f92a7db26fbfbdcb::1",
+      "status": "selected",
+      "task_type": "logical_composition",
+      "category": "clean_selected_control",
+      "question_th": "นับจำนวนรถโดยสารที่จอดอยู่ทางด้านซ้ายของรถคันหน้าและอยู่ไกลกว่ารถคันหน้า",
+      "answer_th": "หนึ่งคัน",
+      "answer_symbolic": {
+        "type": "count",
+        "value": 1,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_0f02e5cb5d807340::1",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "กระจกมองข้างฝั่งซ้ายของรถอยู่สูงกว่าหรือต่ำกว่ากระจกหน้า",
+      "answer_th": "ต่ำกว่า",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "below",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_5a4ed4871848089f::1",
+      "status": "selected",
+      "task_type": "spatial_counting",
+      "category": "clean_selected_control",
+      "question_th": "เรือนไม้ทั้งหมดที่ปรากฏในภาพมีกี่หลังที่ตั้งอยู่บนน้ำ",
+      "answer_th": "สามหลัง",
+      "answer_symbolic": {
+        "type": "count",
+        "value": 3,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_9e7285ed775940fc::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "กระจกหน้าของรถสีแดงอยู่สูงกว่าหรือต่ำกว่าแผงไฟหน้าด้านซ้ายของรถ",
+      "answer_th": "สูงกว่า",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "above",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_9e7285ed775940fc::1",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "ต้นไม้ที่อยู่หลังรถสีแดงมีลำต้นอยู่ด้านใดของภาพ ซ้ายหรือขวา",
+      "answer_th": "ด้านซ้าย",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "left",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_d5ef94d60fa1a063::0",
+      "status": "selected",
+      "task_type": "relative_position",
+      "category": "clean_selected_control",
+      "question_th": "รถเปิดประทุนสีแดงอยู่ด้านหลังหรือด้านหน้าของรถเก๋งสีเงิน",
+      "answer_th": "อยู่ด้านหลัง",
+      "answer_symbolic": {
+        "type": "direction",
+        "value": "behind",
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_9::img_d5ef94d60fa1a063::1",
+      "status": "selected",
+      "task_type": "spatial_counting",
+      "category": "clean_selected_control",
+      "question_th": "มีรถกี่คันที่จอดอยู่ด้านหลังรถเก๋งสีเงิน",
+      "answer_th": "2 คัน",
+      "answer_symbolic": {
+        "type": "count",
+        "value": 2,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [],
+      "roundtrip": true,
+      "normalizable": true
+    },
+    {
+      "pair_id": "candidates_3::img_5a4ed4871848089f::2",
+      "status": "rejected",
+      "task_type": "depth_order",
+      "category": "compound_order_and_label_request",
+      "question_th": "เรียงลำดับเรือนไม้ริมน้ำจากใกล้ผู้ชมที่สุดไปไกลที่สุดหนึ่งหลังที่อยู่ทางซ้ายของภาพพร้อมทั้งเรือนหลังใหญ่ด้านขวา โดยระบุว่าหลังใดอยู่ใกล้ที่สุด?",
+      "answer_th": "เรือนหลังใหญ่ด้านขวาอยู่ใกล้ที่สุด",
+      "answer_symbolic": {
+        "type": "ordered",
+        "value": [
+          "เรือนหลังใหญ่ด้านขวา",
+          "เรือนหลังคาจั่วกลางภาพ",
+          "เรือนไกลด้านซ้าย"
+        ],
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "compound_question"
+      ],
+      "roundtrip": false,
+      "normalizable": false
+    },
+    {
+      "pair_id": "candidates_3::img_5e2cc1410decac47::2",
+      "status": "rejected",
+      "task_type": "spatial_counting",
+      "category": "count_answer_approximate",
+      "question_th": "ถ้านับเฉพาะดอกไม้สีชมพูที่อยู่ในครึ่งล่างของภาพและอยู่ไกลกล้องพอที่ดอกเล็กกว่าดอกใหญ่กลางภาพอย่างชัดเจน จะนับได้กี่ดอก",
+      "answer_th": "ประมาณ 4 ดอก",
+      "answer_symbolic": {
+        "type": "count",
+        "value": 4,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "count_answer_approximate_or_range"
+      ],
+      "roundtrip": false,
+      "normalizable": false
+    },
+    {
+      "pair_id": "candidates_3::img_d47aaaa21570b159::2",
+      "status": "rejected",
+      "task_type": "multi_hop",
+      "category": "compound_ordered_selection",
+      "question_th": "ขวดที่วางแนวตั้งบนชั้นกลาง ขวดใดอยู่ซ้ายที่สุดและขวดใดอยู่ขวาที่สุด เรียงลำดับจากซ้ายไปขวา",
+      "answer_th": "ขวดซีอิ๊วฉลากเหลืองอยู่ซ้ายสุด และขวดน้ำมันหอยอยู่ขวาสุด",
+      "answer_symbolic": {
+        "type": "ordered",
+        "value": [
+          "ขวดซีอิ๊วฉลากเหลือง",
+          "ขวดน้ำมันหอย"
+        ],
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "compound_question",
+        "ordered_answer_for_single_entity_question"
+      ],
+      "roundtrip": false,
+      "normalizable": false
+    },
+    {
+      "pair_id": "candidates_3::img_f92a7db26fbfbdcb::2",
+      "status": "rejected",
+      "task_type": "depth_order",
+      "category": "ordered_items_add_absent_region",
+      "question_th": "จากรถเมล์สีฟ้าทั้งสองคันที่มองเห็นได้ เรียงลำดับจากคันที่อยู่ใกล้กล้องที่สุดไปคันที่อยู่ไกลกล้องที่สุด",
+      "answer_th": "รถเมล์ใต้หลังคาอยู่ใกล้ที่สุด รถเมล์หลังซ้ายอยู่ไกลที่สุด",
+      "answer_symbolic": {
+        "type": "ordered",
+        "value": [
+          "รถเมล์ใต้หลังคา",
+          "รถเมล์หลังซ้าย"
+        ],
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "ordered_item_not_named_in_question",
+        "answer_adds_absent_constraint"
+      ],
+      "roundtrip": false,
+      "normalizable": false
+    },
+    {
+      "pair_id": "candidates_6::img_f54e6f92eb0aed8d::3",
+      "status": "rejected",
+      "task_type": "comparison",
+      "category": "boolean_answer_for_direction_choice",
+      "question_th": "ที่นั่งไม้บนหลังช้าง อยู่สูงกว่าหรือต่ำกว่าศีรษะของคนคุมช้างที่นั่งบนต้นคอ",
+      "answer_th": "สูงกว่า",
+      "answer_symbolic": {
+        "type": "boolean",
+        "value": true,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_type_mismatch"
+      ],
+      "roundtrip": false,
+      "normalizable": false
+    },
+    {
+      "pair_id": "candidates_9::img_354da2e7c7f68f89::1",
+      "status": "rejected",
+      "task_type": "multi_hop",
+      "category": "compound_two_interrogatives",
+      "question_th": "มีขวดแก้วขวดใดอยู่ระหว่างขวดจุกสวิงกับขวดที่ตัวเป็นริบบิ้นหรือไม่ ถ้ามีเป็นขวดทรงอะไร?",
+      "answer_th": "มี เป็นขวดคอยาวทรงสูง",
+      "answer_symbolic": {
+        "type": "label",
+        "value": "ขวดคอยาวทรงสูง",
+        "schema_version": "qa/1.0",
+        "label_th": "มี เป็นขวดคอยาวทรงสูง"
+      },
+      "codes": [
+        "compound_question"
+      ],
+      "roundtrip": true,
+      "normalizable": false
+    },
+    {
+      "pair_id": "candidates_9::img_d5ef94d60fa1a063::4",
+      "status": "rejected",
+      "task_type": "depth_order",
+      "category": "ordered_items_not_named_in_question",
+      "question_th": "เรียงลำดับรถจากใกล้ผู้ชมที่สุดไปไกลที่สุด",
+      "answer_th": "รถเก๋งสีเงิน รถเปิดประทุนสีแดง เต็นท์สีขาว",
+      "answer_symbolic": {
+        "type": "ordered",
+        "value": [
+          "รถเก๋งสีเงิน",
+          "รถเปิดประทุนสีแดง",
+          "เต็นท์สีขาว"
+        ],
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "ordered_item_not_named_in_question"
+      ],
+      "roundtrip": false,
+      "normalizable": false
+    },
+    {
+      "pair_id": "candidates_9::img_f92a7db26fbfbdcb::2",
+      "status": "rejected",
+      "task_type": "spatial_counting",
+      "category": "count_instruction_in_boolean_question",
+      "question_th": "นับจำนวนรถเมล์ที่จอดอยู่ใต้หลังคาสถานีเท่ากับรถเมล์สีฟ้าคันใหญ่ที่มีป้ายเลข 129 หรือไม่",
+      "answer_th": "มีเพียงคันเดียว",
+      "answer_symbolic": {
+        "type": "count",
+        "value": 1,
+        "schema_version": "qa/1.0",
+        "label_th": null
+      },
+      "codes": [
+        "answer_type_mismatch"
+      ],
+      "roundtrip": false,
+      "normalizable": false
+    }
+  ]
+}

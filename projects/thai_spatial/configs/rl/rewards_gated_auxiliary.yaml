@@ -1,0 +1,24 @@
+# R2: correctness-dominant reward with small auxiliary terms paid only on a correct answer.
+#
+# Motivation from the first-batch analysis: with an ungated auxiliary reward, a wrong but
+# well-formatted Thai completion scores up to 0.2308 of the maximum, and `quantile_norm`
+# advantages (ranks, not values) turn that into positive gradient on the wrong completion.
+# Measured on the cached SFT-C rollouts, 16.2% of the positive advantage mass went to
+# incorrect completions; after the mixed-reward RL run the policy preferred short
+# conforming "ใช่" answers on yes/no-phrased direction questions.
+#
+# Here every auxiliary term is multiplied by the correctness indicator in
+# `score_completion` (`gate_auxiliary_on_correct`), so an incorrect answer scores exactly
+# 0 and all wrong completions tie: the rank-based advantage gives them one equal negative
+# value and no gradient signal among them. Correctness stays the strict symbolic policy
+# (the annotation convention the benchmark scores), so the run does not learn to answer
+# literally and lose the strict metric.
+correctness_weight: 1.0
+compliance_weight: 0.05
+language_weight: 0.05
+final_answer_language_weight: 0.05
+gated_language_weight: 0.0
+process_reward_weight: 0.0
+process_reward_hook: null
+gate_auxiliary_on_correct: true
+answer_matching: strict

@@ -1,0 +1,90 @@
+# Combined offline GRPO — Gemma 4 E4B LoRA on the combined 75/25 real+rendered Thai spatial-reasoning
+# image groups (pre-computed completions + rewards).
+#
+# This is the combined 75/25 recipe: the combined preparation script mixes the frozen real-image
+# records (75 %) with the rendered-scene records (25 %) and writes the offline-GRPO JSONL this recipe
+# points at. That dataset JSONL is built by the combined preparation script
+# (`scripts.prepare_combined_posttrain`), never by the trainer. A row is
+# `{"prompt", "completions", "rewards", "images"}`: one image group per row, every
+# completion of that prompt in `completions`, one finite reward per completion in `rewards`, and the
+# group's absolute image paths in `images` (`images_field` names that column). An image run is the only
+# Halo-supported image-bearing RL path, and `generate_eval_examples: false` is required for it.
+#
+# Recipe basis: configs/rl/offline_grpo-qwen3.5-4b.yaml (the validated real-only recipe) plus the LoRA
+# keys of configs/sft/qwen3.5-4b-vl-thai-spatial-lora.yaml, on the image-run rules of
+# agent-docs/training-methods/grpo/offline.md#images (rows, images, chunked log-probs, batch sizes) and
+# agent-docs/optimization/peft.md#configuration (the lora_* fields).
+#
+# CAVEAT: these hyperparameters are initial candidates. They are to be replaced by the validated
+# real-only recipe's values when that handoff lands; the 2,000-group combined dataset and its rollout
+# sampling are the contract that stays fixed, not the step count or the learning rate below.
+
+# --- Model ---
+model_name_or_path: google/gemma-4-E4B-it
+model_revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+attn_implementation: sdpa                # Gemma 4: head_dim 512, the loader builds sdpa_flex_sliding
+moe_balancing: none                      # dense composite: inert; the GRPO loss carries no router aux term
+bf16: true                               # Halo defaults bf16 true (halo/configs/parser.py _TOOLKIT_DEFAULTS)
+
+# --- Dataset (groups split by near-duplicate group in the combined preparation script) ---
+dataset:
+- ${HALO_DATA_ROOT}/data/thai-spatial/combined-v1/rl/offline_grpo/train.jsonl   # driver overrides this
+test_size: 0.05                          # Halo needs a test split; carve one out of the train JSONL
+images_field: images                     # image column; its entries fill the prompt's {"type": "image"} placeholders
+
+# --- Offline GRPO hyperparameters ---
+loss_type: grpo                          # per-completion mean, then the weighted row mean
+advantage_method: quantile_norm
+policy_gradient_formulation: prob_weighted
+use_chunked_grpo_logprobs: true          # no [tokens x vocab] logits plane
+min_log_prob: -3.0
+generate_eval_examples: false            # REQUIRED on image runs: the generation prompts are text-only
+max_prompt_length: 8192                  # counts EXPANDED image tokens; an over-budget group is dropped, not cut
+max_completion_length: 768               # rollout max-tokens is 768, so a completion is never cut at its cap
+
+# --- Training (image runs need both batch sizes at 1 with the chunked scorer) ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false                   # no EP here; reentrant true is only required under EP
+learning_rate: 1.0e-06                   # continuation pass from a validated real-image RL checkpoint
+                                         # (the real-only LoRA RL used 2.0e-06 from base; the handoff
+                                         # recommends a lower LR when continuing from that checkpoint)
+weight_decay: 0.01
+lr_scheduler_type: cosine
+# Warmup: 3 % of the planned 2,000 optimizer steps. The dataset is 2,000 group rows x 8 completions =
+# 16,000 completion rows (Halo expands each group row to one training row per completion); one row per
+# device batch x gradient accumulation 8 = 8 rows per optimizer step, so 16,000 / 8 = 2,000 steps and
+# 0.03 x 2,000 = 60 warmup steps.
+warmup_steps: 60
+
+# --- Checkpointing & evaluation ---
+output_dir: ${HALO_DATA_ROOT}/checkpoints/combined-placeholder/combined-grpo   # driver rewrites this
+save_steps: 100                          # 20 saves over 2,000 steps; save_total_limit keeps the last 2
+eval_strategy: "no"                      # GPU-side eval is the combined evaluation harness, not the trainer
+save_total_limit: 2
+save_only_model: true                    # the merged adapter is the engine artifact
+
+# --- Logging (competition runs turn logging off) ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loading ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
+
+# --- Tokens ---
+pad_token: <pad>
+eos_token: <turn|>
+
+# --- PEFT (the same text-tower regex as the project's 4B LoRA SFT recipe) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64                           # scaling alpha/r = 2, the validated real-image RL adapter shape
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'

@@ -1,0 +1,79 @@
+{
+ "adapter_expected": "a4c2ee9437cf9b70baa11430ce5d35fd834f274ed9fe5fddbf6c8fc5e18b378d",
+ "adapter_match": true,
+ "adapter_sha256": "a4c2ee9437cf9b70baa11430ce5d35fd834f274ed9fe5fddbf6c8fc5e18b378d",
+ "files": {
+  "LICENSE": {
+   "bytes": 11544,
+   "exists": true,
+   "sha256_match": true
+  },
+  "README.md": {
+   "bytes": 77674,
+   "exists": true,
+   "sha256_match": true
+  },
+  "chat_template.jinja": {
+   "bytes": 7756,
+   "exists": true,
+   "sha256_match": true
+  },
+  "config.json": {
+   "bytes": 3161,
+   "exists": true,
+   "sha256_match": true
+  },
+  "merges.txt": {
+   "bytes": 3353259,
+   "exists": true,
+   "sha256_match": true
+  },
+  "model-00001-of-00002.safetensors": {
+   "bytes": 4999096432,
+   "exists": true,
+   "sha256_match": true
+  },
+  "model-00002-of-00002.safetensors": {
+   "bytes": 4320731720,
+   "exists": true,
+   "sha256_match": true
+  },
+  "model.safetensors.index.json": {
+   "bytes": 67340,
+   "exists": true,
+   "sha256_match": true
+  },
+  "preprocessor_config.json": {
+   "bytes": 390,
+   "exists": true,
+   "sha256_match": true
+  },
+  "processor_config.json": {
+   "bytes": 1219,
+   "exists": true,
+   "sha256_match": true
+  },
+  "tokenizer.json": {
+   "bytes": 19989339,
+   "exists": true,
+   "sha256_match": true
+  },
+  "tokenizer_config.json": {
+   "bytes": 1506,
+   "exists": true,
+   "sha256_match": true
+  },
+  "video_preprocessor_config.json": {
+   "bytes": 385,
+   "exists": true,
+   "sha256_match": true
+  },
+  "vocab.json": {
+   "bytes": 6722759,
+   "exists": true,
+   "sha256_match": true
+  }
+ },
+ "merged_dir": "${HALO_DATA_ROOT}/checkpoints/basegated/merged-step1100",
+ "verified": true
+}

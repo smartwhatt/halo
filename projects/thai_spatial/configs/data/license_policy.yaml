@@ -1,0 +1,25 @@
+# License allowlist for real-image collection. The pipeline asks each source's own
+# API for the license and refuses anything that is not verified there.
+licenses:
+  # License families admitted without further opt-in.
+  allow_families: [cc0, public-domain, cc-by]
+  # Share-alike families: collected only when accept_opt_in is true.
+  opt_in_families: [cc-by-sa]
+  accept_opt_in: false
+  # A license claim that comes only from an aggregator's metadata (Openverse) is
+  # not trusted by default: reject | opt_in | allow_public_domain
+  aggregator_claims: reject
+  # Sources whose own API/site is authoritative for the license it returns.
+  # Dollar Street: the Gapminder about page states CC BY 4.0; a manual check of
+  # that statement is the license evidence, per-photo metadata is not exposed.
+  # iNaturalist: each photo's license is the one published in iNaturalist's own
+  # open-data photo metadata, cross-checked against the GeoReSeT index row; only
+  # CC-BY and CC0 rows are selected.
+  trusted_license_sources: [wikimedia_commons, flickr, dollar_street, inaturalist]
+
+# Sites whose robots.txt / terms must be checked before enabling them.
+source_policy:
+  # Minimum delay between requests to one host, seconds (rate-limit floor).
+  min_request_interval_seconds: 0.5
+  # Politeness: identify the crawler in every request.
+  user_agent: "thai-spatial-collector/0.1 (Halo Competition research; contact: smartwhatt)"

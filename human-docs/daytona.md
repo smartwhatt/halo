@@ -101,7 +101,7 @@ access.
    packing: true
    gradient_checkpointing: false
 
-   output_dir: /mnt/halo/checkpoints/qwen3-4b-ultrachat
+   output_dir: ${HALO_DATA_ROOT}/checkpoints/qwen3-4b-ultrachat
    eval_strategy: steps
    eval_steps: 500
    save_total_limit: 3
@@ -177,7 +177,7 @@ access.
            "TMPDIR": "/root/halo/tmp",
            "HALO_DATA_ROOT": "/root/halo",
        },
-       volumes=[VolumeMount(volume_id=volume.id, mount_path="/mnt/halo")],
+       volumes=[VolumeMount(volume_id=volume.id, mount_path="${HALO_DATA_ROOT}")],
    )
    try:
        sandbox = daytona.v0.create(params, timeout=0)  # waits for free GPU capacity
@@ -186,10 +186,10 @@ access.
            daytona.v0.get(name).delete()
        raise
 
-   log = f"/mnt/halo/logs/{RUN}.log"
+   log = f"${HALO_DATA_ROOT}/logs/{RUN}.log"
    try:
        print(sandbox.process.exec("nvidia-smi -L && df -h /dev/shm").result)
-       sandbox.process.exec("mkdir -p /root/halo/hf/datasets /root/halo/tmp /root/halo/configs /mnt/halo/logs")
+       sandbox.process.exec("mkdir -p /root/halo/hf/datasets /root/halo/tmp /root/halo/configs ${HALO_DATA_ROOT}/logs")
        sandbox.fs.upload_file(CONFIG.read_bytes(), f"/root/halo/configs/{CONFIG.name}")
 
        sandbox.process.create_session("train")

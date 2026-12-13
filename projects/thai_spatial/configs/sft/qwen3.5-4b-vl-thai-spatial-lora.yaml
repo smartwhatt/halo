@@ -1,0 +1,68 @@
+# SFT-VLM LoRA — Qwen3.5-4B (natively multimodal, qwen3_5) on our Thai spatial-reasoning image rows, one GPU.
+# Recipe basis: examples/sft/qwen3_5/qwen3.5-9b-vl-docvqa.yaml, trained as LoRA with the names and prep of
+# examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml and agent-docs/optimization/peft.md#configuration.
+# `lora_target_modules` is a regex matched against each full module path, so it adapts the TEXT tower only
+# (`language_model.layers.*`): q/k/v/o attention plus gate/up/down MLP. A bare name list would also adapt the
+# vision tower (a name list matches every module tree suffix), which this run deliberately leaves frozen.
+# Rows: `python -m scripts.export_halo ...` writes halo/sft/train.jsonl.
+# Launch (one GPU): python scripts/training/sft.py <this config>
+# After training, fold the adapter into the base for serving:
+#   python scripts/after_training/merge_peft_adapters.py --adapter_dir <ckpt> --output_dir <merged>
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-4B
+attn_implementation: flash_attention_2
+
+# --- Dataset ---
+dataset:
+- /data/thai-spatial/sft/train.jsonl
+conversation_field: messages
+images_field: images
+test_size: 0.05
+
+# --- Sequence budget ---
+max_length: 16384
+max_pixels: 1003520
+
+# --- Completion masking / chat template ---
+train_on_completions_only: true
+assistant_message_template: "<|im_start|>assistant\n"
+
+# --- LoRA (TRL ModelConfig fields -> PEFT LoraConfig) ---
+use_peft: true
+lora_r: 16                              # a small rank: the adapter learns answer style + spatial anchoring
+lora_alpha: 32                          # scaling alpha/r = 2
+lora_dropout: 0.05
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04                  # the shipped SFT LoRA recipes' start (agent-docs/optimization/peft.md)
+lr_scheduler_type: cosine
+warmup_steps: 20
+
+# --- Checkpointing & evaluation (save_only_model writes the adapter) ---
+output_dir: /data/thai-spatial/ckpt/qwen3.5-4b-vl-thai-spatial-lora
+save_steps: 200
+eval_strategy: steps
+eval_steps: 200
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loading ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+
+# --- Tokens ---
+pad_token: <|endoftext|>
+eos_token: <|im_end|>

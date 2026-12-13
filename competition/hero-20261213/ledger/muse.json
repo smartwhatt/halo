@@ -1,0 +1,148 @@
+{
+  "track": "ft-meta",
+  "model": "meta-models/Muse-Glimmer-30B",
+  "branch": "hero/muse",
+  "worktree": ".worktrees/muse",
+  "base_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+  "dataset_revision": "6c696f3c3265b225f703a565cf9c71a3e2cdf5d5",
+  "provider": "hf-jobs",
+  "gpu": "h200",
+  "budget_usd": 25,
+  "spent_usd": 10.05,
+  "stage": "complete-no-publish",
+  "jobs": [
+    {
+      "id": "6b1e35ff83f78225c4a22e0e",
+      "purpose": "gate attempt 1: stopped at the eval-selection assertion before any model load",
+      "status": "failed-fast",
+      "seconds": 150,
+      "cost_usd": 0.21
+    },
+    {
+      "id": "6b1e3669cc12545d65664b6d",
+      "purpose": "gate attempt 2: reward determinism OK, native to=self/to=user format present, Halo refused max_pixels for MuseGlimmerImageProcessor",
+      "status": "failed-guard",
+      "seconds": 285,
+      "cost_usd": 0.4
+    },
+    {
+      "id": "6b1e37eccc12545d65664c2d",
+      "purpose": "gate attempt 3: batched rollouts 408 tok/s, 2 steps + adapter save confirmed; stopped by the gate's quoted-grad-norm regex",
+      "status": "failed-harness-regex",
+      "seconds": 225,
+      "cost_usd": 0.31
+    },
+    {
+      "id": "6b1e395783f78225c4a22ff4",
+      "purpose": "gate attempt 4: PASSED mechanics — reward diagnosis on 64 turns (legacy 0.000, strict 0.234, semantic 0.3125, lenient 0.516), 2 optimizer steps with finite grad norms 0.1748/0.1104, adapter checkpoint-2 saved and reloaded, 8-row base-vs-trained 0.75 -> 0.875 strict; exited nonzero only in the throughput-report stage's stats-copy ordering",
+      "status": "passed-mechanics",
+      "seconds": 420,
+      "cost_usd": 0.58
+    },
+    {
+      "id": "6b1e3b3083f78225c4a23084",
+      "purpose": "hero round v1: 150 prompts x 8 samples, 1200 completions, 296 optimizer steps. TRAINING SUCCEEDED (296/296, 852 s, loss -0.009829, finite grad norms) and checkpoint-296 was saved, but the job's own grad-norm regex missed the quoted log values and aborted before the adapter backup and trained evaluation; the checkpoint was ephemeral. Base evaluation on the 200-row clean validation set: strict 0.33 (real 0.28 / rendered 0.38), lenient 0.495, format 0.61, Thai reasoning 0.08",
+      "status": "failed-harness-regex-after-success",
+      "seconds": 2580,
+      "cost_usd": 3.58
+    },
+    {
+      "id": "6b1e469fcc12545d65665141",
+      "purpose": "hero round v2: identical round configuration, fixed grad-norm check (non-fatal), adapter backed up to the private hfjobs dataset immediately after training, base-vs-trained evaluation on the 200-row selection, private publication only on a strict-accuracy win",
+      "status": "completed",
+      "submitted_at": "2026-12-13T14:24:00+07:00",
+      "timeout": "150m",
+      "seconds": 3580,
+      "cost_usd": 4.97,
+      "outcome": "training 296/296 steps in 932 s, all grad norms finite (2.73 s/step); adapter checkpoint-296 backed up immediately; trained vs base strict 0.325 vs 0.330 on 200 rows -> no publication"
+    }
+  ],
+  "throughput": {
+    "sequential_rollout_tokens_per_second": 143,
+    "batched_rollout_tokens_per_second": 711,
+    "batch_layout": "8 prompts per forward x num_samples samples, left-padded, one image per row",
+    "hero_round_choice": "150 prompts x 8 samples = 1200 completions, 686,990 generated tokens in 966 s (711 tok/s); gradient-accumulation 4 -> 296 optimizer steps, 2.76 s/step, 852 s train runtime"
+  },
+  "diagnosis": {
+    "mechanism": "the model writes draft <answer> blocks inside its native to=self reasoning before the final to=user answer; single-compliant-block extraction saw multiple blocks and the gated correctness paid 0. Answers were largely right (lenient 54.75% on the round's 1200 turns).",
+    "fixes": [
+      "NativeReply.clean_text removes draft <answer>...</answer> blocks from the reasoning when a final to=user answer segment exists",
+      "correctness dispatches by source through the validated combined recipe (score_combined_completion): a rendered direction row accepts a bare direction (verified on chain-gold row qa_2ee9bf96181cfff2: bare ทางขวา -> correct, reward 1.0); ordered/set rows keep the chain convention",
+      "every sampled turn re-scored under legacy/strict/semantic policies into rollout.samples.jsonl"
+    ],
+    "measured_on_round_v1_rollouts": {
+      "samples": 1200,
+      "strict_correct_rate": 0.3392,
+      "semantic_correct_rate": 0.3392,
+      "lenient_correct_rate": 0.5475,
+      "strict_compliance": 0.6,
+      "degenerate_groups": 80
+    },
+    "base_validation_metrics_200_rows": {
+      "strict_accuracy": 0.33,
+      "strict_real": 0.28,
+      "strict_rendered": 0.38,
+      "lenient_accuracy": 0.495,
+      "format_compliance": 0.61,
+      "thai_language_consistency_rate": 0.08,
+      "final_answer_thai_rate": 0.61,
+      "native_answer_rate": 0.655,
+      "ended_rate": 0.63
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "SmartWhatt/thai-spatial-hfjobs@hero/muse-20261213T071759Z/checkpoint",
+      "private": true,
+      "kind": "lora-adapter",
+      "trained_steps": 296,
+      "adapter_bytes": 191802160,
+      "published": false,
+      "reason_not_published": "strict accuracy 0.325 vs base 0.330 on the same 200-row validation contract (within noise); publication requires beating base"
+    }
+  ],
+  "evaluation": {
+    "status": "complete",
+    "metrics_path": "SmartWhatt/thai-spatial-hfjobs@hero/muse-20261213T071759Z/evidence/{eval_base,eval_trained,decision}.json",
+    "rows": 200,
+    "base": {
+      "strict_accuracy": 0.33,
+      "lenient_accuracy": 0.5,
+      "format_compliance": 0.61,
+      "thai_language_consistency_rate": 0.1,
+      "strict_real": 0.27,
+      "strict_rendered": 0.39
+    },
+    "trained": {
+      "strict_accuracy": 0.325,
+      "lenient_accuracy": 0.525,
+      "format_compliance": 0.61,
+      "thai_language_consistency_rate": 0.075,
+      "strict_real": 0.24,
+      "strict_rendered": 0.41
+    },
+    "delta_strict": -0.005
+  },
+  "submission_ready": false,
+  "blocker": "No publishable checkpoint: the bounded round (150 prompts x 8 samples, 296 Halo offline-GRPO steps, LoRA r16, LR 1e-6, gated strict reward) trained cleanly but did not beat the untouched base on strict validation accuracy (0.325 vs 0.330 on 200 clean-val rows, within noise). The gate mechanics all pass; the remaining gap is policy quality, and a second round would need a cold-start SFT or a larger/less noisy round than the remaining budget and the 18:30 hard stop allow.",
+  "updated_at": "2026-12-13T15:30:00+07:00",
+  "round": {
+    "prompts": 150,
+    "samples": 8,
+    "completions": 1200,
+    "optimizer_steps": 296,
+    "train_seconds": 932,
+    "rollout_tokens_per_second": 671.7,
+    "peak_gpu_memory_mib": 64724,
+    "pool_by_source": {
+      "rendered": 112,
+      "real": 38
+    },
+    "rollout_strict_correct_rate": 0.3367,
+    "rollout_strict_compliance": 0.605,
+    "rollout_lenient_correct_rate": 0.5433,
+    "degenerate_groups": 82,
+    "matching": "strict",
+    "eval_per_source": 100
+  }
+}
