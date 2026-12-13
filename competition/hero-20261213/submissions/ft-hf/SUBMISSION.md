@@ -88,12 +88,11 @@ same harness and image (job 6b1e701c83f78225c4a2675d). It reuses the reproductio
   test. The 75/25 mixture did not beat the 100%-rendered control arm on the fixed validation sets (within
   noise), so the checkpoint is selected for real-photo prompt coverage, not a measured mixture gain.
   Combined SFT was tried and was not a viable starting point.
-- The private training corpus mixes CC BY, CC BY-SA and CC0 images under per-row licences; redistribution
-  must keep each row's licence and attribution, and the rendered partition derives from CC0 assets. The
-  model, the dataset and the eval documents are private today: the organizers' pipelines cannot read a
-  private Hub repository, so the training data, the model and the eval documents must be published (or a
-  licence-compatible reproduction subset published) before this package can be judged — that decision is
-  the participant's, not this agent's.
+- The training corpus mixes CC BY, CC BY-SA and CC0 images under per-row licences; redistribution must
+  keep each row's licence and attribution, and the rendered partition derives from CC0 assets. The model
+  (`SmartWhatt/thai-spatial-4b-rl-combined @ cd93beb6`), the dataset (`SmartWhatt/thai-spatial-unified @
+  6c696f3c`) and the clean evaluation bundle (`SmartWhatt/thai-spatial-eval @ 8322038f`) are public, so the
+  organizers' pipeline can read them.
 - `result.repeats` is 3: each side was measured three times (eval seeds 0,1,2) in one job; greedy decoding
   makes the three passes byte-identical, and the reported pair is the measured mean. Greedy completions
   are deterministic within one generation stack but not across stacks, so the canonical Modal single run
